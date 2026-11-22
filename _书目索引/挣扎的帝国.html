@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* pad-2026-10-04 深色：尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《挣扎的帝国：元与明》· 索引碎片</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --warn:#a33;
+  /* pad-2026-10-04 · 原硬编码浅色提为变量，供深色覆盖 */
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232; --cardread:#fcfbf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .1s linear}
+aside{
+  position:fixed;top:0;left:0;bottom:0;width:252px;overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--line);padding:22px 18px 40px;
+}
+aside .brand{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;margin-bottom:2px}
+aside .brand small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px;margin-top:4px}
+aside nav{margin-top:18px}
+aside nav a{
+  display:block;padding:5px 10px;margin:1px 0;border-radius:6px;
+  color:var(--ink2);text-decoration:none;font-size:12.5px;line-height:1.5;
+  border-left:2px solid transparent;
+}
+aside nav a:hover{background:var(--hover);color:var(--ink)}
+aside nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+aside nav .grp{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin:16px 0 6px;padding-left:10px;font-weight:600}
+aside .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+aside .tools button{
+  font:inherit;font-size:11.5px;padding:4px 10px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);
+}
+aside .tools button:hover{border-color:var(--accent);color:var(--accent)}
+main{margin-left:252px;padding:0 40px 120px;max-width:900px}
+.hero{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:15px;font-style:italic;margin-bottom:20px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 24px;font-size:13px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;display:inline-block;min-width:52px}
+.legend{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.legend h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.legend ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.legend li{margin:3px 0}
+section{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:flex-start;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:15px;flex:0 0 auto;padding-top:2px;min-width:26px}
+h2 .caret{color:var(--ink3);font-size:12px;margin-left:auto;transition:transform .18s;flex:0 0 auto;padding-top:5px}
+section.collapsed h2 .caret{transform:rotate(-90deg)}
+section.collapsed > *:not(h2){display:none}
+h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:14px;font-weight:600;margin:20px 0 6px;color:var(--ink2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+blockquote{
+  margin:14px 0;padding:12px 16px;background:var(--panel);
+  border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:14px;
+}
+blockquote p{margin:4px 0}
+blockquote .gloss{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2)}
+td{color:var(--ink2)}
+td b,td strong{color:var(--ink)}
+.tag{
+  display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;
+  vertical-align:1px;white-space:nowrap;font-weight:500;
+}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.warnbox{
+  margin:14px 0;padding:12px 16px;background:var(--warnbg);border:1px solid var(--warnline);
+  border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--warnink);
+}
+.keybox{
+  margin:16px 0;padding:14px 18px;background:var(--accent-bg);
+  border-radius:10px;font-size:14px;color:var(--boxink);
+}
+.keybox strong{color:var(--keyink)}
+.quote-cn{color:var(--ink2)}
+footer{padding:40px 0 0;color:var(--ink3);font-size:12.5px}
+@media(max-width:900px){
+  /* pad-2026-10-04 · 目录不再整体消失，改为可滑出的抽屉 */
+  aside{
+    display:block;width:min(86vw,320px);z-index:120;
+    transform:translateX(-102%);transition:transform .22s ease;
+  }
+  body.nav-open aside{transform:none}
+  main{margin-left:0;padding:0 20px 80px}
+  .hero{padding-top:58px}
+}
+
+/* 返回书目总览 */
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;
+  font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;
+  border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+
+/* ===== pad-2026-10-04 · 深色主题；data-theme 由 <head> 同步脚本设置，避免白闪 ===== */
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4; --cardread:#1a1c20;
+}
+:root[data-theme="dark"] .backlink{box-shadow:none}
+:root[data-theme="dark"] aside{box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* ===== pad-2026-10-04 · 浮动控件（目录 / 主题）===== */
+#ctl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:130;display:flex;gap:8px}
+#ctl button{-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+#ctl button:hover{color:var(--ink);border-color:var(--accent)}
+#ctl #navbtn{display:none}
+/* ★ 必须带 #ctl 前缀：`#ctl button{display:flex}` 是 (1,0,1)，裸 `#navbtn` 只有 (1,0,0) 压不过它 */
+@media(max-width:900px){#ctl #navbtn{display:flex}}
+#navscrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:110;opacity:0;
+  pointer-events:none;transition:opacity .2s}
+body.nav-open #navscrim{opacity:1;pointer-events:auto}
+
+/* ===== 索引碎片页的版式覆盖（无侧栏，单列）===== */
+main{margin:0 auto;max-width:840px;padding:0 22px 90px}
+.hero{padding:40px 0 20px}
+.hero .kick{font-size:11.5px;letter-spacing:.08em;color:var(--ink3);font-weight:600;margin-bottom:6px}
+.frag{margin:20px 0 0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.frag .row{margin:0 0 11px;font-size:14px;color:var(--ink2);line-height:1.75}
+.frag .row>b{color:var(--ink);font-weight:600;margin-right:2px}
+.frag ol.sub{margin:6px 0 0 0;padding-left:22px;font-size:13.5px;color:var(--ink2)}
+.frag ol.sub li{margin:4px 0}
+.frag code{background:var(--hover);padding:1px 5px;border-radius:4px;font-size:.92em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chip{font-size:11.5px;padding:2px 9px;border-radius:5px;background:var(--hover);color:var(--ink2)}
+.cfoot{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.cfoot a{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;text-decoration:none;
+  background:var(--accent-bg);color:var(--accent);border:1px solid var(--linkline)}
+.cfoot a:hover{background:var(--linkhover)}
+.cfoot a.ghost{background:var(--panel);color:var(--ink2);border-color:var(--line2)}
+ol.dir{list-style:none;margin:18px 0 0;padding:0}
+ol.dir li{padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin:8px 0}
+ol.dir a{font-weight:600;color:var(--accent);text-decoration:none;font-size:14.5px}
+ol.dir a:hover{text-decoration:underline}
+ol.dir .m{font-size:12.5px;color:var(--ink3);margin-top:3px}
+h3.dgrp{margin:30px 0 0;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:baseline;gap:9px}
+h3.dgrp:first-of-type{margin-top:22px}
+h3.dgrp .gn{font-size:11.5px;font-weight:400;color:var(--ink3);background:var(--hover);border-radius:20px;padding:1px 9px}
+</style>
+</head>
+<body>
+<div id="ctl"><button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button></div>
+<main>
+<a class="backlink" href="../index.html">← 返回书目总览</a>
+<header class="hero">
+  <div class="kick">索引碎片 · 挣扎的帝国</div>
+  <h1>《挣扎的帝国：元与明》</h1>
+<div class="chips"><span class="chip">状态：未标注已读／想读</span><span class="chip">收录：2026-11-22</span><span class="chip">形态：论著型 —— 上部 ## 0–## 5（一句话／三个坐标／分期即论点／六条判据／与《万历十五年》差在哪／版本…</span><span class="chip">核验级别：C（二手转引） —— 作者在世</span></div>
+</header>
+<div class="frag">
+    <div class="row"><b>异名</b>英文原名 <em>The Troubled Empire: China in the Yuan and Ming Dynasties</em>（「困扰的帝国」）。丛书「哈佛中国史」第五卷</div>
+    <div class="row"><b>作者</b>卜正民（Timothy Brook，<strong>1951–</strong> ），师从孔飞力，曾任多伦多大学、斯坦福、牛津邵氏汉学教授，美国亚洲学会前任会长，现 UBC 圣约翰学院；《纵乐的困惑》获 2000 年列文森奖</div>
+    <div class="row"><b>出版</b>英文 <strong>2010</strong>，Harvard University Press（Belknap），<strong>329 页</strong>。简体 <strong>2016-10</strong> 中信（三辉），<strong>潘玮琳</strong>译，<strong>360 页</strong>，ISBN 9787508664545；繁体 <strong>2016-03</strong> 麦田，<strong>廖彦博</strong>译，<strong>488 页</strong>，ISBN 9789863443377。★ <strong>两个中译不是同一译文</strong></div>
+    <div class="row"><b>结构</b>导言 ＋ <strong>十章</strong> ＋ 结语。附录：极端气温和降雨量年表（1260–1644）／元明「九渊」表／帝王世系年表</div>
+    <div class="row"><b>状态</b>未标注已读／想读</div>
+    <div class="row"><b>收录</b>2026-11-22</div>
+    <div class="row"><b>形态</b><strong>论著型</strong> —— 上部 <code>## 0</code>–<code>## 5</code>（一句话／三个坐标／分期即论点／六条判据／与《万历十五年》差在哪／版本）＋ 下部 <code>## 6</code>–<code>## 19</code>（导言＋十章＋结语）＋ 专题 <code>## 20</code>–<code>## 24</code>（九渊全表／龙见与灾异政治学／白银海禁与「倭寇」／物华与鉴赏的区隔／气候决定论的三次误读）＋ 附录 <code>## 25</code>–<code>## 28</code></div>
+    <div class="row"><b>产出</b><code>挣扎的帝国/</code> — <code>.md</code>（<strong>24,945 汉字</strong>）＋ <code>.html</code>（116,807 字节）＋ <code>-来源清单.md</code> ＋ <code>-build.json</code></div>
+    <div class="row"><b>核验级别</b><strong>C（二手转引）</strong> —— 作者在世，无合法全文。<strong>不引原文、不标页码</strong>；三种版式（329／360／488 页）互不通用</div>
+    <div class="row"><b>档位计数</b>`<code> <span class="tag t-src">原书</span> </code><code> <strong>0</strong> ／</code><code> <span class="tag t-talk">作者谈话</span> </code><code> <strong>2</strong> ／</code><code> <span class="tag t-rep">转述</span> </code><code> <strong>25</strong> ／</code><code> <span class="tag t-inf">推断</span> </code>` <strong>16</strong></div>
+    <div class="row"><b>备注</b></div>
+    <ol class="sub">
+      <li>★★★ <strong>分期单位就是论点</strong> —— 把元（1271–1368）与明（1368–1644）并成一段，理由不在政治史，在<strong>气候</strong>：这四百年覆盖小冰河期。1368 年因此从「转折点」降为「接缝」。★ 代价：叙述骨架仍是朝代，<strong>用王朝骨架装生态内容</strong>，接缝处会露（作者自己在中文版总序里承认）</li>
+      <li>★★★ <strong>「九渊」是节拍器，不是原因</strong> —— 九次持续 3–7 年的复合灾害给四百年打拍子；作者明说这些深渊「没有左右元明的历史」，但影响时人的生活与记忆。★ 读者极易读成「气候导致明亡」</li>
+      <li>★★★ <strong>名单本身不稳定</strong> —— 2010 年书第一渊为元贞（1295–97）；作者后来在书外文章里换成<strong>至元（1268–72）</strong>，另补<strong>永乐（1403–06）</strong>，渊数从九到十；他自认泰定渊的结束年「有些随意」。⇒ 边界有裁量空间，九渊更像<strong>分期工具</strong></li>
+      <li>★★ <strong>龙是史料，不是迷信</strong> —— 第 1 章从 1292 年太湖「龙见」开场；龙是水龙卷／台风／彗星／地震的通称，<strong>记载密度＝灾害密度的代理变量</strong>，而记载本身是被解释的对象：它说的是「失衡」</li>
+      <li>★★ <strong>元明连续性的三条实证</strong> —— 专制强化（废丞相，1380）／社会以家族为中心重组（里甲、户等、族谱）／商业价值观重建。另有一条：明继承了元的非汉族官僚与机构（回回司天监）</li>
+      <li>★★ <strong>「物华」＝鉴赏作为区隔</strong> —— 商业财富涌入后，暴发户买得起同样的东西，士绅把门槛从「买得起」改成「看得懂」；雅是一套需要训练的<strong>判断力</strong>。与布迪厄同构，作者不引理论</li>
+      <li>★★ <strong>海禁制造了「倭寇」</strong> —— 海禁把正常海上贸易判为非法，非法化又武装化了它；「倭寇」大半是中国人。★ 与《万历十五年》的财政线对接：白银流入支撑一条鞭法的折银，也把帝国绑上全球银流</li>
+      <li>★★ <strong>批评三条</strong>（Stephen Bol 书评）—— 「明代经济累积更繁荣」缺人口基数／<strong>按朝代分期本身鼓励政治视角</strong>，形式背叛主张／开国时刻的选择性被低估</li>
+      <li>★ <strong>立场随时间移动</strong> —— 2010 年说「九渊没有左右历史」，十多年后《价崩》说「不会把环境决定论的幽灵拒之门外」。同一批材料，十三年后给了更强的结论</li>
+    </ol>
+    <div class="row"><b>待核实</b><strong>D1</strong> 九渊各渊的起止年（各版 ±1–2 年）／<strong>D2</strong> 万历两渊与崇祯渊的灾种清单／<strong>D3</strong> 简体版是否删节／<strong>D4</strong> 作者书外九渊文章的刊名与卷期／<strong>D5</strong> 「九渊」表是否在简繁两版一致</div>
+</div>
+<div class="cfoot">
+  <a href="../挣扎的帝国/挣扎的帝国.html">打开阅读页</a>
+  <a class="ghost" href="../挣扎的帝国/挣扎的帝国.md">内容正本</a>
+  <a class="ghost" href="../挣扎的帝国/挣扎的帝国-来源清单.md">来源清单</a>
+  <a class="ghost" href="挣扎的帝国.md">本页 Markdown</a>
+</div>
+</main>
+<script>/* 主题切换（本页自用的小脚本，不依赖书页主脚本） */
+(function(){var b=document.getElementById('themebtn');if(!b)return;
+function sync(){b.textContent=(document.documentElement.getAttribute('data-theme')==='dark')?'◐ 浅色':'◐ 深色';}
+b.addEventListener('click',function(){
+  var d=document.documentElement.getAttribute('data-theme')==='dark';
+  var n=d?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem('ra-theme',n)}catch(e){}
+  sync();});
+sync();})();</script>
+</body>
+</html>
