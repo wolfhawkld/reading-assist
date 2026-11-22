@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* pad-2026-10-04 深色：尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《万历十五年》· 索引碎片</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --warn:#a33;
+  /* pad-2026-10-04 · 原硬编码浅色提为变量，供深色覆盖 */
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232; --cardread:#fcfbf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .1s linear}
+aside{
+  position:fixed;top:0;left:0;bottom:0;width:252px;overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--line);padding:22px 18px 40px;
+}
+aside .brand{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;margin-bottom:2px}
+aside .brand small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px;margin-top:4px}
+aside nav{margin-top:18px}
+aside nav a{
+  display:block;padding:5px 10px;margin:1px 0;border-radius:6px;
+  color:var(--ink2);text-decoration:none;font-size:12.5px;line-height:1.5;
+  border-left:2px solid transparent;
+}
+aside nav a:hover{background:var(--hover);color:var(--ink)}
+aside nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+aside nav .grp{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin:16px 0 6px;padding-left:10px;font-weight:600}
+aside .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+aside .tools button{
+  font:inherit;font-size:11.5px;padding:4px 10px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);
+}
+aside .tools button:hover{border-color:var(--accent);color:var(--accent)}
+main{margin-left:252px;padding:0 40px 120px;max-width:900px}
+.hero{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:15px;font-style:italic;margin-bottom:20px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 24px;font-size:13px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;display:inline-block;min-width:52px}
+.legend{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.legend h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.legend ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.legend li{margin:3px 0}
+section{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:flex-start;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:15px;flex:0 0 auto;padding-top:2px;min-width:26px}
+h2 .caret{color:var(--ink3);font-size:12px;margin-left:auto;transition:transform .18s;flex:0 0 auto;padding-top:5px}
+section.collapsed h2 .caret{transform:rotate(-90deg)}
+section.collapsed > *:not(h2){display:none}
+h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:14px;font-weight:600;margin:20px 0 6px;color:var(--ink2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+blockquote{
+  margin:14px 0;padding:12px 16px;background:var(--panel);
+  border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:14px;
+}
+blockquote p{margin:4px 0}
+blockquote .gloss{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2)}
+td{color:var(--ink2)}
+td b,td strong{color:var(--ink)}
+.tag{
+  display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;
+  vertical-align:1px;white-space:nowrap;font-weight:500;
+}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.warnbox{
+  margin:14px 0;padding:12px 16px;background:var(--warnbg);border:1px solid var(--warnline);
+  border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--warnink);
+}
+.keybox{
+  margin:16px 0;padding:14px 18px;background:var(--accent-bg);
+  border-radius:10px;font-size:14px;color:var(--boxink);
+}
+.keybox strong{color:var(--keyink)}
+.quote-cn{color:var(--ink2)}
+footer{padding:40px 0 0;color:var(--ink3);font-size:12.5px}
+@media(max-width:900px){
+  /* pad-2026-10-04 · 目录不再整体消失，改为可滑出的抽屉 */
+  aside{
+    display:block;width:min(86vw,320px);z-index:120;
+    transform:translateX(-102%);transition:transform .22s ease;
+  }
+  body.nav-open aside{transform:none}
+  main{margin-left:0;padding:0 20px 80px}
+  .hero{padding-top:58px}
+}
+
+/* 返回书目总览 */
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;
+  font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;
+  border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+
+/* ===== pad-2026-10-04 · 深色主题；data-theme 由 <head> 同步脚本设置，避免白闪 ===== */
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4; --cardread:#1a1c20;
+}
+:root[data-theme="dark"] .backlink{box-shadow:none}
+:root[data-theme="dark"] aside{box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* ===== pad-2026-10-04 · 浮动控件（目录 / 主题）===== */
+#ctl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:130;display:flex;gap:8px}
+#ctl button{-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+#ctl button:hover{color:var(--ink);border-color:var(--accent)}
+#ctl #navbtn{display:none}
+/* ★ 必须带 #ctl 前缀：`#ctl button{display:flex}` 是 (1,0,1)，裸 `#navbtn` 只有 (1,0,0) 压不过它 */
+@media(max-width:900px){#ctl #navbtn{display:flex}}
+#navscrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:110;opacity:0;
+  pointer-events:none;transition:opacity .2s}
+body.nav-open #navscrim{opacity:1;pointer-events:auto}
+
+/* ===== 索引碎片页的版式覆盖（无侧栏，单列）===== */
+main{margin:0 auto;max-width:840px;padding:0 22px 90px}
+.hero{padding:40px 0 20px}
+.hero .kick{font-size:11.5px;letter-spacing:.08em;color:var(--ink3);font-weight:600;margin-bottom:6px}
+.frag{margin:20px 0 0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.frag .row{margin:0 0 11px;font-size:14px;color:var(--ink2);line-height:1.75}
+.frag .row>b{color:var(--ink);font-weight:600;margin-right:2px}
+.frag ol.sub{margin:6px 0 0 0;padding-left:22px;font-size:13.5px;color:var(--ink2)}
+.frag ol.sub li{margin:4px 0}
+.frag code{background:var(--hover);padding:1px 5px;border-radius:4px;font-size:.92em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chip{font-size:11.5px;padding:2px 9px;border-radius:5px;background:var(--hover);color:var(--ink2)}
+.cfoot{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.cfoot a{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;text-decoration:none;
+  background:var(--accent-bg);color:var(--accent);border:1px solid var(--linkline)}
+.cfoot a:hover{background:var(--linkhover)}
+.cfoot a.ghost{background:var(--panel);color:var(--ink2);border-color:var(--line2)}
+ol.dir{list-style:none;margin:18px 0 0;padding:0}
+ol.dir li{padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin:8px 0}
+ol.dir a{font-weight:600;color:var(--accent);text-decoration:none;font-size:14.5px}
+ol.dir a:hover{text-decoration:underline}
+ol.dir .m{font-size:12.5px;color:var(--ink3);margin-top:3px}
+h3.dgrp{margin:30px 0 0;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:baseline;gap:9px}
+h3.dgrp:first-of-type{margin-top:22px}
+h3.dgrp .gn{font-size:11.5px;font-weight:400;color:var(--ink3);background:var(--hover);border-radius:20px;padding:1px 9px}
+</style>
+</head>
+<body>
+<div id="ctl"><button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button></div>
+<main>
+<a class="backlink" href="../index.html">← 返回书目总览</a>
+<header class="hero">
+  <div class="kick">索引碎片 · 万历十五年</div>
+  <h1>《万历十五年》</h1>
+<div class="chips"><span class="chip">状态：未标注已读／想读</span><span class="chip">收录：2026-11-22</span><span class="chip">形态：论著型 —— 上部 ## 0–## 6（一句话／四个坐标／全书骨架／五条命题＋一条隐含／与别书差在哪／版本与…</span><span class="chip">核验级别：C（二手转引） —— 无合法全文</span></div>
+</header>
+<div class="frag">
+    <div class="row"><b>异名</b>英文原名 <em>1587, A Year of No Significance: The Ming Dynasty in Decline</em>（直译「无关紧要的 1587 年」）。★ 中译名丢掉了判断，只留下时间坐标——这是它在中文世界常被读成「关键之年」的原因之一</div>
+    <div class="row"><b>作者</b>黄仁宇（Ray Huang，<strong>1918 – 2000-01-08</strong>），本书英文版出版时 <strong>63 岁</strong>。抗战从军，1950 年退伍赴美，1964 年密歇根大学博士（论文《明代的漕运》），1974 年剑桥出版《十六世纪明代中国之财政与税收》，曾在纽约州立大学纽普兹分校任教，1979 年离开教职专心写作</div>
+    <div class="row"><b>出版</b>英文 <strong>1981</strong>，Yale University Press，<strong>xiii + 278 页</strong>＋8 页图版，L. Carrington Goodrich 作序；1982 年平装 310 页（ISBN 978-0-300-02884-3）。中文 <strong>1982-05</strong> 中华书局，<strong>274 页／18.9 万字</strong>，★ <strong>由作者自译并「作某些修改润色」</strong></div>
+    <div class="row"><b>结构</b><strong>七章，七个位置</strong>——万历皇帝／首辅申时行／世间已无张居正／活着的祖宗／海瑞／戚继光／李贽。英文版附两次召对记录（1590-02-05、1590-08-25）；中文增订本附录逐版增加（《神宗实录》摘录、1619 年辽东战役、作者谈「大历史观」等六种）</div>
+    <div class="row"><b>版本链</b>1981 Yale 精装 → 1982 Yale 平装 → 1982-05 中华书局初版 → 后续增订本／纪念本／大字本／精装本（附录篇目逐版不同）</div>
+    <div class="row"><b>状态</b>未标注已读／想读</div>
+    <div class="row"><b>收录</b>2026-11-22</div>
+    <div class="row"><b>形态</b>★ <strong>论著型</strong> —— 上部 <code>## 0</code>–<code>## 6</code>（一句话／四个坐标／全书骨架／五条命题＋一条隐含／与别书差在哪／版本与版权／三遍读法）＋ 下部 <code>## 7</code>–<code>## 13</code>（七章逐章，每章「讲了什么／关键一步／会卡在哪」）＋ 专题 <code>## A</code>–<code>## L</code>（方法／命题检验／大历史观的账／七种死法／数目字管理／1587 年的世界／史料类型／七块空白／之后三十三年／与卜正民对读／方法迁移／三个反例）＋ 附录 <code>## A</code>–<code>## G</code></div>
+    <div class="row"><b>产出</b><code>万历十五年/</code> — <code>.md</code>（<strong>20,016 汉字</strong>）＋ <code>.html</code>（110,529 字节）＋ <code>-来源清单.md</code> ＋ <code>-build.json</code></div>
+    <div class="row"><b>核验级别</b><strong>C（二手转引）</strong> —— 无合法全文。★ 版权：黄仁宇 2000 年卒 ⇒ 中国 <strong>2051-01-01</strong>；美国 1981+95=<strong>2077</strong>；英国／欧盟 <strong>2071</strong>。★ 全书<strong>不引一句原文、不标页码</strong></div>
+    <div class="row"><b>档位计数</b>`<code> <span class="tag t-src">原书</span> </code><code> <strong>0</strong> ／</code><code> <span class="tag t-talk">作者谈话</span> </code><code> <strong>0</strong> ／</code><code> <span class="tag t-rep">转述</span> </code><code> <strong>73</strong> ／</code><code> <span class="tag t-inf">推断</span> </code>` <strong>152</strong>（正文口径）。★ 原书为 0 是级别所限；作者谈话为 0 是判据所限——本书自序与附录都是<strong>书内文本</strong>，不能进这一档</div>
+    <div class="row"><b>页码口径</b><strong>一律不引</strong>。中文 274 页／英文 310 页／大字本三种版式互不通用，且中文版经作者改写，页码无跨版意义。引章不引页</div>
+    <div class="row"><b>备注</b></div>
+    <ol class="sub">
+      <li>★★★ <strong>它写的不是「1587 年发生了什么」，是「为什么这一年什么也没发生」</strong> —— 英文书名本身就是判断。选「无事之年」是方法：取消事件干扰、逼出日常、把「正常」变成问题。★ 代价是<strong>选年即选论点</strong>，证据结构是「例示」不是「检验」</li>
+      <li>★★★ <strong>七章＝七种结构性失败的类型学</strong> —— 皇帝（顶端最不自由，怠政是规则内仅剩的否决权）／首辅（唯一的「协议层」，用阴阳两套规则维持运转）／改革者（人亡政息，考成法压出数字、压不出资源）／礼制（活着的祖宗：人变符号）／清官（模范即标本，表彰与闲置是同一动作）／将领（技术依附权力，靠山一倒即废）／思想家（自相冲突，思想没有落地接口）</li>
+      <li>★★ <strong>核心命题要改写才站得住</strong> —— 「道德代替技术」容易被读成「中国不会算账」，但明代有黄册、鱼鳞图册、会典、则例。★ 修正版：<strong>有账，但没有预算</strong>——无年度预算、无独立审计、内帑与国库界限可被皇权突破。这是程序问题，不是算术问题</li>
+      <li>★★ <strong>"数目字管理"是后期概念</strong> —— 主要见于《资本主义与二十一世纪》《放宽历史的视界》；本书正文是否成词<strong>待核</strong>。★ 三种误用：当成「中国不会算账」／当成「西方自古会算账」／当成万能解释</li>
+      <li>★★ <strong>最大的空白是农民</strong> —— 吴思：全书细写皇帝—官僚、官僚内部、文官—军人，独缺官吏与农民的关系；而财政的另一端就是农民。★ 另有六块空白：女性、白银与全球贸易、气候、军事技术、基层行政、法律与诉讼</li>
+      <li>★★ <strong>批评的三条硬线</strong> —— 赵世瑜：「有我」太强，墙内开花墙外香；对一条鞭法过于悲观、对万历的同情「矫枉过正」、低估赋役制度调整能力。王汎森：概括太印象化，「像一个外国人在描写中国」。江政宽：「以文学手法撰成的历史著作」</li>
+      <li>★★ <strong>三个反例</strong> —— 明朝其实能动员（万历朝鲜之役七年）；清朝继承同一套文官系统却撑了近三百年；德川日本同样以礼制与身份治国，维持二百五十年和平。⇒ 诊断可能成立，「必然崩溃」不成立；崩溃需财政＋气候＋军事三重叠加</li>
+      <li>★ <strong>1587 年的世界</strong> —— 同一年：玛丽·斯图亚特被处死、德雷克突袭加的斯、次年无敌舰队出征；日本秀吉发驱逐传教士令、次年刀狩。★ <strong>不是世界平静，是只有明朝把这一年过成了无事</strong></li>
+      <li>★ <strong>中英不是译本关系</strong> —— 作者自译并改写，两版语气与详略不同；对读发现的「矛盾」多半是两次写作的差异，不是翻译错误</li>
+    </ol>
+    <div class="row"><b>待核实</b><strong>D1</strong> 台湾版出版社与年份／<strong>D2</strong> 「增订纪念本」年份与篇目／<strong>D3</strong> 中文初版 ISBN（坊间 9787101014914 疑为后印）／<strong>D4</strong> 英文版被多少家拒绝（「十二家」未见一手）／<strong>D5</strong> 「数目字管理」是否见于本书正文／<strong>D6</strong> 1983 年美国图书奖：获奖说与两次提名说并存／<strong>D7</strong> 明代文官总数口径／<strong>D8</strong> 漕粮四百万石的年度与折色比例</div>
+</div>
+<div class="cfoot">
+  <a href="../万历十五年/万历十五年.html">打开阅读页</a>
+  <a class="ghost" href="../万历十五年/万历十五年.md">内容正本</a>
+  <a class="ghost" href="../万历十五年/万历十五年-来源清单.md">来源清单</a>
+  <a class="ghost" href="万历十五年.md">本页 Markdown</a>
+</div>
+</main>
+<script>/* 主题切换（本页自用的小脚本，不依赖书页主脚本） */
+(function(){var b=document.getElementById('themebtn');if(!b)return;
+function sync(){b.textContent=(document.documentElement.getAttribute('data-theme')==='dark')?'◐ 浅色':'◐ 深色';}
+b.addEventListener('click',function(){
+  var d=document.documentElement.getAttribute('data-theme')==='dark';
+  var n=d?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem('ra-theme',n)}catch(e){}
+  sync();});
+sync();})();</script>
+</body>
+</html>

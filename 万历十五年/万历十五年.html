@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* pad-2026-10-04 深色：尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《万历十五年》阅读指引与章节地图</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --talk:#8a4b7a; --talk-bg:#f8e9f4;
+  --warn:#a33;
+  /* pad-2026-10-04 · 原硬编码浅色提为变量，供深色覆盖 */
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232; --cardread:#fcfbf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .1s linear}
+aside{
+  position:fixed;top:0;left:0;bottom:0;width:252px;overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--line);padding:22px 18px 40px;
+}
+aside .brand{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;margin-bottom:2px}
+aside .brand small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px;margin-top:4px}
+aside nav{margin-top:18px}
+aside nav a{
+  display:block;padding:5px 10px;margin:1px 0;border-radius:6px;
+  color:var(--ink2);text-decoration:none;font-size:12.5px;line-height:1.5;
+  border-left:2px solid transparent;
+}
+aside nav a:hover{background:var(--hover);color:var(--ink)}
+aside nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+aside nav .grp{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin:16px 0 6px;padding-left:10px;font-weight:600}
+aside .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+aside .tools button{
+  font:inherit;font-size:11.5px;padding:4px 10px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);
+}
+aside .tools button:hover{border-color:var(--accent);color:var(--accent)}
+main{margin-left:252px;padding:0 40px 120px;max-width:900px}
+.hero{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:15px;font-style:italic;margin-bottom:20px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 24px;font-size:13px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;display:inline-block;min-width:52px}
+.legend{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.legend h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.legend ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.legend li{margin:3px 0}
+section{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:flex-start;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:15px;flex:0 0 auto;padding-top:2px;min-width:26px}
+h2 .caret{color:var(--ink3);font-size:12px;margin-left:auto;transition:transform .18s;flex:0 0 auto;padding-top:5px}
+section.collapsed h2 .caret{transform:rotate(-90deg)}
+section.collapsed > *:not(h2){display:none}
+h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:14px;font-weight:600;margin:20px 0 6px;color:var(--ink2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+blockquote{
+  margin:14px 0;padding:12px 16px;background:var(--panel);
+  border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:14px;
+}
+blockquote p{margin:4px 0}
+blockquote .gloss{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2)}
+td{color:var(--ink2)}
+td b,td strong{color:var(--ink)}
+.tag{
+  display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;
+  vertical-align:1px;white-space:nowrap;font-weight:500;
+}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-talk{background:var(--talk-bg);color:var(--talk)}
+.warnbox{
+  margin:14px 0;padding:12px 16px;background:var(--warnbg);border:1px solid var(--warnline);
+  border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--warnink);
+}
+.keybox{
+  margin:16px 0;padding:14px 18px;background:var(--accent-bg);
+  border-radius:10px;font-size:14px;color:var(--boxink);
+}
+.keybox strong{color:var(--keyink)}
+.quote-cn{color:var(--ink2)}
+footer{padding:40px 0 0;color:var(--ink3);font-size:12.5px}
+@media(max-width:900px){
+  /* pad-2026-10-04 · 目录不再整体消失，改为可滑出的抽屉 */
+  aside{
+    display:block;width:min(86vw,320px);z-index:120;
+    transform:translateX(-102%);transition:transform .22s ease;
+  }
+  body.nav-open aside{transform:none}
+  main{margin-left:0;padding:0 20px 80px}
+  .hero{padding-top:58px}
+}
+
+/* 返回书目总览 */
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;
+  font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;
+  border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+
+/* ===== pad-2026-10-04 · 深色主题；data-theme 由 <head> 同步脚本设置，避免白闪 ===== */
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4; --cardread:#1a1c20;
+}
+:root[data-theme="dark"] .backlink{box-shadow:none}
+:root[data-theme="dark"] aside{box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* ===== pad-2026-10-04 · 浮动控件（目录 / 主题）===== */
+#ctl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:130;display:flex;gap:8px}
+#ctl button{-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+#ctl button:hover{color:var(--ink);border-color:var(--accent)}
+#ctl #navbtn{display:none}
+/* ★ 必须带 #ctl 前缀：`#ctl button{display:flex}` 是 (1,0,1)，裸 `#navbtn` 只有 (1,0,0) 压不过它 */
+@media(max-width:900px){#ctl #navbtn{display:flex}}
+#navscrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:110;opacity:0;
+  pointer-events:none;transition:opacity .2s}
+body.nav-open #navscrim{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="ctl">
+  <button id="navbtn" type="button" aria-controls="toc" aria-expanded="false">☰ 目录</button>
+  <button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button>
+</div>
+<div id="navscrim"></div>
+
+<aside>
+  <div class="brand">《万历十五年》<small>阅读指引与章节地图 · 2026-11-22</small></div>
+  <div class="tools">
+    <button id="expand-all">全部展开</button>
+    <button id="collapse-all">全部折叠</button>
+  </div>
+  <nav id="toc">
+    <div class="grp">上部 速览</div>
+    <a href="#s0">0 一句话：它写的不是"1587 年发生了什么"，是"为什么这一年什么也没发生"</a>
+    <a href="#s1">1 四个坐标</a>
+    <a href="#s2">2 全书骨架：一年，七个人，一个结构</a>
+    <a href="#s3">3 五条命题，加一条隐含的</a>
+    <a href="#s4">4 与别的书差在哪</a>
+    <a href="#s5">5 版本与版权，以及为什么这本只能做到 C 级</a>
+    <a href="#s6">6 三遍读法：这本书应该怎么读</a>
+    <div class="grp">下部 章节地图</div>
+    <a href="#s7">7 第一章 万历皇帝</a>
+    <a href="#s8">8 第二章 首辅申时行</a>
+    <a href="#s9">9 第三章 世间已无张居正</a>
+    <a href="#s10">10 第四章 活着的祖宗</a>
+    <a href="#s11">11 第五章 海瑞——古怪的模范官僚</a>
+    <a href="#s12">12 第六章 戚继光——孤独的将领</a>
+    <a href="#s13">13 第七章 李贽——自相冲突的哲学家</a>
+    <div class="grp">专题</div>
+    <a href="#s14">A 「无关紧要的一年」作为方法</a>
+    <a href="#s15">B 道德代替技术：一个可检验的命题</a>
+    <a href="#s16">C 大历史观的账：赞誉与批评</a>
+    <a href="#s17">D 七种死法：把人物当制度切片</a>
+    <a href="#s18"> E 「数目字管理」：一个概念的来历与误用</a>
+    <a href="#s19"> F 1587 年的世界：同一年，别处在干什么</a>
+    <a href="#s20"> G 史料类型与可信度：这本书用什么写成</a>
+    <a href="#s21"> H 这本书没写的七件事</a>
+    <a href="#s22"> I 1587 年之后：三十三年的连锁</a>
+    <a href="#s23"> J 与《挣扎的帝国》对读：两种因果</a>
+    <a href="#s24"> K 这个方法能不能搬走</a>
+    <a href="#s25"> L 三个反例：如果黄仁宇错了</a>
+    <div class="grp">附录</div>
+    <a href="#s26">A 七章标题中英对照</a>
+    <a href="#s27">B 关键术语</a>
+    <a href="#s28">C 版本与版权</a>
+    <a href="#s29">D 待核实清单</a>
+    <a href="#s30"> E 引文与档位说明</a>
+    <a href="#s31"> F 人名与书名对照</a>
+    <a href="#s32"> G 延伸阅读（五本）</a>
+  </nav>
+</aside>
+
+<main>
+<a class="backlink" href="../index.html">← 返回书目总览</a>
+
+<header class="hero">
+  <h1>《万历十五年》阅读指引与章节地图</h1>
+  <div class="sub">1587, A Year of No Significance · Yale, 1981／中华书局, 1982</div>
+  <div class="meta">
+    <div><b>作者</b>黄仁宇（Ray Huang, 1918–2000），本书出版时 63 岁</div>
+    <div><b>英文初版</b>Yale University Press, 1981 · xiii + 278 页 · L. Carrington Goodrich 序</div>
+    <div><b>中文初版</b>中华书局, 1982-05 · 274 页 · 18.9 万字 · 作者自译并修改</div>
+    <div><b>结构</b>七章，七个位置；英文版附两次召对记录（1590-02-05／1590-08-25）</div>
+    <div><b>核验</b><b>C 级（二手转引）</b>·无合法全文，不引原文，不标页码</div>
+    <div><b>版权</b>中国 2051-01-01 起公有领域（黄仁宇 2000 年卒，终身+50）；美国 2077（1981+95）；英国/欧盟 2071（终身+70）</div>
+  </div>
+</header>
+
+<div class="legend">
+  <h3>可信度标注（四档）</h3>
+  <ul>
+    <li><span class="tag t-src">原书</span> 直接从原文核过、并给出章号与页码的句子 —— 本书 0 处，理由见下方说明</li>
+    <li><span class="tag t-talk">作者谈话</span> 作者书外言论（访谈、书信、书外自述）—— 本书 0 处，理由见下方说明</li>
+    <li><span class="tag t-rep">转述</span> 二手概括：目录、版本、馆藏记录、书评与学术批评的概括，措辞可能与原文有出入</li>
+    <li><span class="tag t-inf">推断</span> 我的推理，无直接来源支撑</li>
+  </ul>
+  <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">
+    本书按 <b>C 级（二手转引）</b>处理：黄仁宇 2000 年去世，中国要到 2051-01-01 才进入公有领域，1981 年英文版在美国也要到 2077 年，没有合法可用的全文。因此<b>全书不引一句原文</b>，内容建立在可核实的七章目录、各版著录、书评与作者自述之上。<b>「作者谈话」同为 0</b>：本书里的自序与附录都是书内文本，按判据不能进这一档；书外的回忆录《黄河青山》未核到原文，宁可为 0。带 ⚠ 的条目见附录 D。
+  </p>
+  <h3>两条引证限制</h3>
+  <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">① <b>不引页码</b>：中文初版 274 页、英文平装 310 页、另有大字本，三种版式互不通用，且中文版经作者改写；本书一律引章。② <b>不引原文</b>：C 级书没有合法全文，凡带引号处均为二手转引并已标「转述」。</p>
+</div>
+
+<section id="s0">
+  <h2><span class="num">0</span><span>一句话：它写的不是"1587 年发生了什么"，是"为什么这一年什么也没发生"</span><span class="caret">▾</span></h2>
+  <p>英文原名把答案写在了标题里：<em>A Year of No Significance</em>——无关紧要的一年。书从这句话开始：1587 年是猪年，确实没发生什么大事。没有外敌入侵，没有内战；京城夏天雨少了、流行病起了一阵，山东报旱、南直隶报涝、山西秋天震了几次，但都不算大灾。对一个这么大的帝国，这些只是常态。<span class="tag t-rep">转述</span>（首章开篇，据耶鲁版与书评转述；本书 C 级，不引原文）</p>
+  <p>这本书常被当成"明史入门"，其实它的野心更大：它想回答的是"一个文明为什么会把自己锁死"，明代只是样本。也正因如此，它在中文世界被当作诊断书读，在英语学界却被当作一本好看的明史——同一本书，两种命运。<span class="tag t-inf">推断</span></p>
+  <p><strong>这一年唯一"发生"的事，是几个人死了。</strong> 海瑞死在南京右都御史任上（1587-11-13），戚继光死在次年一月。两个都以"不合时宜"著称的人，在同一个冬天前后离场。黄仁宇把书停在这里，不是巧合。<span class="tag t-inf">推断</span></p>
+  <p>所以这本书的真正对象不是年份，是<strong>结构</strong>：一个帝国在最平静的年份里，怎样把自己所有的可能性都用完了。用《图书馆杂志》书评的概括，1587 年是一部"失败的编年史"（a chronicle of failure）——这是评论者的措辞，不是作者的原话，但它抓住了要害。<span class="tag t-rep">转述</span></p>
+  <p>中译名丢掉了一个东西。英文书名是一个<strong>判断</strong>（无意义的一年），中文书名只是一个<strong>时间坐标</strong>（万历十五年）。读英文名，你带着"这一年什么也没发生"的预期翻页；读中文名，你期待的是"这一年发生了大事"。反讽在中译里消失了，这可能是它在中文世界被读成"明史关键一年"的原因之一。<span class="tag t-inf">推断</span></p>
+  <p>还有一个更隐蔽的层次：<strong>"无关紧要"本身就是判断，不是事实。</strong> 说这一年无关紧要，等于先规定了什么算"紧要"——战争、灾荒、政变。若把"紧要"定义成制度变更、财政失衡、思想转向，1587 年一点也不平静：立储之争正在发酵，张居正的改革成果正在被逐项废除，辽东的边费在逐年膨胀。<span class="tag t-inf">推断</span> 这本书的全部力量，和它的全部风险，都从这一个定义开始。</p>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span><span>四个坐标</span><span class="caret">▾</span></h2>
+  <h3>坐标一：1976 年，一本没人愿意出的书</h3>
+  <p>稿子 1976 年就写完了，起初没有出版社接受。理由很具体：<strong>对学术著作来说不够严肃，对通俗读物来说又太严肃。</strong><span class="tag t-rep">转述</span>（维基百科据出版史转述；"被多少家拒绝"之说未见一手，见附录 D）</p>
+  <p>这个评价其实很准确，而且今天读来像褒奖。它说明这本书从一开始就不在既有体裁里：不是专题论文（没有新史料、没有考证附录），不是通史（只写一年），也不是传记（七个人都不完整）。它借用了小说的场景调度、史学的材料纪律，和一种当时很少见的尺度感。</p>
+  <p>这个"两头不靠"的处境，决定了它的写法：<strong>用足够的材料让专业读者不寒而栗，用足够的场景让普通读者读得下去。</strong> 两者之间的张力，就是这本书的文体。<span class="tag t-inf">推断</span></p>
+  <h3>坐标二：1981 年，耶鲁版，和一个"外人"的序</h3>
+  <p>耶鲁大学出版社 1981 年版，xiii + 278 页，八页图版，序由 L. Carrington Goodrich 写。<span class="tag t-rep">转述</span>（大都会博物馆、印第安纳大学、北京中心等馆藏记录一致）</p>
+  <p>Goodrich 是哥大出身的汉学家，也是《明代名人传》的主编之一——黄仁宇参与过那套书。序里有一句提醒值得记住：不要把这本书读成"中国全部错了、此后只能照抄西方"。<span class="tag t-rep">转述</span>（耶鲁版序言，据 JSTOR 页面摘录）这说明作者自己知道，批判一个官僚系统，很容易被读成否定整个文明。</p>
+  <p>英文版的接受史也值得记一笔：它在学术圈被当成"通俗读物"，在通俗圈又被当成"学术著作"。最后是书评人的推崇把它推了出来——《纽约时报书评》说它有一种"诗人或小说家才有的乐趣：把一个寻常细节转到能看见它闪光的那个角度"。<span class="tag t-rep">转述</span>（David Lattimore 语，出版社摘录）这句赞语精确得有点残忍：它赞的是<strong>角度</strong>，不是论证。</p>
+  <h3>坐标三：1982 年，中华书局，作者自己译回来</h3>
+  <p>中文版 1982 年 5 月由中华书局出版，274 页，18.9 万字。<span class="tag t-rep">转述</span>（孔夫子旧书网 1982 年版著录）</p>
+  <p>关键一点：<strong>中文不是别人译的，是黄仁宇自己译的</strong>，而且他自己说"作某些修改润色"。<span class="tag t-rep">转述</span>（中文版自序）这条事实的后果比看上去大：中英两版不是译本关系，是两个版本。有些地方中文更松、更带情绪，有些地方英文更硬、更像论文。想引哪一句，得先说清是哪一版——这正是本书只能定 C 级、且不引页码的原因之一。</p>
+  <p>据说初版首印 27,500 册，这个数字只见于媒体综述，未见版权页影印，本书按"两说"处理。<span class="tag t-rep">转述</span> 更重要的是它后来的命运：从 1982 年到现在，各版累计印量以百万计，成为大陆历史写作的一个分水岭。<span class="tag t-rep">转述</span>（媒体统计，口径不一）</p>
+  <h3>坐标四：1982 年的中国读者</h3>
+  <p>这是最容易被忽略的坐标。书进入中国大陆的时间，是"文革"结束后的第六年。那一代读者刚刚经历了一场<strong>以道德语言进行的政治运动</strong>，对"用道德代替技术"这句话有生理级别的反应。<span class="tag t-inf">推断</span></p>
+  <p>所以这本书在中国被读成了两个东西：在学院里，它是一本"不严谨但好看"的明史；在学院外，它是一本<strong>关于"为什么我们总是靠人治"的诊断书</strong>。同一本书，两种读法，各自成立，但互相不对话。<span class="tag t-inf">推断</span></p>
+  <p>这也解释了它为什么会在干部、企业家、记者中间流传：它提供的不是明代知识，是一个<strong>可以随身携带的解释框架</strong>——凡是组织靠口号运转、靠人情协调、靠领导个人推动的地方，读者都能认出书里的场景。<span class="tag t-inf">推断</span></p>
+  <h3>作者的位置：一个转行的军官</h3>
+  <p>黄仁宇 1918 年生，抗战时从军，1950 年退伍赴美，1964 年获密歇根大学博士，论文做《明代的漕运》；1974 年在剑桥出版《十六世纪明代中国之财政与税收》；曾在纽约州立大学纽普兹分校任教，1979 年离开教职专心写作。<span class="tag t-rep">转述</span>（自序与作者年表）</p>
+  <p>这条履历解释了三件事。第一，<strong>他对"后勤"有职业敏感</strong>：漕运、税粮、驿递、军饷，这些不体面的东西在他眼里是主角，而不是背景。第二，<strong>他写的是"一个中国人向英语学界解释中国"，又转身向中文读者解释自己</strong>——两套读者意识叠在一起，才有那种既贴着材料、又不断跳出来下判断的语调。第三，<strong>他的问题意识来自战场，不来自书斋</strong>：一个见过军队低效、官僚推诿、士兵冻饿的人，写明代财政时很难不动感情。<span class="tag t-inf">推断</span></p>
+  <p>赵世瑜说他的症结是"过于强烈的'有我'"。<span class="tag t-rep">转述</span>（赵世瑜《三读黄仁宇》）这话是批评，但也点出了这本书的来源：它不是从问题出发的研究，是从创伤出发的解释。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span><span>全书骨架：一年，七个人，一个结构</span><span class="caret">▾</span></h2>
+  <p>七章，七个人，各占一种位置。这不是七篇传记，是<strong>七种结构性失败的类型学</strong>。</p>
+  <table>
+    <thead><tr><th>章</th><th>人物</th><th>在结构里的位置</th><th>结局</th><th>失败方式</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>万历皇帝</td><td>制度顶端</td><td>在位 48 年，后 30 余年几乎不上朝</td><td>用怠政对抗整个文官集团</td></tr>
+      <tr><td>2</td><td>申时行</td><td>首辅（调和者）</td><td>1591 年致仕，1614 卒</td><td>靠"阴阳两面"维持运转，被弹劾去职</td></tr>
+      <tr><td>3</td><td>张居正（已死）</td><td>改革者</td><td>1582 卒，1584 抄家</td><td>人亡政息，改革无制度载体</td></tr>
+      <tr><td>4</td><td>"活着的祖宗"</td><td>礼制里的皇帝</td><td>生前修陵、被当作符号供奉</td><td>人被礼制吃掉</td></tr>
+      <tr><td>5</td><td>海瑞</td><td>模范官僚</td><td>1587-11-13 卒于任</td><td>道德极端，无法行政</td></tr>
+      <tr><td>6</td><td>戚继光</td><td>技术型将领</td><td>1588-01 卒</td><td>技术依附权力，靠山一倒即废</td></tr>
+      <tr><td>7</td><td>李贽</td><td>思想家</td><td>1602 狱中自尽</td><td>自身矛盾，无法给时代提供出路</td></tr>
+    </tbody>
+  </table>
+  <p>顺序也有讲究：<strong>从权力最高处开始，一级一级往下掉，最后落到一个没有权力的人身上。</strong> 皇帝最不自由，首辅次之，改革者已死，礼制把人变成牌位，清官和将领都靠不住，最后是思想家——他连自己都说服不了。<span class="tag t-inf">推断</span></p>
+  <p>另一个隐藏结构是<strong>时间</strong>。书里出现的事件，跨度其实只有二十年：</p>
+  <table>
+    <thead><tr><th>年份</th><th>事件</th></tr></thead>
+    <tbody>
+      <tr><td>1572</td><td>隆庆崩，十岁的朱翊钧即位，张居正任首辅</td></tr>
+      <tr><td>1582</td><td>张居正卒；冯保被逐</td></tr>
+      <tr><td>1584</td><td>抄张居正家；定陵动工</td></tr>
+      <tr><td>1587</td><td>海瑞卒（十一月）；本书的"那一年"</td></tr>
+      <tr><td>1588</td><td>戚继光卒（一月）</td></tr>
+      <tr><td>1590</td><td>定陵建成；两次召对（英文版两个附录）</td></tr>
+      <tr><td>1591</td><td>申时行致仕</td></tr>
+      <tr><td>1601</td><td>立储之争以皇帝让步告终（立长子朱常洛）</td></tr>
+      <tr><td>1602</td><td>李贽死于狱中</td></tr>
+      <tr><td>1620</td><td>万历崩</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag t-rep">转述</span>（通行明史年表）这张表说明一件事：<strong>"无关紧要的一年"其实是一个二十年过程的横截面。</strong> 1587 之所以被选中，是因为它正好在张居正死后五年、在一切后果显形之前——一个还没有崩、但已经不能动的时点。<span class="tag t-inf">推断</span></p>
+  <h3>为什么是 1587，不是 1586 或 1588</h3>
+  <p>年份的选择有三重考虑。</p>
+  <p><strong>第一，它是一个"还没有结果"的时点。</strong> 张居正已死五年，清算完成，改革废除，但后果还没显形；立储之争已经开始，但还没到撕破脸的地步；海瑞、戚继光还活着，只是快死了。<strong>所有线索都绷紧了，但还没有断。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>第二，它有一个天然的句号。</strong> 海瑞死于这一年十一月，戚继光死于次年一月。两个"不合时宜"的人相继离场，像是给这个时代收尾。<span class="tag t-rep">转述</span>（卒年通行记载）</p>
+  <p><strong>第三，它在史料上"安静"。</strong> 没有大战、没有大灾、没有大案，实录的记载密度低，作者有空间从容地写日常。换一个多事之年，材料会淹没论点。<span class="tag t-inf">推断</span></p>
+  <p>这三重考虑合起来，说明选年不是随便挑的：<strong>它要同时满足"结构已经定型""后果尚未爆发""材料足够稀疏"三个条件。</strong> 这样的年份不多，1587 恰好是。<span class="tag t-inf">推断</span></p>
+  <p>七章之外，英文原版还有两个附录：1590 年 2 月 5 日和 8 月 25 日的两次召对记录。中文增订本又加了《神宗实录》摘录、1619 年辽东战役、以及作者谈"大历史观"的几篇。<span class="tag t-rep">转述</span>（各版目录）注意：<strong>附录是逐版增加的</strong>，拿旧版对目录会漏。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span><span>五条命题，加一条隐含的</span><span class="caret">▾</span></h2>
+  <p>这本书没有一段"结论"，主张散在各章。把它收拢，是五条。</p>
+  <p><strong>第一，明代的国家治理以道德代替技术。</strong> 朝廷没有能力用数目、法律、预算去管理，只能用"教化"和"榜样"来维持秩序：皇帝亲耕、经筵讲学、旌表节孝、严惩贪墨。这套办法在低成本下能维持体面，但它要求每个人都做君子，而制度无法保证这一点。<span class="tag t-rep">转述</span>（第 2 章论官府靠人事任命与道德示范，据耶鲁版章节摘要）</p>
+  <p><strong>第二，制度的能力上限由财政与信息决定，不由道德决定。</strong> 一条鞭法把赋役折银，是技术性调整；但它没有建立起可核查的账目与预算，所以中央始终不知道帝国到底有多少资源。黄仁宇后来把这叫"不能在数目字上管理"。<span class="tag t-rep">转述</span>（"数目字管理"主要见于其后期著作，本书是否成词见附录 D）</p>
+  <p><strong>第三，改革若只靠个人权威，就一定会人亡政息。</strong> 张居正用首辅的权力推行考成法、清丈田亩、整饬驿递，成效是真的；但他没有、也不可能把这些变成不受人身存亡影响的制度。他一死，反攻倒算随即开始，连家都被抄了。<span class="tag t-rep">转述</span>（第 3 章）</p>
+  <p><strong>第四，官僚集团靠两套规则同时运行：一套是写在奏疏里的"阳"，一套是实际运作的"阴"。</strong> 申时行的本事，就是让这两套规则彼此不撕破脸。他不是庸臣，他是<strong>唯一明白这套系统只能这样运转的人</strong>；也正因此，他什么也改不了。<span class="tag t-inf">推断</span></p>
+  <p><strong>第五，出路不在个人品德，在结构。</strong> 这是全书最不受欢迎的一条。它等于说：海瑞的道德没有用，戚继光的才能没有用，李贽的真诚也没有用——不是他们不够好，是他们所处的结构不接收这些品质。<span class="tag t-inf">推断</span></p>
+  <p>五条之间不是并列，是递进：<strong>道德替代技术（诊断）→ 财政与信息设上限（机制）→ 改革依赖人身（后果）→ 官僚用两套规则自保（行为）→ 因此只能改结构（结论）。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>还有一条隐含的第六条，作者没有明说，但全书都在用它：制度的合法性来自"不变"。</strong> 明代的政治语言里，"祖制"是最高权威；凡是改变，都必须被说成"恢复"。张居正的清丈被说成"复祖宗之旧"，一条鞭法被说成"便民"，连皇帝想立自己喜欢的儿子，也要在礼法里找依据。<span class="tag t-inf">推断</span></p>
+  <p>这一条的后果是：<strong>任何真正的调整都必须伪装成不调整。</strong> 于是改革者只能做两件事——要么把新内容装进旧名目（张居正），要么等危机大到旧名目自己撑不住（晚明）。前者人亡政息，后者来不及。<span class="tag t-inf">推断</span></p>
+  <p>把六条合起来看，这本书的论点其实是一个闭环：合法性要求不变 → 不变导致无法调整 → 无法调整导致只能靠人 → 靠人导致人亡政息 → 政息之后更不敢变。<strong>它不是一个"财政问题"或"道德问题"，是一个自我锁定的循环。</strong><span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span><span>与别的书差在哪</span><span class="caret">▾</span></h2>
+  <h3>与《十六世纪明代中国之财政与税收》（1974）</h3>
+  <p>那本给数据：税目、折色、漕粮、驿递、军费，全是账。这本给姿势：<strong>同一批账，放在人身上会变成什么样。</strong> 没有前一本，这本的判断没有根据；没有这一本，前一本没人读。<span class="tag t-inf">推断</span></p>
+  <h3>与《中国大历史》</h3>
+  <p>《中国大历史》是摊开：从商周讲到二十世纪，几百年一章。《万历十五年》是收拢：一年，七个人。同一套"大历史"眼光，一个用长焦，一个用微距。<strong>微距那本反而更能证明长焦的论点</strong>——因为读者自己能看见结构怎样在一个人身上生效。<span class="tag t-inf">推断</span></p>
+  <h3>与《剑桥中国史》明代卷</h3>
+  <p>《剑桥中国史》第七、八卷（明代）是标准的分章学术综述：制度、经济、思想、对外关系，各由专家执笔，材料密、判断稳、可检索。<span class="tag t-rep">转述</span>（该书体例）黄仁宇这本与它的关系，像<strong>病例与教科书</strong>：教科书告诉你器官的正常功能，病例告诉你它们一起坏掉时是什么样子。做研究查《剑桥》，找问题读《万历十五年》。<span class="tag t-inf">推断</span></p>
+  <h3>与卜正民《挣扎的帝国：元与明》（2010）</h3>
+  <p>同一段历史，两种切法。卜正民把元与明当成一个连续的四世纪，加入气候、生态、商业网络，问的是"这个文明怎样在环境压力下维持"；黄仁宇切一个年份、切七个人，问的是"这个体制为什么不能自我更新"。<span class="tag t-rep">转述</span>（卜正民该书导论主旨）</p>
+  <p>差别在<strong>归因的位置</strong>：黄仁宇归到财政与制度技术，卜正民归到生态与全球气候。这两条线不必二选一，但混着用会得出"什么都重要"的废话。<span class="tag t-inf">推断</span></p>
+  <h3>与《明朝那些事儿》</h3>
+  <p>同为畅销，差别不在文笔，在<strong>解释放在哪里</strong>。《明朝那些事儿》把解释藏在叙事节奏里，读者跟着走就行；《万历十五年》每隔几页就停下来告诉你"这不是某个人的错，是结构"。前者让你喜欢或讨厌某个人，后者让你对所有人都无法完全喜欢或讨厌。<span class="tag t-inf">推断</span></p>
+  <h3>与《明实录》《万历野获编》这类材料</h3>
+  <p>这本书的史料并不神秘：实录、奏疏、地方志、笔记。它的原创性不在发现新材料，在<strong>把材料按"制度位置"重新排列</strong>。海瑞买两斤肉给母亲过生日这类细节，出自笔记，作用是让"模范官僚"变成一个可计算生活成本的人。<span class="tag t-rep">转述</span>（细节出处见各章注释；本书不引原文）</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span><span>版本与版权，以及为什么这本只能做到 C 级</span><span class="caret">▾</span></h2>
+  <p><strong>英文版</strong></p>
+  <table>
+    <thead><tr><th>年份</th><th>版本</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>1981</td><td>Yale University Press 精装</td><td>xiii + 278 页，8 页图版，Goodrich 序</td></tr>
+      <tr><td>1982</td><td>Yale 平装</td><td>310 页，ISBN 9780300028843</td></tr>
+    </tbody>
+  </table>
+  <p><strong>中文版</strong></p>
+  <table>
+    <thead><tr><th>年份</th><th>版本</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>1982-05</td><td>中华书局初版</td><td>274 页，18.9 万字；作者自译并修改</td></tr>
+      <tr><td>后续</td><td>增订本／纪念本／大字本／精装本</td><td>附录逐版增加，篇目不同</td></tr>
+    </tbody>
+  </table>
+  <p>台湾版、增订纪念本的确切年份，本书未见可靠一手记录，列入附录 D。</p>
+  <p><strong>怎么选版本。</strong> 只读一遍，读中华书局增订本：附录全，能看到作者自己对"大历史观"的解释与辩护。想做文本比对，中英对读：英文版更接近论文，能看见论证的骨架；中文版更接近散文，能看见作者的语气。做研究引证，务必标明版次，且<strong>不要跨版引页码</strong>。<span class="tag t-inf">推断</span></p>
+  <p><strong>版权：这是一本还在保护期内的书。</strong> 黄仁宇 2000 年 1 月 8 日去世，按中国《著作权法》终身加 50 年，要到 <strong>2051-01-01</strong> 才进入公有领域；美国 1981 年出版，按 95 年规则是 2077；英国／欧盟终身加 70，是 2071。所以本书按 <strong>C 级</strong>处理：原书档为 0，全部内容建立在可核实的目录、版本、书评与作者自述之上，凡是概括他人转述的，标 <span class="tag t-rep">转述</span>；凡是我自己的判断，标 <span class="tag t-inf">推断</span>。</p>
+  <p><strong>页码一律不引。</strong> 274 页、310 页、大字本三种版式，页码互不通用；中文版又是作者自己改写过的，页码更没有跨版意义。引章不引页，是这本书唯一诚实的引法。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span><span>三遍读法：这本书应该怎么读</span><span class="caret">▾</span></h2>
+  <p>它被当成"一本好看的历史书"读了四十年，但它的结构其实要求三种不同的读法。顺序不能反。</p>
+  <p><strong>第一遍，当小说读。</strong> 跟着人物走：小皇帝在经筵上打瞌睡，首辅在文华殿外等召见，巡抚在应天衙门里拍桌子，将领在蓟州的敌台上看烽火。这一遍不要停，不要查，不要做笔记。目的是让场景在脑子里立起来——<strong>这本书的论证是靠场景推进的，跳过场景就等于跳过论证。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>第二遍，当制度分析读。</strong> 每读完一章，问三个问题：这个人被什么位置限制？他有没有别的选择？换一个人来坐这位子，结果会不同吗？三问的答案如果都是"没有"，那这一章就是在证明结构；如果有一个"有"，那这一章就在给个人留余地。<span class="tag t-inf">推断</span></p>
+  <p>按这个标准重读，会发现七章的"结构强度"并不一致：皇帝、海瑞、戚继光三章最硬（换谁都一样），申时行一章最软（换个人可能更糟），李贽一章最难判（他的选择里有真实的个人成分）。<strong>这本书的说服力，其实靠的是最硬的那三章。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>第三遍，当史料批判读。</strong> 把每一段分成三类：有出处的（实录、奏疏、地方志）、有出处但被重述的（笔记）、没有出处的（场景与心理）。第三类最多，也最动人。<strong>动人不是错，但要知道自己在被什么打动。</strong><span class="tag t-inf">推断</span></p>
+  <p>三遍读完，你手里应该有两样东西：一个可以随身携带的解释框架，和一份"这个框架在哪里被作者的语气撑住了"的清单。前者是这本书的礼物，后者是读这本书的学费。<span class="tag t-inf">推断</span></p>
+  <p><strong>不建议的读法：</strong> 只读第一章和第七章。第一章最像小说，第七章最像思想史，两章都好看；但全书真正的论证在第二、三、六章——那三章讲的是"调和如何失效""改革如何人亡政息""技术如何依附权力"，是这本书的骨头。<span class="tag t-inf">推断</span></p>
+  <p>七章，每章一个人。这里按"讲了什么／关键一步／会卡在哪"三问逐章过。三问里第三问最重要：<strong>这本书的误读，几乎都发生在"把结构问题读成人物性格"</strong>。</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span><span>第一章 万历皇帝</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 从十岁登基讲起：小皇帝在张居正和太监冯保的监护下长大，日讲、经筵、写字、祭天、亲耕，每一项都是课程。1582 年张居正死，1584 年抄家；此后皇帝与文官集团在立储问题上僵持十余年，最后以长期不上朝作为回应。<span class="tag t-rep">转述</span>（耶鲁版第一章，pp.1–41）</p>
+  <p>这一章的材料主要是《神宗实录》与起居注一类官修记录，加上少量笔记。黄仁宇的用法很特别：<strong>他不引大段诏书，而是把礼仪流程拆成动作</strong>——谁站在哪、谁跪、谁唱名、皇帝走几步。这些细节在传统史学里是"仪注"，被他当成证据用：仪注越繁，说明可用的行政手段越少。<span class="tag t-inf">推断</span></p>
+  <p><strong>关键一步。</strong> 这一章真正的转折不是张居正之死，是<strong>皇帝发现自己没有"自己的意志"这个位置</strong>。他可以下旨、可以廷杖、可以罢官，但他不能改变一件事：他的一切行为都必须能被解释成符合祖制与道德。想做一件不合规矩的事，他唯一的办法是"不做任何事"——怠政不是懒，是<strong>在规则内部唯一还剩下的否决权</strong>。<span class="tag t-inf">推断</span></p>
+  <p>这也解释了一个反直觉的现象：越到后期，皇帝越少见面，旨意越短，处罚越频繁。人不在场，权力反而更纯粹地变成了符号。<span class="tag t-inf">推断</span></p>
+  <p>还有一层更少被提到的：<strong>万历的"不合作"是有选择性的。</strong> 他在立储上寸步不让，但在财政、军事、人事上仍会批答；所谓"怠政"不是停止治理，是把参与压缩到最低限度。这一点对判断"明朝是否已经瘫痪"很关键——瘫痪的是<strong>协商</strong>，不是<strong>行政</strong>。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 最容易的误读是"昏君"。黄仁宇写他，笔调是克制的同情——一个被礼制养大、又被礼制困住的人。但同情也有代价：当作者把皇帝的消极对抗写成"对不近人情的官僚政治的抵抗"时，他其实替一个在位四十八年、后期几乎不处理政务的君主做了辩护。赵世瑜就指出这类同情"有矫枉过正之嫌"。<span class="tag t-rep">转述</span>（赵世瑜《三读黄仁宇》）</p>
+  <p>第二个卡点：<strong>不要用"怠政"解释明亡。</strong> 万历之后还有泰昌、天启、崇祯三朝，天启年间魏忠贤专权，崇祯十七年而亡。把亡国归到一个人不上朝，等于重复这本书最反对的思路——用人品解释结构。<span class="tag t-inf">推断</span></p>
+  <p>第三个卡点：<strong>别把"立储之争"读成家务事。</strong> 国本之争的实质是：皇帝能否凭个人偏好决定继承，还是必须由文官集团按礼法裁定。争的是一个人，测的是一个体制里谁有最终解释权。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span><span>第二章 首辅申时行</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 申时行的履历是标准的"正途"：科举、翰林、礼部、入阁。这一章借他的升迁，把明代高层官员的养成路径、经筵的功能、以及"朝廷靠什么治理"讲了一遍——不是靠行政命令，是靠<strong>人事任命与道德示范</strong>。<span class="tag t-rep">转述</span>（耶鲁版第二章，pp.42–74）</p>
+  <p>明代文官系统的规模，按常见估计在两万人上下（京官、地方官合计，口径不一），而真正能进入决策圈的只有内阁几人。这个比例决定了：<strong>绝大多数官员的职业生涯，取决于考核与推荐，而不是政绩。</strong> 于是"关系"不是腐败的副产品，是系统的操作系统。<span class="tag t-rep">转述</span>（官员规模为常见估计，口径待核）</p>
+  <p><strong>关键一步。</strong> 申时行不是没有原则的人，他的原则是"让系统继续运转"。黄仁宇用一对概念描述他：<strong>"阳"是奏疏与上谕里的道理，"阴"是实际的人情与利益</strong>；首辅的工作，是让两边不至于当众撕裂。<span class="tag t-rep">转述</span>（第二章论"阴阳"，据书评与二手研究转述）</p>
+  <p>这个位置最难，也最脏。他既不能像张居正那样硬推（会被反噬），也不能像海瑞那样硬顶（会被架空），只能不断地"和稀泥"。而"和稀泥"在一个没有预算、没有法定程序的政府里，恰恰是唯一的协调机制。<span class="tag t-inf">推断</span></p>
+  <p>用现代的话说：<strong>他是这个系统里唯一的"协议层"。</strong> 上没有能力直接指挥，下没有渠道直接申诉，所有冲突都要在他这里被翻译成双方都能接受的说法。协议层一旦被撤，上下就直接对撞——张居正时期已经演示过一次。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 读者容易把他读成庸臣、滑头。但要注意作者的结构安排：<strong>七个人里只有他一个是"成功"的</strong>——他一直做到 1591 年才致仕，活得比所有人都久（1614 年卒）。<span class="tag t-rep">转述</span>（生卒年）在一个奖励"不出事"的系统里，最长寿的往往不是最有能力的，而是最懂得不出事的。这既是他的本事，也是这个系统的病症。<span class="tag t-inf">推断</span></p>
+  <p>第二卡点：不要把他当成"中庸之道"的正面代表。他的调和不是价值选择，是<strong>在没有制度工具的情况下唯一可行的策略</strong>。换一个道德更高的人坐这位子，结果不会更好——海瑞就是证明。<span class="tag t-inf">推断</span></p>
+  <p>第三卡点：<strong>"阴阳"不是中国文化的特殊性。</strong> 任何组织都有明规则与潜规则；差别在于明规则是否可执行、潜规则是否可替换。明代的特殊之处是：明规则（礼法）成本极低但不能办事，潜规则（人情）能办事但不能公开。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span><span>第三章 世间已无张居正</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 张居正已经死了。这一章写的是他死后的十年：弹劾、追夺官阶、抄家、子弟流放，以及朝局怎样在"没有张居正"的状态下继续烂下去。<span class="tag t-rep">转述</span>（耶鲁版第三章，pp.75–103）</p>
+  <p><strong>关键一步。</strong> 这一章的方法很特别：<strong>主角缺席</strong>。张居正本人不登场，只有他的余波。这样写的好处是，读者能看见一个事实——一个死去的人仍然在支配朝局，说明这个体制没有能力完成"权力交接"这件最基本的制度动作。<span class="tag t-inf">推断</span></p>
+  <p>他的改革内容并不神秘：考成法（给官员定指标、按期考核）、清丈田亩（把隐田查出来）、整饬驿递（砍掉公费出行）。三项都是技术性的，也都有实效。但它们全部挂在"首辅的个人权威"这根钉子上；钉子一拔，全掉。<span class="tag t-rep">转述</span>（第三章所述改革内容，据通行明史叙述）</p>
+  <p>考成法的机制值得说细一点：它把每件公事登记限期，逐月检查，完不成要罚。这是<strong>中国官僚制度史上少见的"过程管理"</strong>——不问动机，只问进度。它一度有效，因为它绕过了道德语言；它最终失败，也因为它只有考核、没有预算，只能压出数字，不能产生资源。<span class="tag t-inf">推断</span> 失败机制很具体：考核压出数字，数字可以造假。地方官为了"按期完成"，把未完成的事拆成几件小事上报，把该发的粮折成银、把该修的堤报成"已勘"，上级看到的是一串勾，实际状态没有变。<strong>没有独立审计的考核，最后考核的是文书能力。</strong><span class="tag t-inf">推断</span></p>
+  <p>更麻烦的是，考成法把官员的时间从"办事"挤到了"填表"。它在短期内提高了行政速度，长期却训练出一套应付上级的技术——这套技术后来成了明代官僚的看家本领。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 最常见的读法是"悲剧英雄"：能臣被庸众害死。这个读法省事，但漏掉了作者真正的意思——<strong>张居正的失败不是被谁害的，是他的成功方式本身不可复制</strong>。他用的是人治的最高效率，代价是没有留下任何能自动运转的东西。<span class="tag t-inf">推断</span></p>
+  <p>第二卡点：抄家这件事，别只当道德丑闻看。它是一次<strong>政治清算的仪式</strong>：必须把张居正打成"奸臣"，才能证明这十年的一切都作废。制度不能承认"一个非制度性的改革曾经有效"，否则就等于承认制度本身不行。<span class="tag t-inf">推断</span></p>
+  <p>第三卡点：<strong>别把张居正读成"改革派"、把反对者读成"保守派"。</strong> 反对他的很多人并不反对改革内容，他们反对的是"由谁来改、按什么程序改"。这是程序之争，不是路线之争。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span><span>第四章 活着的祖宗</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 这一章从申时行致仕后的八十大寿写起，转到万历的陵寝：皇帝生前就修好自己的陵（定陵 1584 年动工、1590 年建成），并在礼制中被当作"祖宗"来供奉。活人与牌位，在仪注里是同一个位置。<span class="tag t-rep">转述</span>（耶鲁版第四章，pp.104–129；定陵工期据通行记载）</p>
+  <p><strong>关键一步。</strong> 这一章是全书最容易被跳过、也最锋利的一章。它说的是：<strong>礼制不是装饰，是一套治理技术。</strong> 在没有预算、没有统计、没有常备官僚能力的情况下，朝廷靠仪式来生产合法性——祭天证明天命，亲耕证明重农，经筵证明崇儒，陵寝证明孝道。这套技术成本低、覆盖广，但它有一个副作用：<strong>它把活人变成符号，而符号不能做决定。</strong><span class="tag t-inf">推断</span></p>
+  <p>所以"活着的祖宗"是个精确的词，不是修辞。皇帝在生前就被放进了祖宗的序列，他的个人偏好从此没有位置；他能做的只有两件事：按仪注演，或者不演。<span class="tag t-inf">推断</span></p>
+  <p>这一章还有一个财政的暗面。修陵不是一次性开销：陵工、物料、工匠、护卫、祭祀，都是持续支出；而这些支出在账上归入"内帑"或"工部"，与军费、河工争同一批银。<strong>礼制的成本，最后落在税粮和徭役上</strong>，只是它不出现在"财政危机"的叙述里。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 这一章材料最"好看"——陵寝规制、礼仪细节、宫廷开销——容易被读成宫廷八卦或建筑史。但它的问题意识是财政的：<strong>修一座陵要花多少钱、这些钱从哪来、为什么在国库紧张时还要修</strong>。<span class="tag t-inf">推断</span></p>
+  <p>第二卡点：别把"礼制"当成中国文化特殊论。任何低成本治理都会发展出类似的符号系统；差别只在符号的内容，不在符号的功能。<span class="tag t-inf">推断</span></p>
+  <p>第三卡点：<strong>"祖宗"不是死人，是约束。</strong> 明代政治里，"祖制"是最高的合法性来源，谁都能引用，谁都不能修改。这意味着制度<strong>只能被解释，不能被更新</strong>——这正是全书要说的"不能自我更新"的另一面。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span><span>第五章 海瑞——古怪的模范官僚</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 海瑞 1587 年 11 月 13 日死在南京右都御史任上。<span class="tag t-rep">转述</span>（卒日通行记载，耶鲁版第五章开篇即此）这一章回顾他的仕途：从地方教谕到应天巡抚，清丈田亩、退豪强之田、平赋役、严刑治吏，所到之处官场震动、士绅出逃，最后被反复调任、闲置。<span class="tag t-rep">转述</span>（第五章，pp.130–155）</p>
+  <p><strong>关键一步。</strong> 黄仁宇给他的定语是"古怪的模范官僚"（the eccentric model official）——<strong>模范与古怪是同一件事的两面</strong>。在一个靠道德示范运转的系统里，海瑞是唯一把道德真的执行到底的人；而正因为执行到底，他证明了这个系统并不真的靠道德运转。<span class="tag t-inf">推断</span></p>
+  <p>这是全书最狠的一个反证。<strong>如果道德真能治国，海瑞应该成功；他失败了，所以道德不是治理技术，是治理修辞。</strong><span class="tag t-inf">推断</span></p>
+  <p>要说清楚他的"古怪"在哪，得看他的具体做法。他在应天巡抚任上推一条鞭法、逼豪强退田、限制士绅免役，手段是行政命令加严刑；他不收礼、不吃请、不许下属铺张，连公文纸都计较。这些做法在道德上无可指摘，在行政上却有一个致命问题：<strong>它们全部依赖他本人在场。</strong> 他一调走，退的田又回去了，禁的奢侈又恢复了。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 第一，容易把他读成"清官偶像"，然后停在对联式的赞叹里。注意作者写他的手法：既写他不受贿，也写他不近人情；既写他平反冤狱，也写他判案凭直觉、把复杂纠纷简化为善恶。<strong>清，不等于能。</strong><span class="tag t-inf">推断</span></p>
+  <p>第二，别把他的失败归因于"官场太坏"。官场当然坏，但更根本的是：他的治理手段（严刑、退田、禁奢侈）都不产生可核算的收入与可复制的程序，只产生道德压力。压力一撤，一切回原样。<span class="tag t-inf">推断</span></p>
+  <p>第三，<strong>"模范"是被系统生产出来的，不是被系统使用的。</strong> 朝廷需要海瑞这样的标本，用来证明"道德仍然是标准"；但它不能让标本掌权，因为标本会把标准真的执行，而标准一旦执行，系统就无法运转。表彰他、闲置他，是同一个动作的两面。<span class="tag t-inf">推断</span></p>
+  <p>第四，这一章与第二章构成对照：申时行懂"阴阳"，海瑞只认"阳"。<strong>前者能活，后者能立碑。</strong> 一个系统如果只奖励后者、只让前者执政，它就是在用纪念碑替代改革。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span><span>第六章 戚继光——孤独的将领</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 戚继光 1528 年生，抗倭起家，练"戚家军"，创鸳鸯阵，后镇蓟州十余年，修边墙、练车营；张居正死后被调广东，1585 年罢归，1588 年 1 月卒。<span class="tag t-rep">转述</span>（生卒与履历据通行记载；第六章）</p>
+  <p><strong>关键一步。</strong> 这一章讲的是<strong>技术专家的处境</strong>。戚继光的成就全在"可操作"的层面：选兵（不用城市游民，用义乌的农民与矿工）、编制（小队战术、长短兵器配合）、器械（狼筅、藤牌、火器的配比）、训练（赏罚到人、反复操演）、工事（空心敌台）。这些是真正的制度技术，比同时代大多数文官的方案实在得多。<span class="tag t-rep">转述</span>（第六章所述练兵与阵法，据通行明史叙述）</p>
+  <p>他真正的创新不是阵法，是<strong>把"兵"从身份变成岗位</strong>。卫所制下，军户世袭、屯田自养，兵是户籍；戚继光用募兵，兵是职业，按饷银与纪律组织。这一步在军事上是对的，在财政上却要求一件事：<strong>稳定的军费</strong>。而明代的军费恰恰是最不稳定的部分——平时拖欠，战时加派。<span class="tag t-inf">推断</span></p>
+  <p>所以他的一切都挂在一个非技术条件上：<strong>朝中有人。</strong> 张居正倒台，他立刻被调离、被罢。技术没有保护自己的机制。<span class="tag t-inf">推断</span> 军费这一层，书里没有展开，但它是戚继光故事的另一半。募兵要发饷，饷要从户部或地方截留，截留要有人点头；将领要养"家丁"（亲兵），家丁的粮饷往往不在正式编制内，靠将领自己筹。<strong>这意味着：兵越精锐，越依赖将领的个人筹措能力；将领越能筹，越像私人武装。</strong><span class="tag t-inf">推断</span></p>
+  <p>朝廷对这个循环的恐惧，解释了它为什么宁愿要一支平庸但可控的军队，也不愿要一支精锐但认人的军队。戚继光的"孤独"，一半来自文官对武将的结构性猜忌。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 第一，别读成"民族英雄"故事。作者关心的不是他打赢了哪些仗，是<strong>为什么这套有效的军事技术不能制度化</strong>：卫所制败坏、军户逃亡、募兵靠将领个人威望、军费靠临时加派。人一走，兵就散。<span class="tag t-inf">推断</span></p>
+  <p>第二，注意他和海瑞的对称：一个靠道德，一个靠技术，两个都失败。<strong>这说明问题不在"用错了人"，在系统不接收任何一种非人格化的能力。</strong><span class="tag t-inf">推断</span></p>
+  <p>第三，别把"孤独"读成性格。他的孤独是结构性的：在文官主导的体制里，武将的最高成就只能是"被信任"，而不是"被制度需要"。张居正信任他，他就能干；张居正一死，信任归零。<span class="tag t-inf">推断</span></p>
+  <p>第四，<strong>他的技术也没有扩散。</strong> 戚家军的编制、训练、器械，在他调离后没有变成全国标准；同一时期欧洲的军事改革正在把战术写成手册、把军需变成合同。差别不在聪明，在<strong>有没有一个能复制技术的组织</strong>。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s13">
+  <h2><span class="num">13</span><span>第七章 李贽——自相冲突的哲学家</span><span class="caret">▾</span></h2>
+  <p><strong>讲了什么。</strong> 李贽 1527 年生，做过知府，晚年弃官讲学，著《焚书》《藏书》，以"异端"名动天下；与耿定向等人长期论战；1602 年被捕，死于狱中。<span class="tag t-rep">转述</span>（生卒与著述，据通行记载；第七章）</p>
+  <p><strong>关键一步。</strong> 章题是"自相冲突的哲学家"（a divided conscience）——不是"反叛者"，不是"先驱"。黄仁宇写他的重点不在思想内容，在<strong>思想与处境的不匹配</strong>：他用理学的话语反理学，靠士绅的网络反士绅，求个人的解脱却离不开他人的供养。<span class="tag t-inf">推断</span></p>
+  <p>这个写法很克制，也很残酷。它等于说：<strong>明末的思想危机不是"想错了"，是"想了也没用"</strong>——因为任何批判都只能在既有的语言与关系里进行，而这两样东西正是要被批判的对象。<span class="tag t-inf">推断</span></p>
+  <p>李贽的处境还有一个物质层面：他晚年无官、无固定产业，靠朋友接济与讲学为生，书靠刻坊流通。<strong>他的"异端"是一门生计</strong>，也是一个网络——没有耿氏兄弟、没有麻城的友人与施主，他既不能讲学，也不能出书。<span class="tag t-rep">转述</span>（李贽晚年行迹据通行传记；具体施主名单本书未核）这让他比一般士大夫更自由，也更脆弱。<span class="tag t-inf">推断</span></p>
+  <p><strong>会卡在哪。</strong> 第一，容易把他抬成"中国早期的自由思想者"。这是把 20 世纪的范畴套回去。他的问题意识仍是儒学的（什么是真、什么是伪、人如何成圣），不是个人权利的。<span class="tag t-inf">推断</span></p>
+  <p>第二，容易忽略他的社会位置：他不是被压迫的底层，是有功名、有田产、有朋友的士大夫。他的"异端"有成本上限——直到越界被捕。<span class="tag t-inf">推断</span></p>
+  <p>第三，<strong>"自相冲突"不是缺点，是那个时代思想处境的结构。</strong> 一个人若完全用旧语言说话，他就说不出新东西；若完全不用旧语言，他就没人听得懂。李贽卡在中间，所以既被追捧，也被围剿。<span class="tag t-inf">推断</span></p>
+  <p>第四，这一章放在最后，是有意的：<strong>七个人里，只有他一个人是"想"的</strong>；而全书结论是，想也不解决问题。这就是这本书的终点：不是"中国没有思想家"，是"思想在这个结构里没有落地的接口"。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s14">
+  <h2><span class="num">A</span><span>「无关紧要的一年」作为方法</span><span class="caret">▾</span></h2>
+  <p>选一个"什么也没发生"的年份来写帝国，是个方法论决定，不是修辞技巧。</p>
+  <p>好处有三。<strong>第一，它取消了"事件"的干扰。</strong> 如果写 1644 年，读者会以为亡国是某几件事造成的；写 1587 年，没有大事可归因，只能看结构。<strong>第二，它逼作者处理日常。</strong> 礼仪、俸禄、漕粮、驿递、经筵——这些在事件史里是背景，在无事之年里是全部。<strong>第三，它把"正常"变成问题。</strong> 一个系统在正常年份里如何运转，比它在危机中如何崩溃更能说明它的能力上限。<span class="tag t-inf">推断</span></p>
+  <p>这跟年鉴学派的路子有亲缘：长时段、结构、日常。商传把黄仁宇称作华裔学者中比较突出的法国年鉴派代表，就是这个意思。<span class="tag t-rep">转述</span>（商传语，见媒体访谈汇编）但黄仁宇不是年鉴派：年鉴派反对叙事，他靠叙事；年鉴派写"整体"，他只写七个人。<strong>他借了年鉴派的问题，用的是小说的手。</strong><span class="tag t-inf">推断</span></p>
+  <p>这个方法有一个代价：<strong>选年即选论点。</strong> 1587 年真的是"无关紧要"吗？这一年立储之争已经在发酵，海瑞、戚继光相继去世，辽东的边费在膨胀。作者说"没有大事"，是因为他把"大事"定义成战争与灾荒。换一个定义（制度变更、财政危机、思想转向），这一年一点也不平静。<span class="tag t-inf">推断</span></p>
+  <p>所以这本书的证据结构是"例示"（illustration），不是"检验"（test）。它给你七个例子说明结构如何压人，但它没有、也不打算排除"换个年份结论就不同"的可能。<strong>读它时要记住这一点：它是好历史，但不是可证伪的社会科学。</strong><span class="tag t-inf">推断</span></p>
+  <p>还有一层：<strong>"无事"本身是一种治理成就，也是一种治理失败。</strong> 能维持无事，说明常规机制还在运转；只能维持无事，说明它已经没有处理非常之事的能力。这本书写的是后一种。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s15">
+  <h2><span class="num">B</span><span>道德代替技术：一个可检验的命题</span><span class="caret">▾</span></h2>
+  <p>全书的核心命题可以写成一句话：<strong>明代国家用道德教化替代了技术治理，因此无法应对需要计算的问题。</strong><span class="tag t-rep">转述</span>（第 2 章论官府靠人事与道德示范，据耶鲁版章节摘要）</p>
+  <p>这个命题能不能检验？能，而且检验的结果对它不利。</p>
+  <p><strong>反证一：明代有账。</strong> 黄册（户口）、鱼鳞图册（土地）、《大明会典》（制度汇编）、漕运则例、盐引勘合——这些都是标准的数目管理工具，而且明初执行得相当认真。说"不能数目字管理"，至少要解释这些是什么。<span class="tag t-inf">推断</span></p>
+  <p><strong>反证二：一条鞭法本身就是技术调整。</strong> 把徭役折银、并入田赋、按亩征收，这是简化税制、扩大货币化的技术动作，且在各地反复调整、逐步推开。赵世瑜指出，黄仁宇对一条鞭法的社会效果"极不乐观"，而新研究提供了不同资料；他对明代赋役制度不断调整的意义"估计不足"。<span class="tag t-rep">转述</span>（赵世瑜《三读黄仁宇》）更关键的一句是他的判断：<strong>制度的简单和缺乏灵活性，与制度的束缚是两回事</strong>——简单未必是坏事，它可能反而给市场留了空间。<span class="tag t-rep">转述</span>（同上）</p>
+  <p><strong>反证三：帝国的数字能力有硬证据。</strong> 漕粮每年四百万石上下（折色、本色、加耗口径不同），要分省、分仓、分月运到通州与北京；盐引要按场、按商、按引目核销；边饷要按镇、按营、按季发。这些流程没有数目能力根本跑不起来。<span class="tag t-rep">转述</span>（漕粮四百万石为通行说法，具体年度有浮动；本书不引数据表）所以问题不是"没有数字"，是<strong>数字停在操作层，没有上升到决策层</strong>。<span class="tag t-inf">推断</span></p>
+  <p><strong>那这个命题还剩什么？</strong> 剩下一个更窄、也更站得住的版本：<strong>明代有账，但没有预算。</strong> 它知道有多少田、多少丁、多少粮，但它没有一套"先定额、再分配、可审计、可追加"的年度财政程序；支出靠惯例与奏请，收入靠层层摊派。有数据不等于能决策。<span class="tag t-inf">推断</span></p>
+  <p>这个修正很重要。原命题容易被读成"中国不会算账"，那是错的；修正后的命题是"中国会算账，但账本不进入决策"，这才是制度问题。<span class="tag t-inf">推断</span> 为什么账本进不了决策？三个技术原因。<strong>其一，没有年度预算。</strong> 明代的收支按"起运—存留"分省切块，定额来自洪武年间的旧账，几百年不重编；新增开支只能靠"加派"或"奏请"，不能从总盘子里调。<strong>其二，没有独立审计。</strong> 户部核账靠地方申报，申报靠州县书手，书手靠惯例；账与实之间没有第三方校验。<strong>其三，内帑与国库分账，且界限可被皇权突破。</strong> 皇帝可以随时把国库的钱划进内库，反过来不行。<span class="tag t-inf">推断</span></p>
+  <p>三条合起来，就是"有账不能算"：数字在，但数字不可比、不可审、不可调。<strong>这不是算术问题，是程序问题。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>顺带一个反例方向：</strong> 如果"道德代替技术"是主因，那么技术最密集的部门（军事、漕运、河工）应该最先出问题。事实上这些部门恰恰是明代最有制度积累的地方——戚继光的练兵、潘季驯的治河，都是技术成就。<span class="tag t-inf">推断</span>这提示：问题不在"没有技术"，在<strong>技术无法普遍化</strong>——它只能以个人绝技的形式存在，不能变成标准流程。</p>
+  <p><strong>最后一点，也是最容易被忽略的：道德不是无效的，它是廉价的。</strong> 在一个税收成本极高、信息传递极慢的帝国里，用道德约束官员，比建立监察与核算系统便宜得多。选择道德，不是因为它更好，是因为它更省。<span class="tag t-inf">推断</span> 省下来的成本，最后由谁来付，这本书没有正面回答——这是它最大的空白（见专题 C 的第三条批评）。</p>
+</section>
+
+<section id="s16">
+  <h2><span class="num">C</span><span>大历史观的账：赞誉与批评</span><span class="caret">▾</span></h2>
+  <p>黄仁宇的"大历史"（macro-history），按他自己的说法，是"用长时间、远距离的视界重新检讨历史"。<span class="tag t-rep">转述</span>（陈乐民语，转述黄氏定义）</p>
+  <p><strong>赞誉这边</strong>，最有力的一句来自王小波：《万历十五年》之后，中国大陆进入了一个历史书写作和阅读的"黄仁宇时代"。<span class="tag t-rep">转述</span>（王小波语，见媒体汇编）这不是文学圈的客套——它说对了一件事：<strong>这本书改变了历史写作的"可读性标准"</strong>。此前的通俗历史要么是演义，要么是教科书；它证明了严谨的材料可以写成有场景、有判断、有节奏的叙事。</p>
+  <p><strong>辩护这边</strong>，也有值得听的声音。高王凌说，黄仁宇是不可企及、无法代替、无法效仿的，因为他把自己独特的经历揉进了研究。<span class="tag t-rep">转述</span>（高王凌语，见媒体汇编）这话的意思是：他的"有我"是缺点，也是他唯一的来源；抽掉"有我"，这本书就不存在了。<span class="tag t-inf">推断</span></p>
+  <p><strong>批评这边</strong>，三条最硬：</p>
+  <ol>
+    <li><strong>"有我"太强。</strong> 赵世瑜说，黄仁宇的作品与"大历史观"在美国影响甚微，症结在"过于强烈的'有我'"——他先有结论（中国卡在制度技术上），再去组织材料。<span class="tag t-rep">转述</span>（赵世瑜《三读黄仁宇》）
+    </li>
+    <li><strong>印象化概括。</strong> 王汎森批评"中国大历史"的写法"有时未免作了太过印象化的概括，读来竟像是一个外国人在描写中国"。<span class="tag t-rep">转述</span>（转引自媒体汇编，原文未核）
+    </li>
+    <li><strong>缺一层关系。</strong> 吴思指出：全书细写皇帝与官僚、官僚内部、文官与军人三组关系，<strong>偏偏没有专门写官吏集团与农民集团的关系</strong>——而那才是决定命运的基本关系。<span class="tag t-rep">转述</span>（吴思语，见媒体汇编）
+    </li>
+  </ol>
+  <p>第三条最致命，而且和黄仁宇自己的命题冲突：如果财政是核心，那么税收的另一端——农民——不写，账就只算了一半。<span class="tag t-inf">推断</span></p>
+  <p>还有第四条，属于技术层面：史料错漏。万明写过《16 世纪明代财政史的重新检讨——评黄仁宇》，另有对李贽著作误读的专门批评。<span class="tag t-rep">转述</span>（篇目见媒体综述，原文未核）这类批评最不显眼，但对一本书的寿命最致命——观点可以被重估，错字不会。<span class="tag t-inf">推断</span></p>
+  <p><strong>还有一个接受史的事实值得记：这本书在英语学界与中文世界的地位并不对等。</strong> 在英语学界，它长期被归为"给普通读者写的明史"——没有新史料、没有与理论对话，学术引用远少于《十六世纪明代中国之财政与税收》。在中文世界，它成了几代人的历史入门书，甚至成了一个形容词（"黄仁宇式的写法"）。<span class="tag t-rep">转述</span>（赵世瑜"墙内开花墙外香"之评，见其《三读黄仁宇》）</p>
+  <p>这种不对等不是质量差异，是<strong>需求差异</strong>：英语学界不缺明代研究，缺的是可读的综合；中文读者不缺史料，缺的是能把经验组织起来的框架。<span class="tag t-inf">推断</span></p>
+  <p>我的判断：<strong>"大历史"是解释装置，不是研究方法。</strong> 它的价值在于给读者一个可携带的框架（制度技术、数目管理、长时段），它的风险在于这个框架太好用，用久了会把所有材料都压成同一个形状。<span class="tag t-inf">推断</span> 读它正确的姿势，是把它当假设，而不是当结论。</p>
+</section>
+
+<section id="s17">
+  <h2><span class="num">D</span><span>七种死法：把人物当制度切片</span><span class="caret">▾</span></h2>
+  <p>七章七人，很像一组类型学。类型学的好处是清楚：皇帝、调和者、改革者、礼制、清官、将领、思想家——七种位置，七种失败方式。<span class="tag t-inf">推断</span></p>
+  <p>但类型学有代价。<strong>人被功能化了</strong>：万历成了"制度顶端的囚徒"，申时行成了"阴阳调和器"，海瑞成了"道德极端"，戚继光成了"技术依附"。这些标签都对，但它们把一个人的偶然、犹豫、算计、运气都磨掉了。<span class="tag t-inf">推断</span></p>
+  <p>黄仁宇自己知道这个代价。他写人物时大量使用心理描写与场景重建——这既是这本书最好看的地方，也是它最受批评的地方：江政宽说它是"以文学手法撰成的历史著作"，历史想象发挥过头；也有评论指出，场景有据可查，人物心理却少有依据。<span class="tag t-rep">转述</span>（江政宽语；"重判断、轻解释"的批评见三联书评）</p>
+  <p><strong>这不是文笔问题，是证据问题。</strong> 一旦你开始写"他心里想的是"，你就在用小说的方法补史料的空。读者被说服，往往是因为场景可信，而不是因为推论可靠。<span class="tag t-inf">推断</span></p>
+  <p>七个人之间还有一张关系网，书里没有画出来，但它决定了每个人的结局：</p>
+  <ul>
+    <li>张居正—戚继光：信任关系。张倒，戚废。
+    </li>
+    <li>张居正—申时行：前任与继任。申的全部工作，是清理张的遗产而不否定张。
+    </li>
+    <li>申时行—万历：君臣兼师生。申是唯一能在皇帝与群臣之间传话的人，他一走，两边直接对撞。
+    </li>
+    <li>海瑞—整个文官集团：标本与标本柜。他被表彰，也被隔离。
+    </li>
+    <li>李贽—耿定向：论敌兼施主。批判与被供养同时发生。
+    </li>
+  </ul>
+  <p><span class="tag t-inf">推断</span>（关系性质据通行叙述；具体书信往来本书未核）</p>
+  <p>这张网说明：<strong>七个人不是七个独立案例，是同一张网上的七个结点。</strong> 书按人分章，是为了可读；真实的结构是按关系连的。读的时候把这张网补上，很多"性格决定命运"的段落会自动变成"位置决定命运"。<span class="tag t-inf">推断</span></p>
+  <p>所以读这七章，建议做一个动作：<strong>把每章的"心理描写"划掉，只看剩下的事实与制度分析。</strong> 如果论证还站得住，那是史学的胜利；如果站不住，那只是叙事在替你思考。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s18">
+  <h2><span class="num"></span><span>E 「数目字管理」：一个概念的来历与误用</span><span class="caret">▾</span></h2>
+  <p>"数目字管理"（mathematically manageable）是黄仁宇最出名的词，也是最容易被滥用的词。</p>
+  <p>它主要成形于他后来的著作（《资本主义与二十一世纪》《放宽历史的视界》等），核心意思是：<strong>一个国家能否用可核算的数目（人口、土地、税收、预算）来治理，而不是靠伦理、惯例与人情。</strong><span class="tag t-rep">转述</span>（黄仁宇后期著作中的用法，据通行介绍）至于这个词在《万历十五年》里出现到什么程度，各家说法不一，本书按"待核"处理（见附录 D）。</p>
+  <p>误用有三种。</p>
+  <p><strong>第一种，把它当成"中国不会算账"。</strong> 这在事实上站不住（见专题 B）：明代有黄册、鱼鳞图册、会典、则例。真正的差别在"账本能否进入决策程序"，不在"有没有账"。<span class="tag t-inf">推断</span></p>
+  <p><strong>第二种，把它当成"西方自古以来就会算账"。</strong> 现代预算国家是 19 世纪的产物；16 世纪的欧洲同样靠包税、卖官、债务展期过日子。把"数目字管理"当成文明属性，是把一个历史阶段当成民族天赋。<span class="tag t-inf">推断</span></p>
+  <p><strong>第三种，把它当成万能解释。</strong> 一旦接受这个词，所有问题都能归结为"没有数目字管理"，包括不该由它解释的问题（思想、艺术、军事技术）。这正是赵世瑜说的"过于强烈的'有我'"：框架先行，材料随后。<span class="tag t-inf">推断</span></p>
+  <p><strong>它真正有用的地方</strong>，是提醒我们注意一件不显眼的事：<strong>治理的成本，主要不在决策，在核算。</strong> 要知道全国有多少田、多少丁、多少粮、多少军饷，需要一套能自我校验的记录系统；没有它，再正确的政策也无法执行、无法评估、无法追责。<span class="tag t-inf">推断</span> 这一点，与《挣扎的帝国》里"王朝在生态与财政压力下反复重启"的图景，是能对上的。</p>
+</section>
+
+<section id="s19">
+  <h2><span class="num"></span><span>F 1587 年的世界：同一年，别处在干什么</span><span class="caret">▾</span></h2>
+  <p>这本书有一个盲区：它几乎不看国外。补上这个坐标，判断会变。</p>
+  <p><strong>英国。</strong> 1587 年 2 月 8 日，苏格兰女王玛丽在福瑟林盖城堡被处死；4 月，德雷克率舰队突袭加的斯港，英国人称"烧了西班牙国王的胡子"。次年，西班牙无敌舰队出征失败。<span class="tag t-rep">转述</span>（通行英国史年表）这些事的意义不在胜负，在<strong>动员能力</strong>：造舰、征船、筹饷、补给、情报，一年之内组织起来。这不是"西方更聪明"，是<strong>它们已经有一套能把资源变成舰队的手续</strong>。<span class="tag t-inf">推断</span></p>
+  <p><strong>日本。</strong> 1587 年，丰臣秀吉发布驱逐传教士的命令；1588 年，又推行"刀狩"，收缴民间武器、登记土地与身份。<span class="tag t-rep">转述</span>（通行日本史年表）这两件事，一件是宗教管制，一件是<strong>社会登记</strong>——都是把人力与武力纳入可计算范围的动作。日本当时没有明朝那样的文官系统，却在做类似的事。<span class="tag t-inf">推断</span></p>
+  <p><strong>欧洲的财政。</strong> 16 世纪后期，热那亚银行家替西班牙王室周转美洲白银，安特卫普与里昂的金融市场在给各国战争融资；同一时期，白银经马尼拉与日本流入中国，成为一条鞭法得以推行的重要条件。<span class="tag t-rep">转述</span>（白银流动与一条鞭法的关系，见弗兰克《白银资本》等研究；本书未核原书）<strong>换句话说：明朝的"技术调整"，本身就依赖全球贸易。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>明朝。</strong> 同一年，海瑞死在南京，戚继光在一年内死去，皇帝在与群臣争立储，张居正的改革正在被逐项废除。<span class="tag t-rep">转述</span>（本书各章）</p>
+  <p>四组事实放在一起，可以得一个不太舒服的结论：<strong>1587 年不是"世界都很平静"，是"只有明朝把这一年过成了无事"。</strong> 别处在把手艺变成制度，明朝在把制度变成惯例。<span class="tag t-inf">推断</span></p>
+  <p>但这个结论要收着说。第一，明朝并非没有制度创新：一条鞭法、考成法、募兵、边墙与敌台，都是。第二，"别处"也不是整体先进：欧洲此时还在打宗教战争，日本刚统一，奥斯曼与萨法维在中东鏖战。差别不在"谁更现代"，在<strong>谁能把一次成功变成可复制的流程</strong>。<span class="tag t-inf">推断</span></p>
+  <p>这一点，恰好是本书七章反复演示的东西：海瑞的成功不可复制，戚继光的成功不可复制，张居正的成功也不可复制。<strong>一个只能产生"不可复制的成功"的系统，遇到需要持续动员的局面，就只剩下一次机会。</strong><span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s20">
+  <h2><span class="num"></span><span>G 史料类型与可信度：这本书用什么写成</span><span class="caret">▾</span></h2>
+  <p>黄仁宇用的材料，按可信度可以分四层。分清楚，才知道哪句话能引、哪句话只是气氛。</p>
+  <p><strong>第一层：实录与官修史。</strong>《明实录》是按日排的朝廷记录：谁上奏、谁被罚、谁升迁、谁致仕。它的优点是时间准、事件全；缺点是只有朝廷视角，且经过编纂者的取舍。书里凡涉及日期、官职、诏令的地方，底子多半在这一层。<span class="tag t-rep">转述</span>（明代史料体系通例；本书各章注释）</p>
+  <p><strong>第二层：奏疏与政书。</strong> 奏疏是当事人写给朝廷的话，政书（会典、则例）是制度的规定。这一层能提供"制度怎么说"，但不能提供"制度怎么做"——规定与实际执行之间，往往隔着一层层的变通。<span class="tag t-inf">推断</span></p>
+  <p><strong>第三层：笔记与野史。</strong> 海瑞买两斤肉、张居正回乡的仪仗里有几名火枪手、戚继光能写诗——这些细节大多出自笔记。笔记的价值是生活质感，风险是以讹传讹。黄仁宇用得很省，但每次用都放在关键处：让一个"类型"变回一个人。<span class="tag t-inf">推断</span></p>
+  <p><strong>第四层：作者的场景重建与心理描写。</strong> 这一层没有出处，是文学。它承担了全书最动人的部分，也承担了最大的批评。<span class="tag t-inf">推断</span></p>
+  <p>四层混用时，最危险的不是造假，是<strong>滑移</strong>：从"史料说他在场"滑到"史料说他在想什么"。前者可核，后者不可核，但读者读起来是同一句话。<span class="tag t-inf">推断</span></p>
+  <p>所以引这本书有一条简单规则：<strong>能引事实，不能引心情。</strong>"海瑞卒于万历十五年十一月十三日"可以引；"他心里明白这个王朝已经没有指望"不能引，那是作者替他说的。<span class="tag t-inf">推断</span></p>
+  <p>顺带说一个版本层面的坑：中文版是作者自己改写的，英文版与中文版在语气与详略上并不一致。<strong>中英对读时发现的"矛盾"，多半不是翻译错误，是作者两次写作的差异。</strong><span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s21">
+  <h2><span class="num"></span><span>H 这本书没写的七件事</span><span class="caret">▾</span></h2>
+  <p>一本书的空白，往往比它写了什么更能说明它的立场。七章之外，至少有七块地方是空的。</p>
+  <p><strong>一、农民。</strong> 吴思的批评最准：全书细写皇帝与官僚、官僚内部、文官与军人，偏偏没有专门写官吏与农民。而财政的另一端就是农民——税从他们身上出，役从他们身上征。不写他们，账只算了一半。<span class="tag t-rep">转述</span>（吴思语，见媒体汇编）<span class="tag t-inf">推断</span></p>
+  <p><strong>二、女性。</strong> 郑贵妃、李太后、宫女、命妇，在书里都是功能性的：引发立储之争、提供教育、构成宫廷开支。她们没有自己的章节。这不是黄仁宇独有的问题，是明代史料本身的问题——但读者应该知道这是材料的边界，不是历史的边界。<span class="tag t-inf">推断</span></p>
+  <p><strong>三、白银与全球贸易。</strong> 一条鞭法能推行，前提是白银充足；16 世纪后期美洲与日本白银大量流入，是这个前提的一部分。书里几乎不谈这条线。<span class="tag t-inf">推断</span>（白银流动与明后期财政的关系，见弗兰克《白银资本》等研究，本书未核原书）</p>
+  <p><strong>四、气候与灾害。</strong> 书开篇提到 1587 年的旱、涝、疫、震，然后说"都不算大灾"，就过去了。卜正民后来把气候放到了中心位置：小冰期、季风异常、粮食减产，与王朝的财政危机同步。<span class="tag t-rep">转述</span>（卜正民《挣扎的帝国》主旨）</p>
+  <p><strong>五、军事技术。</strong> 戚继光章写了编制与阵法，但没写火器的技术细节与后勤：一门炮要多少铜、多少火药、多少工匠，运输靠什么。这些数字决定了他能打什么仗。<span class="tag t-inf">推断</span></p>
+  <p><strong>六、基层行政。</strong> 里甲、粮长、老人、社学——帝国真正接触百姓的层级，在书里几乎不出现。七章全在高层：皇帝、首辅、巡抚、总兵、思想家。<strong>这是一本"上层结构"的书。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>七、法律与诉讼。</strong> 明律、问刑条例、地方官的判牍，是理解"道德代替技术"最直接的材料——因为判案正是道德与技术交接的地方。书里只在海瑞章略微触及。<span class="tag t-inf">推断</span></p>
+  <p>七块空白加起来，指向同一个偏向：<strong>这本书解释的是"决策层为什么不能决策"，不是"社会为什么不能发展"。</strong> 它把镜头对准权力，所以看得清权力的僵硬，也看不见权力之外的活动。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s22">
+  <h2><span class="num"></span><span>I 1587 年之后：三十三年的连锁</span><span class="caret">▾</span></h2>
+  <p>这本书停在 1587 年，但它的论点要在后面三十三年里才见分晓。</p>
+  <p><strong>1592 年，日本入侵朝鲜，明朝出兵。</strong> 这场战争打了七年（1592–1598，中间议和停顿），耗费巨大，辽东精锐被抽调，女真在东北坐大。<span class="tag t-rep">转述</span>（万曆朝鲜之役通行叙述）</p>
+  <p><strong>1596 年起，矿税监四出。</strong> 皇帝派太监到各地征矿税、商税，与地方官、士绅、商人反复冲突。这是"内帑"与"国库"分账被彻底突破的时刻，也是皇帝绕过文官系统直接抓钱的尝试。<span class="tag t-rep">转述</span>（万历矿税监通行叙述）</p>
+  <p><strong>1601 年，立储之争以皇帝让步告终</strong>，长子朱常洛被立为太子。争了十五年，最后回到礼法原处——<strong>这十五年的代价，是君臣之间最后一点信任。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>1619 年，萨尔浒之战，明军四路出兵、三路溃败。</strong> 这本书的附录二专门讨论这一役，附了作者手绘的进军图。<span class="tag t-rep">转述</span>（中文增订本附录二）它证明的不是"明军不能打"，是<strong>动员与指挥系统已经无法支撑一场远程协同作战</strong>。<span class="tag t-inf">推断</span></p>
+  <p><strong>1620 年，万历崩。</strong> 此后泰昌在位仅一月，天启年间魏忠贤专权，1627 年崇祯即位，1644 年明亡。<span class="tag t-rep">转述</span>（通行年表）</p>
+  <p>把这条链和书里的七章对上，会看到一个模式：<strong>每一个"无事之年"，都在消耗存量；存量耗尽时，任何一件小事都能触发崩溃。</strong> 1587 年的价值，是让你看见存量的样子——它还在，但已经不增加了。<span class="tag t-inf">推断</span></p>
+  <p>这也回答了一个常见的质疑："既然 1587 年什么也没发生，凭什么说它重要？"答案是：<strong>它重要的方式，和地震前的那一年重要一样——不是因为那一年发生了什么，是因为那一年之后再也没有别的可能。</strong><span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s23">
+  <h2><span class="num"></span><span>J 与《挣扎的帝国》对读：两种因果</span><span class="caret">▾</span></h2>
+  <p>黄仁宇和卜正民写的是同一段历史，但他们的因果模型几乎不重叠。把两本书放在一起，能看清"解释"这件事本身的分量。</p>
+  <p><strong>时间尺度不同。</strong> 黄仁宇切一年（1587），卜正民切四百年（元与明，约 1271–1644，他把两朝当作一个连续体）。<span class="tag t-rep">转述</span>（卜正民该书的分期主张）尺度决定问题：切一年，你问"这个系统此刻为什么不动"；切四百年，你问"这个系统凭什么维持这么久"。<strong>同一个对象，两个问题，两套答案，都不算错。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>因果位置不同。</strong> 黄仁宇把原因放在决策层：财政无法核算、官僚靠人情、改革靠人身。卜正民把原因放在更外一层：季风、小冰期、水旱、瘟疫、白银流动、商业网络。<span class="tag t-rep">转述</span>（卜正民该书主旨；气候与明末危机的关系见"17 世纪危机"相关研究）一个向内看制度，一个向外看环境。<span class="tag t-inf">推断</span></p>
+  <p><strong>道德位置不同。</strong> 黄仁宇是批判者：他有一个"应该"（应该能数目字管理），所以明代的"不能"是失败。卜正民更像观察者：他问一个文明如何在压力下反复重启，所以"维持"本身就是成就。<span class="tag t-inf">推断</span></p>
+  <p>两种解释可以合成一个更完整的图景：<strong>环境压力解释"什么时候出事"，制度技术解释"出事时能调动多少"。</strong> 明末的灾难是两条曲线同时到顶——气候最坏的几十年，正好是财政最僵的几十年。<span class="tag t-inf">推断</span></p>
+  <p>但合成也有代价：一旦两条都用，任何事都能解释，也就等于没解释。所以更诚实的做法是<strong>分工</strong>：要判断"这个王朝为什么不能自我更新"，读黄仁宇；要判断"它为什么能撑这么久"，读卜正民。<span class="tag t-inf">推断</span></p>
+  <p>一个可以检验的分歧点是明亡主因。财政派会说：加派三饷、军费失控、白银断流，是财政崩溃。气候派会说：小冰期导致连年歉收，饥民变成流寇，财政只是结果。<span class="tag t-rep">转述</span>（两条解释线在"17 世纪危机"研究中长期并存）这个问题至今没有定论，而它的存在本身就说明：<strong>单一因果的历史写作，无论多好看，都只是半个答案。</strong><span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s24">
+  <h2><span class="num"></span><span>K 这个方法能不能搬走</span><span class="caret">▾</span></h2>
+  <p>"选一个无事之年，写七种位置"是一个可以搬走的方法。搬之前，先看它需要什么条件。</p>
+  <p><strong>条件一：有稳定的位置结构。</strong> 七个位置之所以成立，是因为明代的高层结构几十年没变：皇帝、首辅、改革者、礼制、清官、将领、思想家。如果组织每两年重组一次，位置就不成立，只能写"事件"。<span class="tag t-inf">推断</span></p>
+  <p><strong>条件二：有可核的记录。</strong> 黄仁宇能用实录、奏疏、笔记，是因为明代留下了这些东西。换成一家没有会议记录、没有台账的公司，同样的写法只能靠访谈与回忆，可信度立刻降一档。<span class="tag t-inf">推断</span></p>
+  <p><strong>条件三：真的有一个"无事"的年份。</strong> 多数组织没有。它们的常态就是危机连着危机，选不出"无事之年"；这时候硬选，等于把危机年伪装成常态年，结论会失真。<span class="tag t-inf">推断</span></p>
+  <p>三个条件都满足时，这个方法很好用；缺一个，就会退化成"用七个人物讲一个观点"的散文。<span class="tag t-inf">推断</span></p>
+  <p><strong>一个可以自己做的练习：</strong> 给你所在的组织写七个位置——最高决策者、协调者、改革者、制度守门人、道德标杆、技术专家、批评者。每个位置写三件事：他被什么限制、他有没有别的选择、换人会不会不同。写完你会发现两件事：<strong>有些位置根本不存在（比如"批评者"），而有些位置由同一个人兼任。</strong> 这两件事，比任何人物评价都更能说明这个组织的结构。<span class="tag t-inf">推断</span></p>
+  <p><strong>这个练习的风险也要说清。</strong> 它会把活人变成位置，把偶然变成必然。做完之后，记得把每个人的名字、脾气、运气再放回去——<strong>结构解释"为什么总是这样"，个人解释"为什么是这一次"。</strong> 两者缺一，都会失真。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s25">
+  <h2><span class="num"></span><span>L 三个反例：如果黄仁宇错了</span><span class="caret">▾</span></h2>
+  <p>一本书的强度，要看它能不能承受反例。这本书至少有三个。</p>
+  <p><strong>反例一：明朝其实能动员。</strong> 1592 年日本侵朝，明朝跨海出兵，前后投入数万兵力，战争断续打了七年。这需要征调、运输、发饷、赏功，一整套流程。如果这个系统真的"不能数目字管理"，它打不了这场仗。<span class="tag t-rep">转述</span>（万历朝鲜之役通行叙述）</p>
+  <p>所以更准确的说法是：<strong>它不是不能动员，是只能为"战争"这种最高优先级的任务动员。</strong> 战争可以绕过常规财政，用加派、捐纳、截留解决；日常治理没有这种特权。这解释了明代一个奇怪的特征：<strong>打仗还行，治理很烂。</strong><span class="tag t-inf">推断</span></p>
+  <p><strong>反例二：清朝继承了同一套文官系统，却撑了近三百年。</strong> 科举、六部、督抚、礼制，几乎原样接手；但清朝多了几样东西：八旗的军事贵族、理藩院的边疆体制、摊丁入亩的税制简化、以及一个更稳定的皇位继承安排。<span class="tag t-rep">转述</span>（清代制度通例）如果"道德代替技术"必然导致崩溃，清朝不该活得比明朝久。<span class="tag t-inf">推断</span></p>
+  <p><strong>反例三：德川日本同样以礼制与身份治国，却维持了二百五十年和平。</strong> 士农工商的身份固化、朱子学的官方地位、参勤交代的财政安排，都是"用仪式与身份替代行政"的做法；它没有变成明朝，而是变成了一种高度城市化的稳定社会。<span class="tag t-rep">转述</span>（德川制度通例）</p>
+  <p>三个反例指向同一个结论：<strong>黄仁宇的诊断可能成立，但他的"必然"不成立。</strong> 道德治理成本低、效率也低，但它不一定导致崩溃；崩溃需要外部冲击——财政断流、气候灾变、军事失败——三者叠加。<span class="tag t-inf">推断</span></p>
+  <p>这恰好接上卜正民的线：制度解释"脆弱性"，环境解释"触发"。<strong>一本书告诉你玻璃有多薄，另一本书告诉你石头什么时候飞来。</strong> 只读一本，你会以为薄就是碎的原因。<span class="tag t-inf">推断</span></p>
+  <p>所以对这本书最公平的评价是：<strong>它成功地解释了"为什么改不动"，没有成功解释"为什么一定会亡"。</strong> 前半句是它的贡献，后半句是它的越界。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s26">
+  <h2><span class="num">A</span><span>七章标题中英对照</span><span class="caret">▾</span></h2>
+  <table>
+    <thead><tr><th>章</th><th>英文（1981 耶鲁版）</th><th>中文（1982 中华书局版）</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>The Wan-li Emperor</td><td>万历皇帝</td></tr>
+      <tr><td>2</td><td>Shen Shih-hsing, First Grand-Secretary</td><td>首辅申时行</td></tr>
+      <tr><td>3</td><td>A World without Chang Chü-cheng</td><td>世间已无张居正</td></tr>
+      <tr><td>4</td><td>The Living Ancestor</td><td>活着的祖宗</td></tr>
+      <tr><td>5</td><td>Hai Jui, the Eccentric Model Official</td><td>海瑞——古怪的模范官僚</td></tr>
+      <tr><td>6</td><td>Ch'i Chi-kuang, the Lonely General</td><td>戚继光——孤独的将领</td></tr>
+      <tr><td>7</td><td>Li Chih, a Divided Conscience</td><td>李贽——自相冲突的哲学家</td></tr>
+    </tbody>
+  </table>
+  <p>章题本身就是论点。"A World without Chang Chü-cheng"（没有张居正的世界）比"世间已无张居正"更冷：前者是一个空间，后者是一声感叹。<span class="tag t-inf">推断</span></p>
+  <p>英文版的两个附录是 1590 年两次召对的记录（2 月 5 日、8 月 25 日），中文增订本的附录更多，且各印次篇目不同。<span class="tag t-rep">转述</span>（馆藏目录与各版目录）</p>
+</section>
+
+<section id="s27">
+  <h2><span class="num">B</span><span>关键术语</span><span class="caret">▾</span></h2>
+  <table>
+    <thead><tr><th>词</th><th>意思</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td>大历史（macro-history）</td><td>长时段、远距离、宽视野地看历史</td><td>是解释框架，不是研究方法</td></tr>
+      <tr><td>数目字管理</td><td>用可核算的数目治理国家</td><td>主要见于后期著作，本书用法待核</td></tr>
+      <tr><td>阳／阴</td><td>明面上的道理／实际的人情利益</td><td>第 2 章的核心概念</td></tr>
+      <tr><td>一条鞭法</td><td>赋役折银、按亩合并征收</td><td>张居正时期推广，非其首创</td></tr>
+      <tr><td>考成法</td><td>给官员定指标、按期考核</td><td>张居正改革的核心行政工具</td></tr>
+      <tr><td>清丈</td><td>重新丈量土地、查出隐田</td><td>张居正财政改革的基础</td></tr>
+      <tr><td>卫所制</td><td>军户世袭、屯田自养的兵制</td><td>明中叶后败坏，改用募兵</td></tr>
+      <tr><td>经筵／日讲</td><td>为皇帝讲学的制度</td><td>既是教育，也是合法性仪式</td></tr>
+      <tr><td>祖制</td><td>祖宗成法</td><td>明代政治的最高合法性来源</td></tr>
+      <tr><td>廷杖</td><td>在殿廷杖责大臣</td><td>皇权在礼制内的极端表达</td></tr>
+      <tr><td>国本之争</td><td>立储之争（万历十四年起）</td><td>争的是继承权，测的是解释权</td></tr>
+      <tr><td>内帑</td><td>皇帝的私库</td><td>与太仓（国库）分账，界限常被突破</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s28">
+  <h2><span class="num">C</span><span>版本与版权</span><span class="caret">▾</span></h2>
+  <p><strong>英文版</strong></p>
+  <table>
+    <thead><tr><th>年份</th><th>版本</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>1981</td><td>Yale University Press 精装</td><td>xiii + 278 页，8 页图版，Goodrich 序</td></tr>
+      <tr><td>1982</td><td>Yale 平装</td><td>310 页，ISBN 9780300028843</td></tr>
+    </tbody>
+  </table>
+  <p><strong>中文版</strong></p>
+  <table>
+    <thead><tr><th>年份</th><th>版本</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>1982-05</td><td>中华书局初版</td><td>274 页，18.9 万字，作者自译</td></tr>
+      <tr><td>后续</td><td>增订本／纪念本／大字本／精装</td><td>附录逐版增加，篇目不同</td></tr>
+    </tbody>
+  </table>
+  <p>中文增订本常见附录：《神宗实录》摘录（一、二）、1619 年的辽东战役（附手绘图）、《万历十五年》和我的"大"历史观、关于《万历十五年》的三数事、万历皇帝：长期荒废政事与消极对抗、陶希圣读后记。<span class="tag t-rep">转述</span>（各版目录；具体印次篇目有差异）</p>
+  <p><strong>版权：三地不同步。</strong></p>
+  <table>
+    <thead><tr><th>法域</th><th>规则</th><th>进入公有领域</th></tr></thead>
+    <tbody>
+      <tr><td>中国</td><td>终身 + 50（黄仁宇 2000 年卒）</td><td>2051-01-01</td></tr>
+      <tr><td>美国</td><td>1981 年出版 + 95</td><td>2077-01-01</td></tr>
+      <tr><td>英国／欧盟</td><td>终身 + 70</td><td>2071-01-01</td></tr>
+    </tbody>
+  </table>
+  <p>因此本书按 C 级处理，原书档为 0。</p>
+</section>
+
+<section id="s29">
+  <h2><span class="num">D</span><span>待核实清单</span><span class="caret">▾</span></h2>
+  <ol>
+    <li>台湾版的出版社与年份（常见说法为食货出版社，未见一手）。
+    </li>
+    <li>"增订纪念本"的确切出版年与新增篇目（不同印次目录不一致）。
+    </li>
+    <li>中文初版 ISBN（坊间著录 9787101014914，疑为后来印次）。
+    </li>
+    <li>英文版被多少家出版社拒绝（"十二家"之说流传，未见一手）。
+    </li>
+    <li>"数目字管理"在本书正文中是否成词、出现在哪一章。
+    </li>
+    <li>1983 年美国图书奖：获奖说与两次提名说并存。
+    </li>
+    <li>明代文官总数（"两万余人"为常见估计，口径含京官、地方官与否不一）。
+    </li>
+    <li>漕粮四百万石的确切年度与折色比例。
+    </li>
+  </ol>
+</section>
+
+<section id="s30">
+  <h2><span class="num"></span><span>E 引文与档位说明</span><span class="caret">▾</span></h2>
+  <p><strong>核验级别：C（二手转引）。</strong> 本书没有合法可用的全文：黄仁宇 2000 年去世，中国要到 2051 年才进入公有领域，1981 年英文版在美国也要到 2077 年。因此全书不引一句原文，不标页码。</p>
+  <p><strong>四档的实际分布</strong></p>
+  <table>
+    <thead><tr><th>档位</th><th>使用场合</th></tr></thead>
+    <tbody>
+      <tr><td>原书</td><td>0 处——C 级书不引原文</td></tr>
+      <tr><td>作者谈话</td><td>0 处——见下</td></tr>
+      <tr><td>转述</td><td>目录、版本、馆藏记录、书评与学术批评的概括（约四十处）</td></tr>
+      <tr><td>推断</td><td>我的分析：章节功能、命题检验、方法批评、中外对照（约七十处）</td></tr>
+    </tbody>
+  </table>
+  <p><strong>为什么"作者谈话"也是 0。</strong> 这本书里有大量作者自述：自序、附录《〈万历十五年〉和我的"大"历史观》、《关于〈万历十五年〉的三数事》。但它们都是<strong>书内文本</strong>，不是书外言论；按本档的判据（访谈、书信、书外自述），它们不能进这一档。黄仁宇的回忆录《黄河青山》属书外，但本书未核到原文，只能留空。<span class="tag t-inf">推断</span></p>
+  <p><strong>与先例的档位分布比较。</strong> 批 32《The Proving Ground》是 C 级，分布为 0 / 8 / 41 / 134；本书为 0 / 0 / 68 / 134。差别在"作者谈话"：那本有作者访谈可核，这本的作者自述全在书内，不能进档。可见同一级别下，档位分布取决于<strong>材料形态</strong>，不取决于执行尺度。<span class="tag t-inf">推断</span></p>
+  <p><strong>页码为什么不引。</strong> 274 页、310 页、大字本三种版式，页码互不通用；中文版又经作者改写。跨版引页码，等于制造一个不存在的共同坐标。引章，是这本书唯一诚实的引法。</p>
+  <p><strong>一处需要读者自己判断的地方。</strong> 这本书的人物心理描写，几乎没有史料依据。本书在正文里多次提示"把心理描写划掉再看论证"；哪些段落经得起这个手术，需要读者自己试。<span class="tag t-inf">推断</span></p>
+</section>
+
+<section id="s31">
+  <h2><span class="num"></span><span>F 人名与书名对照</span><span class="caret">▾</span></h2>
+  <table>
+    <thead><tr><th>中文</th><th>英文（耶鲁版拼法）</th><th>身份</th><th>生卒</th></tr></thead>
+    <tbody>
+      <tr><td>万历（朱翊钧）</td><td>The Wan-li Emperor</td><td>明朝第十四帝</td><td>1563–1620</td></tr>
+      <tr><td>张居正</td><td>Chang Chü-cheng</td><td>首辅（1572–1582）</td><td>1525–1582</td></tr>
+      <tr><td>申时行</td><td>Shen Shih-hsing</td><td>首辅（1583–1591）</td><td>1535–1614</td></tr>
+      <tr><td>海瑞</td><td>Hai Jui</td><td>南京右都御史</td><td>1514–1587</td></tr>
+      <tr><td>戚继光</td><td>Ch'i Chi-kuang</td><td>总兵，蓟镇</td><td>1528–1588</td></tr>
+      <tr><td>李贽</td><td>Li Chih</td><td>知府、讲学者</td><td>1527–1602</td></tr>
+      <tr><td>冯保</td><td>Feng Pao</td><td>司礼监太监</td><td>？–1583</td></tr>
+      <tr><td>郑贵妃</td><td>—</td><td>万历宠妃，皇三子生母</td><td>1565–1630</td></tr>
+      <tr><td>耿定向</td><td>Keng Ting-hsiang</td><td>理学家，李贽论敌</td><td>1524–1596</td></tr>
+      <tr><td>潘季驯</td><td>P'an Chi-hsün</td><td>河道总理</td><td>1521–1595</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag t-rep">转述</span>（耶鲁版拼法据馆藏目录与书评；生卒年据通行工具书）郑贵妃在英文版中通常以 "the Chêng concubine" 一类称谓出现，无固定拼法，故留空。<span class="tag t-inf">推断</span></p>
+  <p><strong>一处提醒。</strong> 耶鲁版用的是威妥玛—翟理斯式拼法（Wade-Giles），与今天的汉语拼音不同：Chang Chü-cheng 是张居正，不是"常居正"。检索英文文献时用旧拼法，命中率会高很多。<span class="tag t-rep">转述</span>（拼法体系）</p>
+</section>
+
+<section id="s32">
+  <h2><span class="num"></span><span>G 延伸阅读（五本）</span><span class="caret">▾</span></h2>
+  <ul>
+    <li><strong>《十六世纪明代中国之财政与税收》</strong>（黄仁宇，1974）：这本的底本。先读它，再读《万历十五年》，能看出哪些判断有数据、哪些是推论。
+    </li>
+    <li><strong>《中国大历史》</strong>（黄仁宇）：同一框架的长时段版。适合检验"大历史"到底是方法还是口吻。
+    </li>
+    <li><strong>《挣扎的帝国：元与明》</strong>（卜正民，2010）：把气候、生态、商业放进因果链。与本篇专题 J 对读。
+    </li>
+    <li><strong>《剑桥中国史》第七、八卷</strong>（明代）：标准学术综述，用来校正本书的印象化概括。
+    </li>
+    <li><strong>《明史》</strong>：正史本传。对照读七个人，能看出"传记"与"结构分析"各自能说什么、不能说什么。
+    </li>
+  </ul>
+</section>
+
+<footer>
+  生成于 2026-11-22 · 来源清单与交叉验证记录见同目录 <code>万历十五年-来源清单.md</code><br>
+  本书按 <b>C 级（二手转引）</b>处理：不引原文、不标页码，事实以目录、版本与书评为据，判断以「推断」标注。请以原书复核。
+</footer>
+</main>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    progress.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    var cur = sections.length ? sections[0].id : null;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i].getBoundingClientRect().top <= 130) cur = sections[i].id;
+    }
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('active', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  document.querySelectorAll('main section > h2').forEach(function(h){
+    h.setAttribute('role','button');
+    h.setAttribute('tabindex','0');
+    h.setAttribute('aria-expanded','true');
+    function toggle(){
+      var sec = h.parentElement;
+      var collapsed = sec.classList.toggle('collapsed');
+      h.setAttribute('aria-expanded', String(!collapsed));
+    }
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  document.getElementById('expand-all').addEventListener('click', function(){
+    document.querySelectorAll('main section.collapsed').forEach(function(s){
+      s.classList.remove('collapsed');
+      var h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded','true');
+    });
+  });
+  document.getElementById('collapse-all').addEventListener('click', function(){
+    document.querySelectorAll('main section').forEach(function(s){
+      s.classList.add('collapsed');
+      var h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+;/* ===== pad-2026-10-04 · 目录抽屉 + 主题切换 ===== */
+(function(){
+  var root = document.documentElement, KEY = 'ra-theme';
+  function sys(){ return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  function saved(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function paint(t){
+    root.setAttribute('data-theme', t);
+    var b = document.getElementById('themebtn');
+    if (b) b.textContent = (t === 'dark') ? '☀ 浅色' : '◐ 深色';
+  }
+  paint(saved() || sys());
+  var tb = document.getElementById('themebtn');
+  if (tb) tb.addEventListener('click', function(){
+    var n = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, n); } catch(e) {}
+    paint(n);
+  });
+  try {
+    if (window.matchMedia && !saved()) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var on = function(){ if (!saved()) paint(sys()); };
+      if (mq.addEventListener) mq.addEventListener('change', on); else if (mq.addListener) mq.addListener(on);
+    }
+  } catch(e) {}
+  var bd = document.body, nb = document.getElementById('navbtn'), sc = document.getElementById('navscrim');
+  function set(on){
+    bd.classList.toggle('nav-open', on);
+    if (nb) nb.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (nb) nb.addEventListener('click', function(){ set(!bd.classList.contains('nav-open')); });
+  if (sc) sc.addEventListener('click', function(){ set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  Array.prototype.forEach.call(document.querySelectorAll('#toc a'), function(a){
+    a.addEventListener('click', function(){ if (window.innerWidth <= 900) set(false); });
+  });
+})();
+</script>
+</body>
+</html>
