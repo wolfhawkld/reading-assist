@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* pad-2026-10-04 深色：尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《Brave New World》阅读指引与结构解剖</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --talk:#8a4b7a; --talk-bg:#f8e9f4;
+  --warn:#a33;
+  /* pad-2026-10-04 · 原硬编码浅色提为变量，供深色覆盖 */
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232; --cardread:#fcfbf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .1s linear}
+aside{
+  position:fixed;top:0;left:0;bottom:0;width:252px;overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--line);padding:22px 18px 40px;
+}
+aside .brand{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;margin-bottom:2px}
+aside .brand small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px;margin-top:4px}
+aside nav{margin-top:18px}
+aside nav a{
+  display:block;padding:5px 10px;margin:1px 0;border-radius:6px;
+  color:var(--ink2);text-decoration:none;font-size:12.5px;line-height:1.5;
+  border-left:2px solid transparent;
+}
+aside nav a:hover{background:var(--hover);color:var(--ink)}
+aside nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+aside nav .grp{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin:16px 0 6px;padding-left:10px;font-weight:600}
+aside .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+aside .tools button{
+  font:inherit;font-size:11.5px;padding:4px 10px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);
+}
+aside .tools button:hover{border-color:var(--accent);color:var(--accent)}
+main{margin-left:252px;padding:0 40px 120px;max-width:900px}
+.hero{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:15px;font-style:italic;margin-bottom:20px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 24px;font-size:13px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;display:inline-block;min-width:52px}
+.legend{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.legend h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.legend ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.legend li{margin:3px 0}
+section{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:flex-start;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:15px;flex:0 0 auto;padding-top:2px;min-width:26px}
+h2 .caret{color:var(--ink3);font-size:12px;margin-left:auto;transition:transform .18s;flex:0 0 auto;padding-top:5px}
+section.collapsed h2 .caret{transform:rotate(-90deg)}
+section.collapsed > *:not(h2){display:none}
+h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:14px;font-weight:600;margin:20px 0 6px;color:var(--ink2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+blockquote{
+  margin:14px 0;padding:12px 16px;background:var(--panel);
+  border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:14px;
+}
+blockquote p{margin:4px 0}
+blockquote .gloss{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2)}
+td{color:var(--ink2)}
+td b,td strong{color:var(--ink)}
+.tag{
+  display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;
+  vertical-align:1px;white-space:nowrap;font-weight:500;
+}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-talk{background:var(--talk-bg);color:var(--talk)}
+.warnbox{
+  margin:14px 0;padding:12px 16px;background:var(--warnbg);border:1px solid var(--warnline);
+  border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--warnink);
+}
+.keybox{
+  margin:16px 0;padding:14px 18px;background:var(--accent-bg);
+  border-radius:10px;font-size:14px;color:var(--boxink);
+}
+.keybox strong{color:var(--keyink)}
+.quote-cn{color:var(--ink2)}
+footer{padding:40px 0 0;color:var(--ink3);font-size:12.5px}
+@media(max-width:900px){
+  /* pad-2026-10-04 · 目录不再整体消失，改为可滑出的抽屉 */
+  aside{
+    display:block;width:min(86vw,320px);z-index:120;
+    transform:translateX(-102%);transition:transform .22s ease;
+  }
+  body.nav-open aside{transform:none}
+  main{margin-left:0;padding:0 20px 80px}
+  .hero{padding-top:58px}
+}
+
+/* 返回书目总览 */
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;
+  font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;
+  border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+
+/* ===== pad-2026-10-04 · 深色主题；data-theme 由 <head> 同步脚本设置，避免白闪 ===== */
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4; --cardread:#1a1c20;
+}
+:root[data-theme="dark"] .backlink{box-shadow:none}
+:root[data-theme="dark"] aside{box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* ===== pad-2026-10-04 · 浮动控件（目录 / 主题）===== */
+#ctl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:130;display:flex;gap:8px}
+#ctl button{-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+#ctl button:hover{color:var(--ink);border-color:var(--accent)}
+#ctl #navbtn{display:none}
+/* ★ 必须带 #ctl 前缀：`#ctl button{display:flex}` 是 (1,0,1)，裸 `#navbtn` 只有 (1,0,0) 压不过它 */
+@media(max-width:900px){#ctl #navbtn{display:flex}}
+#navscrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:110;opacity:0;
+  pointer-events:none;transition:opacity .2s}
+body.nav-open #navscrim{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="ctl">
+  <button id="navbtn" type="button" aria-controls="toc" aria-expanded="false">☰ 目录</button>
+  <button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button>
+</div>
+<div id="navscrim"></div>
+
+<aside>
+  <div class="brand">《Brave New World》<small>阅读指引与结构解剖 · 2026-12-14</small></div>
+  <div class="tools">
+    <button id="expand-all">全部展开</button>
+    <button id="collapse-all">全部折叠</button>
+  </div>
+  <nav id="toc">
+    <div class="grp">上部 · 速览</div>
+    <a href="#s0">1 这份报告怎么用</a>
+    <a href="#s1">2 一句话定位：不是预言，是账本</a>
+    <a href="#s2">3 全书骨架：18 章是一个漏斗</a>
+    <a href="#s3">4 六个核心判断</a>
+    <a href="#s4">5 三种读法</a>
+    <div class="grp">下部 · 逐段深挖</div>
+    <a href="#s5">6 版本、中译与书名</a>
+    <a href="#s6">7 争议与局限</a>
+    <a href="#s7">8 第 1–2 章：把「人」变成产品</a>
+    <a href="#s8">9 第 3 章：三段并置</a>
+    <a href="#s9">10 第 4–5 章：一个错位的人与一场团结会</a>
+    <a href="#s10">11 第 6–7 章：去保留地的路</a>
+    <a href="#s11">12 第 8 章：Linda 与 John</a>
+    <a href="#s12">13 第 9–10 章：最短的一章与最快的一次翻盘</a>
+    <a href="#s13">14 第 11–12 章：名人</a>
+    <a href="#s14">15 第 13–14 章：拒绝、死亡与条件反射</a>
+    <a href="#s15">16 第 15 章：索麻之乱</a>
+    <a href="#s16">17 第 16–17 章：Mond 的辩护</a>
+    <a href="#s17">18 第 18 章：灯塔</a>
+    <div class="grp">附录</div>
+    <a href="#s18">19 书末附录 A 人物、术语与中译对照</a>
+    <a href="#s19">20 书末附录 B 来源清单与待核实项</a>
+  </nav>
+</aside>
+
+<main>
+<a class="backlink" href="../index.html">← 返回书目总览</a>
+
+<header class="hero">
+  <h1>《Brave New World》阅读指引与结构解剖</h1>
+  <div class="sub">奥尔德斯·赫胥黎 ／ 1932 ／ 反乌托邦三部曲之二 ／ 阅读指引与结构解剖</div>
+  <div class="meta">
+    <div><b>一本</b>1932 年初版，反乌托邦三部曲的<b>第二部</b>（前有扎米亚京 1920 年《我们》，后有奥威尔 1949 年《1984》）。它不是预言书，是把已有技术<b>接起来算总账</b></div>
+    <div><b>篇幅</b>英文 <b>65,061</b> 词，<b>18 章</b>，不分部。第 3 章最长（5,589 词）且结构特殊，第 9 章最短（1,341 词）</div>
+    <div><b>版本</b>Chatto &amp; Windus（伦敦）1932 年初版。本报告据 Faded Page 电子书 <b>#20160545</b>（Distributed Proofreaders Canada，据初版校，2016-05-30 首发，2026-01-17 更新），405,185 字节。★ 该版<b>不含 1946 年作者序</b></div>
+    <div><b>中译</b>陈超译，上海译文 2017；孙法理译，译林 2000（题《美妙的新世界》）；王波译，重庆出版社；陈亚萍译，华东师大 2014（与《重返美丽新世界》合刊）；张金凤译，译林 2015（双语）</div>
+    <div><b>结构</b>18 章是一个<b>漏斗</b>：从孵化中心（三十四层）收到灯塔（一个人）。空间逐级缩小，读者视角从「参观者」变成「被参观者」</div>
+    <div><b>定级</b><b>A 级</b>。加拿大 life+50，赫胥黎 1963 年去世 ⇒ 2014 年起公版，合法全文可得。`原书` <b>41 条</b>，逐条在原文中检索命中</div>
+  </div>
+</header>
+
+<div class="legend">
+  <h3>可信度标注（本报告四档）</h3>
+  <ul>
+    <li><span class="tag t-src">原书</span> ★ 全书 <b>41 条</b>，全部从 Faded Page 文本逐字复制：保留连字 <i>hypnopædia</i> 的 æ、分写的 <i>every one</i>、旧式标点。每条 ≤30 词，定位只给<b>章号</b>，不给页码——这本书的纸本版式太多，页码对谁都对不上</li>
+    <li><span class="tag t-talk">作者谈话</span> <b>0 条</b>。1946 年版作者序不在本版全文内（检索 <i>Foreword</i> 与 <i>1946</i> 均为 0 次），未见合法全文可核，因此那篇序里有名的「第三个选项」只说成转述并标 ⚠。按纪律，宁可整档空缺，不拿转述冒充原话</li>
+    <li><span class="tag t-rep">转述</span> 对 1946 年序、书名改译、以及奥威尔 1946-01-04《论坛报》书评的忠实复述。<b>5 条</b>，每条写明转自何处；涉及未能核到原信的（赫胥黎自称未读《我们》），一律标 ⚠</li>
+    <li><span class="tag t-inf">推断</span> 我的结构判断：漏斗式空间、第 3 章的并置手法、Mond 在论证上并未输、结局是分类失败而非惩罚。<b>206 条</b>——这是本报告的主体，每条都给依据，你可以照着依据反驳</li>
+  </ul>
+  <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">
+    本书是四本里唯一能<b>逐句核</b>的一本：有合法全文，所以每条引文都能回原文验。代价是要求更高——引文一个字都不许改，定位只能给章号。另有一处必须提前说：中译把 <i>Brave New World</i> 译作「美丽新世界」，<i>brave</i> 的「勇敢」一义丢了，而这正是书名反讽的支点。
+  </p>
+  <h3>引文核验级别（2026-10-02 补）</h3>
+  <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">本书落在 <b>B 级（带页码引文）</b>：无公开全文，但上海译文 2016 修订版的<b>逐章页码已由独立来源核实成立</b>，另有带页码引文（<b>p.14／p.19／p.25</b>）。</p>
+</div>
+
+<section id="s0">
+  <h2><span class="num">1</span><span>这份报告怎么用</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这是一份核对单，不是导读书。上部七节给判断，下部十一节按章给三问：这一段在做什么、关键内容、会卡在哪。你可以先读上部再按章查，也可以读完一章回来查一节。</p>
+  <p><span class="tag t-inf">推断</span>定位一律用章，不用版式编号。这本小说在英文世界有几十种纸本版式，中文至少五种译本，任何版式编号对谁都对不上。每条引文只给「第 N 章」：先按章找，找不到再按句找。</p>
+  <p><span class="tag t-rep">转述</span>四档标记里，转述只出现在三处：1946 年作者序、中译书名、以及一处二手传记说法。那篇序不在本版全文内（检索 Foreword 与 1946 均为零次），只能按通行说法转述并标 ⚠。</p>
+  <p><span class="tag t-inf">推断</span>四档的用法：原书是逐字引文，谈话是作者本人可核的访谈（本书为零，理由见第 20 节），转述是二手材料，推断是我的判断。推断一律给依据，你可以照着依据反驳我。</p>
+  <p><span class="tag t-inf">推断</span>一个省时的用法：把第 3 章、第 17 章、第 18 章当坐标。第 3 章示范它怎么组织材料，第 17 章挑明它到底在争什么，第 18 章解释它为什么不肯给安慰性结尾。其余各章都可用这三处去量。</p>
+  <p><span class="tag t-inf">推断</span>这份东西不做什么，也说清楚。它不复述情节，因为复述会替你把该自己撞见的东西先说了；它不画人物关系图，附录 A 只列会读错的人与词；它不评价改编，电影与剧集的情节一律不进正文，这是纪律不是洁癖。</p>
+  <p><span class="tag t-inf">推断</span>下部的三问有固定顺序。第一问是结构功能，标准问法是「删掉它，全书会缺什么」；第二问落在可核的事实、可指认的手法上；第三问只讲中文读者最容易错的地方，不讲英语读者也会错的地方。三问答完就停，不追加感想。</p>
+</section>
+
+<section id="s1">
+  <h2><span class="num">2</span><span>一句话定位：不是预言，是账本</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>常见的读法把它当预言：赫胥黎预见了试管婴儿、抗抑郁药、基因编辑、短视频。这个读法省力，但它解释不了一个事实——书里几乎所有技术，在 1932 年都已存在，或在实验室里已有雏形。作者做的是把它们接起来算总账，不是发明它们。</p>
+  <p><span class="tag t-inf">推断</span>具体对应可以逐项核。批量生产取福特 1913 年的流水线，书上把福特当神来拜；条件反射取巴甫洛夫，第 2 章的育婴室直接叫新巴甫洛夫条件反射室；人工授精与体外保存配子，在 1932 年前已在动物上做成；睡眠教学取当时流行的睡眠学习说法，书中给它起名 hypnopædia。</p>
+  <p><span class="tag t-src">原书</span>作者不留含糊，第一章就让主任说：「Making ninety-six human beings grow where only one grew before. Progress.」（第 1 章）在原先只长出一个人的地方长出九十六个人。进步。这句是全书的技术纲领，也是全书的讽刺手法：把「进步」放在句末，让它自己塌掉。</p>
+  <p><span class="tag t-inf">推断</span>所以「不是预言，是账本」要落成两半。第一半：技术清单是加法不是乘法，四项已在，两项外推。第二半：真正被预言的是采纳顺序——先用于生产，再用于消费，最后用于管理情绪。第二半才是这本书难读的地方。</p>
+  <p><span class="tag t-inf">推断</span>我据此改了通行说法。说赫胥黎「预言」了克隆并不准确：书里的 bokanovskification 是让一个卵分裂出八到九十六个胚胎，1932 年既不可行也无理论路径；全程体外发育同样如此。这两项是外推，外推和预言的区别在于：外推承认自己不知道机制，预言假装知道。</p>
+  <p><span class="tag t-src">原书</span>数字给得很硬，不留幻想空间：「Ninety-six seemed to be the limit; seventy-two a good average.」（第 1 章）九十六是上限，七十二是平均数；一个卵能出八到九十六个芽，每个芽长成一个完整胚胎。</p>
+  <p><span class="tag t-inf">推断</span>这一句为什么重要？因为它把「人」的稀缺性取消了。稀缺一取消，议价能力随之取消；后面所有关于稳定的论证，都建立在这个取消之上。你若不同意，只需指出书里有哪一处承认个体的不可替代性——我没找到。</p>
+  <p><span class="tag t-inf">推断</span>反过来看更能说明问题：这本书没有预言的东西，恰好是后来真正改变生活的那些。没有互联网，没有算法推荐，没有核武器，没有电视之外的屏幕。它有的是电话、直升机、电视、感觉电影、合成音乐、香氛管风琴。</p>
+  <p><span class="tag t-inf">推断</span>这说明它的靶子不在器物层。它盯的是三件事：谁能决定出生、谁能决定情绪、谁能决定一个人属于谁。这三件事 1932 年都由国家和工厂管着，今天也仍然如此，只是经手人换了名字。这就是它没过的原因。</p>
+  <p><span class="tag t-inf">推断</span>索麻值得单独说一句。它在书里不是隐喻，是有剂量、有配给、有副作用、有戒断的实物：半克算是半日假，一克算一个周末，两克去东方，三克去月球。写法越具体，越像药品说明书，读者越难把它当纯象征处理。这一点常被忽略。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">3</span><span>全书骨架：18 章是一个漏斗</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>十八章不是一条情节线，是一个漏斗：从最大的入口（如何造人）收到最小的出口（一个人吊死在灯塔里）。空间也在收：孵化中心三十四层、育婴室十四层、伦敦、保留地、医院病房、控制官办公室、灯塔，最后是一圈围观的人。</p>
+  <p><span class="tag t-inf">推断</span>按功能分四段。第 1 至 3 章是生产端：造人、条件反射、把几条线并置给你看；第 4 至 6 章是消费端：运动、索麻、性、团结会，讲人如何把自己用掉；第 7 至 10 章是外部参照系：保留地、Linda 与 John、一次当众反杀；第 11 至 18 章是压力测试：把一个外来者放进文明，看谁先坏掉。</p>
+  <p><span class="tag t-inf">推断</span>这个结构有可核的标记。全书只有第 3 章在同一时刻切换三个以上场景，也只有它不给过渡句。第 9 章最短（约一千三百词），第 3 章最长（约五千六百词）。长短不是随意的：最短的一章只有一个动作——一个男人在门外看一个睡着的女人；最长的一章要同时装下历史、欲望与宗教。</p>
+  <p><span class="tag t-src">原书</span>第 3 章的切换靠一个报时动作完成：「In the four thousand rooms of the Centre the four thousand electric clocks simultaneously struck four.」（第 3 章）四千个电钟同时敲四点。这一句之后读者被丢进更衣室，再之后被丢进另一间更衣室。不给过渡，因为他要你体会「同一栋楼里同时发生」。</p>
+  <p><span class="tag t-inf">推断</span>这带来一条阅读纪律：第 3 章不能只读一条线。只读 Mond 那一段，会以为这章在讲历史被取消；只读 Lenina 那段，会以为在讲性；只读 Bernard 那段，会以为在讲孤独。三个答案都对，加起来才是这章要说的：这个社会用同一套办法同时处理这三件事。</p>
+  <p><span class="tag t-inf">推断</span>漏斗的窄口在第 16 至 18 章。第 16 章是行政处置，第 17 章是辩论，第 18 章是身体。顺序不能换：先让你看见制度怎么分配人，再让你听见制度怎么为自己辩护，最后才让你看辩护失效时剩下什么。剩下的是一个人和一具身体。</p>
+  <p><span class="tag t-inf">推断</span>漏斗有一处漏：第 7 至 8 章。那两章是全书写得最不像小说的部分——没有对话推进，只有一个男人回忆童年，句子短，时间乱跳。读者常在这里掉速，以为作者在交代背景。其实这两章是全书唯一提供「另一个坐标」的地方，没有它，后面 John 的所有愤怒都失去度量。</p>
+  <p><span class="tag t-inf">推断</span>时间标记只有三个，全都压缩在几句话里：当代是福特纪年六三二年，九年战争始于一四一年，睡眠教育首次正式使用是一一四年。三个数字足够算出这个世界的年龄——大约二百年。作者不解释，因为他要你觉得这段时间是自然的、无人负责的。</p>
+  <p><span class="tag t-inf">推断</span>还有一处结构上的对称值得记住：开篇是参观，收尾是围观。第一章一个主任带着学生看别人怎么被造出来；第十八章一群人挤在灯塔外看一个人怎么打自己。两次都是「看」，中间隔着一整本书；视角从内部换到外部，看的对象从生产换成了痛苦。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">4</span><span>六个核心判断</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>下面六条逐条给依据和反驳口。它们不是施工图给的现成结论：其中三条我做了修改，修改处写明原因。</p>
+  <p><span class="tag t-inf">推断</span>一、不是预言，是账本，但分两半。技术清单是加法：流水线、条件反射、人工授精、睡眠教学，1932 年都已在。外推只有两项：一个卵分裂成上百个胚胎，与全程体外发育。准确说法是「四项抄现实，两项做外推，然后记在同一本账上」。反驳口：若能指出书里还有第三项纯外推技术，我这条算错。</p>
+  <p><span class="tag t-inf">推断</span>二、稳定是代价不是结果。这笔账至少四笔支出：不让人思考（睡眠教育）、不让人痛苦（索麻）、不让人有排他的关系（每人属于每人）、不让人有历史与高级艺术（第 3 章与第 16 章明说）。施工图给三笔，我加第四笔，理由是 Mond 自己把艺术与科学的代价称为「付出」。反驳口：若你能证明第四笔只是前三笔的推论，我该退回三笔。</p>
+  <p><span class="tag t-inf">推断</span>四笔支出里，只有第四笔是明码标价的。Mond 说得比自己以为的更坦白：要幸福就得放弃高级艺术，要稳定就得把科学上锁。前两笔是手法，第三笔是制度，第四笔才是价格。把这句话读过去，第 17 章的整场辩论就只剩一个尾巴：谁付账。</p>
+  <p><span class="tag t-inf">推断</span>这笔账还有个隐项：代价不是平均分摊的。Alpha 用智力换安稳，Epsilon 用智力换不痛苦，女人用生育能力换不被生育，母亲这个身份则被取消。所以「稳定」不是一个中性词，它自带一张分配表。中文读者最容易在这里滑过去，因为译本通常把 stability 统一译成「稳定」，看不出它在书里同时指秩序、指不变量、也指一种被制造出来的心理状态。</p>
+  <p><span class="tag t-src">原书</span>第三笔支出有一句被译坏了的原话：「But every one belongs to every one else」（第 3 章）注意原文是分写的 every one，不是 everyone。这不是博爱，是配额：没有一个人属于另一个人，所以每个人都可以被任何人取用。译成「每个人都属于每个人」，会把配额读成温情。</p>
+  <p><span class="tag t-inf">推断</span>三、第 3 章是缩微模型，但不是三条线，是四条。除主任带学生逛花园、Mond 讲历史、Lenina 与 Fanny 在更衣室，还有第四条：Bernard 在男更衣室隔着过道听 Henry 与助理预定官议论 Lenina。第四条最短，却是唯一「有人在听」的线。反驳口：若你能证明它只是 Lenina 线的内嵌而非独立场景，我该退回三条。</p>
+  <p><span class="tag t-src">原书</span>并置的技术细节可核：「Whisk, the cathedrals; whisk, whisk, King Lear and the Thoughts of Pascal.」（第 3 章）一挥，教堂没了；再一挥，《李尔王》与帕斯卡的《思想录》没了。同一段里，Henry 在约人看感觉电影，Lenina 在挑绿色腰带。形式就是论点。</p>
+  <p><span class="tag t-inf">推断</span>四、第 17 章是唯一一次正面交锋，John 在论证上输了。Mond 每一步都接得住：美与真会削弱稳定、科学必须上锁、宗教需要匮乏作燃料、高贵需要不稳定作土壤。John 最后能给的只是「我要不幸」，这不是论证，是偏好。反驳口：John 赢了一处——Mond 承认自己的幸福是「别人的幸福」，并说自己有时想念科学。所以准确说法是：赢了一句良心话，输了整场论证。</p>
+  <p><span class="tag t-inf">推断</span>五、结局不是惩罚，是分类失败。没有谁处死 John。人群要的是鞭子，他先抽在 Lenina 身上，再抽在自己身上；最后一段只写一双脚在拱门下缓慢转动。他带来的那套分类——洁净与污秽、痛苦与意义、爱与性——在世界国里没有格子可放，自杀是唯一能保住分类完整的动作。反驳口：也可读成羞辱致死的社会性谋杀；我选分类读法，因为叙述者把最后镜头留在「转向」而非「施暴」。</p>
+  <p><span class="tag t-inf">推断</span>六、中译最大的损失在书名与标语，我加第三处：Ford 的双关。brave 兼有「勇敢」与「壮丽」，反讽正在双义上，中文「美丽」只剩一义。标语那句已在上文说过。第三处是 Our Ford 与 Our Freud 的并置，第 3 章原文明写这两个名字；中译若只音译福特，读者会漏掉这层：这位神同时是流水线与精神分析。</p>
+  <p><span class="tag t-src">原书</span>书名由人物自己引用，不是外加注解：「O brave new world that has such people in it.」（第 8 章）出自《暴风雨》米兰达。John 第一次说时想的是 Lenina；第 11 章参观工厂后反胃，又想起同一句；第 15 章它变成一道命令。同一句三次出现，语气每次不同。</p>
+  <p><span class="tag t-inf">推断</span>这三处引用可以当作 John 的体温计。第一次是求爱，句子里全是赞叹；第二次是反胃，同一句变成讽刺；第三次是号召，他刚把索麻盒倒空。作者不解释转变，只重复句子。重复就是他的论证方式：一个句子被三种处境用过，它的意思就不再由词典决定。</p>
+  <p><span class="tag t-inf">推断</span>标语那半句也该补一句原话，否则批评落不到实处。世界国的格言是三个词，等于秩序与身份，前两个词是手段，第三个词是目的。中文译作「集体、身份、稳定」时，Identity 变成「身份」，其实书里更接近「同一」——批量生产出来的可互换性。译成「身份」读起来像个人认同，方向正好相反。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">5</span><span>三种读法</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>读法一，思想史读法：当 1932 年的技术总账，逐项对照现实。好处是细节全都用得上，坏处是把小说读成索引，Mond 的辩论会被当成作者代言。</p>
+  <p><span class="tag t-inf">推断</span>读法二，分类学读法：当一个人带着旧分类进入新分类系统的失败记录。好处是能解释结局与 John 的每一次暴怒；坏处是容易把 Linda 与 Delta 儿童读成背景。</p>
+  <p><span class="tag t-inf">推断</span>读法三，行政读法：当管理学文本。世界国的统治者不是暴君，是行政官——他给 Helmholtz 选气候，给 Bernard 打一针送床，给 John 留一个「实验」。好处是第 16 至 17 章立刻通了，坏处是会让残酷显得合理。</p>
+  <p><span class="tag t-inf">推断</span>我的取舍：三种都用，但分工。思想史读法管细节，分类学读法管结局，行政读法管中段。若只能留一种，我留分类学——它是唯一能同时解释 John 的暴力与他的死亡的读法。</p>
+  <p><span class="tag t-inf">推断</span>一个反例供你检验：用行政读法读第 15 章，会觉得警察用索麻蒸汽和《反骚乱讲话第二号》平息暴动是高效；用分类学读法则会注意到，Deltas 被打动的不是武力，是一段亲昵的声音。两种读法结论相反，文本支持后者更强。</p>
+  <p><span class="tag t-inf">推断</span>三种读法对应三类读者。第一次读的人用思想史读法最省力，因为细节都能落到实物上；重读的人该换分类学，因为结局的解释力在第二遍才显出来；对政治哲学有兴趣的人走行政读法，但要记住一个限制：行政读法会把 Mond 变成解说员，而书里他同时是被审判者。</p>
+  <p><span class="tag t-inf">推断</span>还有一个常见误配：把这本书当《1984》的前传。两本书的统治技术相反——《1984》靠恐惧与匮乏，这本靠舒适与充足；前者禁止快感，后者配给快感。用「老大哥」的框架读世界国，你会找不到刑讯室，于是误判它温和。它的刑罚是把人送到一个气候好的岛上。</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">6</span><span>版本、中译与书名</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>本书依据的是加拿大 Distributed Proofreaders 的电子文本，编号 20160545，据 1932 年 Chatto &amp; Windus 初版校，2016 年首发，2026 年初更新；全文四十万字节出头，六万五千余词，十八章，末行为「全书完」。它不含导言、注释与任何后续版本增补。</p>
+  <p><span class="tag t-inf">推断</span>定级为 A，理由是原文可全文核对：赫胥黎 1963 年去世，加拿大按生前加五十年计算，2014 年起进入公有领域。这意味着每一条引文都能逐字查，也意味着引错没有借口。</p>
+  <p><span class="tag t-rep">转述</span>一个必须写进报告的事实：本版不含 1946 年作者为再版写的序。检索 Foreword 与 1946 均为零次。那篇序里有一句常被引用的话，大意是若他重写，会给独裁者「第三个选项」——不必只靠暴力，也不必只靠条件反射。这句话我按通行说法转述，未见合法全文可核，标 ⚠。</p>
+  <p><span class="tag t-inf">推断</span>中译至少有五种：陈超（上海译文，2017）、孙法理（译林，2000，题《美妙的新世界》）、王波（重庆）、陈亚萍（华东师大，2014，与《重返美丽新世界》合刊）、张金凤（译林，2015，双语）。版次与书名以各本版权信息为准，我没有逐本核对，此处标 ⚠。</p>
+  <p><span class="tag t-rep">转述</span>书名出自《暴风雨》：米兰达第一次见到外来人，说「啊，奇妙！这里有多少好看的人！人类多么美！啊，勇敢的新世界，竟有这样的人在里面！」。John 在第 8 章引用时血流上脸，因为他心里想的是 Lenina——一个穿瓶绿色黏胶外套的姑娘。</p>
+  <p><span class="tag t-inf">推断</span>brave 兼有「勇敢」与「壮丽」两义，反讽正落在两义之间：这个地方既是壮丽的，也需要勇气才住得下去。中文「美丽」只留下壮丽那一半，「勇敢」没了，于是反讽变成赞美。孙法理取「美妙」，比「美丽」准一点，但仍不涉勇气。</p>
+  <p><span class="tag t-inf">推断</span>标语的问题同类。原文三个词，中文多作「集体、身份、稳定」。第三个词 stability 是全书的账本，译「稳定」没错；第二个词 Identity 译「身份」则偏了，它在书里更接近「同一」——可互换、可替换、批量相同。译成「身份」会读成个人认同，方向正好相反。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">7</span><span>争议与局限</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>第一处争议是种族语汇。第 1 章比较卵巢产量时，作者让技术员说新加坡与蒙巴萨「占了便宜」，因为「黑人卵巢对垂体反应惊人」；第 11 章工厂里的铸造车间是「耐热的塞内加尔 Epsilon」；第 13 章把感觉电影里的男演员写成「比真实更真实的黑人」；第 11 章孟买火箭的乘务员是「八个一模一样的达罗毗荼双胞胎」。</p>
+  <p><span class="tag t-inf">推断</span>这些句子不能只当 1932 年的语言习惯划掉。它们和全书主题咬合：等级制需要身体证据，殖民语汇正好提供现成的一套。作者未必有批判意图，但文本把它留在那里，读者得自己处理。中文译本处理不一，有的淡化，有的直译，我未逐本核，标 ⚠。</p>
+  <p><span class="tag t-inf">推断</span>第二处是女性。Lenina 从头到尾没有一次真正的反省：她的反抗只有「我最近不太想乱来」这一句，随后被 Fanny 劝回去。Linda 的戏份几乎全在受苦与索麻里。全书没有一个女性角色具备 Mond 那种思辨能力，这是一种结构性的单薄，不是人物塑造的选择。</p>
+  <p><span class="tag t-inf">推断</span>第三处是巧合。Linda 恰好是主任二十多年前在保留地丢下的情人，John 恰好是他儿子，第 10 章的反杀完全建立在这个巧合上。这是全书最薄的一处机关：一个情节偶然承担了太多结构功能。你可以说它像讽刺剧的收束，但它确实经不起细看。</p>
+  <p><span class="tag t-inf">推断</span>第四处是药理学。索麻被写成呼吸中枢麻痹致死，Linda 日服二十克还活着，这些都不成立。不必替作者辩护，也不必据此否定全书：索麻在文本里的功能是「制度化的情绪短路」，剂量只是修辞。真要挑错，挑这个不算挑到要害。</p>
+  <p><span class="tag t-inf">推断</span>还有一处常被误传的「局限」：结尾来了多少人。书里没给数字，只给了三级递增——几十、几百，最后是一道十公里长的黑云。任何「来了几千人」的说法都是转述者加的，原文没有。</p>
+  <p><span class="tag t-rep">转述</span>还有一条争议不属于本书内部，但读者一定会问：它和扎米亚京的《我们》是什么关系。奥威尔在 1946 年 1 月 4 日《论坛报》的书评里说，赫胥黎这本「must be partly derived from it」——部分源自《我们》。赫胥黎本人则称写这本书之前没读过它；这句我未核到原信，标 ⚠。两个说法可以并存，因为更值得看的不是谁借鉴谁，而是同一件事被装进了两种装置：一本用匮乏管人，一本用过剩管人。</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">8</span><span>第 1–2 章：把「人」变成产品</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：建立生产端，把出生改写成一条有工序、有良率、有库存管理的生产线。删掉它，全书不会缺情节，但会缺前提——读者必须先接受「人可以被造」，后面关于幸福与自由的争论才不是抽象道德题，而是制度描述。</p>
+  <p><span class="tag t-inf">推断</span>叙述位置也在这里定下。一个主任带着一群刚入学的学生参观，学生记笔记，读者跟着看。这个位置全书只用这一次半：第 1 至 3 章是参观，此后读者被丢进人物内部。所以开篇的「导览腔」不是笨拙，是故意的：让你先当参观者，再当被参观者。</p>
+  <p><span class="tag t-src">原书</span>主任的第一句技术断言就把性质说清了：「One egg, one embryo, one adult—normality.」（第 1 章）一个卵、一个胚胎、一个成人，这叫正常。下一句转折：经过处理的卵会出芽、会增殖、会分裂。正常被定义成一种可以偏离的基准，这句话本身就是全书的政治。</p>
+  <p><span class="tag t-inf">推断</span>关键内容的第一层是数字。接下来的链条要记几个，因为全书再没有第二次这么密集：楼高三十四层，受精室三百名受精员，一个卵巢的最高纪录是一万六千零一十二个，分一百八十九批；胚胎库长二百二十米、宽二百米、高十米，传送带每小时三十三又三分之一厘米，二百六十七天走完两千一百三十六米。</p>
+  <p><span class="tag t-inf">推断</span>这些数字的功能不是炫技，是把「人」换算成产能。一旦换算成立，「一个卵能出九十六个人」和「一台机器能出九十六个零件」就是同一句话。作者不评论，只让技术员互相恭维，让主任拍肩膀，说「这才是我要的精神」。</p>
+  <p><span class="tag t-src">原书</span>主任自己给出了这套生产的政治定义：「Bokanovsky’s Process is one of the major instruments of social stability!」（第 1 章）博卡诺夫斯基过程是社会稳定的一件主要工具。注意他说的是工具，不是方法；工具可以替换，可以改良，可以分派给不同部门。</p>
+  <p><span class="tag t-inf">推断</span>第 1 章还有一条容易被跳过的线索：等级不是靠基因决定，是靠环境微调。氧气少一点，胚胎就矮一点、脑一点；「等级越低，氧气越短」，七成氧出侏儒，七成以下出无眼怪物。这条线索很重要，因为它说明这个世界的能力有限——它能压低，不能提高。</p>
+  <p><span class="tag t-inf">推断</span>热条件反射那段是全章最冷的一段。胚胎在冷热交替的隧道里走完最后一段路，出来就怕冷；于是他们被预定去热带当矿工、醋酸丝工、炼钢工。技术员说，我们先让他们耐热，楼上的人再教他们爱热。主任补一句：这就是幸福与德性的秘密——「making people like their unescapable social destiny」（第 1 章）让人喜欢上自己逃不掉的社会命运。</p>
+  <p><span class="tag t-inf">推断</span>第 2 章换场景，从「造」转到「训练」。育婴室，八个月大的 Delta 婴儿，一组博卡诺夫斯基双胞胎，全部穿卡其。地上摆玫瑰，旁边摊开画册，婴儿爬过去，尖叫、警报、地板通电。重复两百次，配对就固定：书与巨响，花与电击。</p>
+  <p><span class="tag t-inf">推断</span>为什么连花也要恨？这是全书最像经济学论文的一段。从前让下层人爱自然，是为了让他们多出门、多消费交通；但爱花太便宜，不养工厂。于是改成：恨乡村，但爱乡村运动；一切运动必须用复杂器材。所以电击不是虐待，是消费政策。</p>
+  <p><span class="tag t-src">原书</span>主任的总结句值得记住：「We condition the masses to hate the country」（第 2 章）我们给群众做条件反射，让他们恨乡村，同时让他们爱一切乡村运动。一句话里有三个动作：制造厌恶、保留出行、绑定器材。这是全书唯一一次把政策逻辑讲得这么直白。</p>
+  <p><span class="tag t-inf">推断</span>接着是睡眠教育的起源故事，写得像科学轶事：波兰移民的孩子 Reuben，父母忘了关收音机，第二天早上逐字复述萧伯纳的广播。故事的作用是给出一个「发现」，好让后面那句判断落地——睡眠教学能教语言形式，不能教理解。</p>
+  <p><span class="tag t-src">原书</span>主任用的措辞是官方口径：「The principle of sleep-teaching, or hypnopædia, had been discovered.」（第 2 章）睡眠教学的原则，也就是 hypnopædia，被发现了。注意被动语态：没有人负责，只有「被发现」。</p>
+  <p><span class="tag t-inf">推断</span>接下来是全书最刻薄的一段实验记录：一个男孩在睡眠里听尼罗河长度，早上能整段背出，问他「哪条河最长」却答不出，最后哭了。结论：不能靠睡眠教科学，因为没有理解的形式记不住。于是睡眠教育转向道德——道德本来就不需要理解。</p>
+  <p><span class="tag t-src">原书</span>于是有了这句自评：「The greatest moralizing and socializing force of all time.」（第 2 章）有史以来最伟大的道德化与社会化力量。说这话时，主任刚关掉扩音器，八十个孩子枕头下还在低语「我是 Beta，我真高兴」。</p>
+  <p><span class="tag t-inf">推断</span>第 2 章末尾把「初级」与「高级」的分界交代得很清楚，但常被读漏。十四层楼上，一节「初级性知识」上四十分钟，随后切换成「初级阶级意识」；同一课重复一百二十次，每周三次，连做三十个月，之后才进「更高级的课」。所以「初级」指内容浅，「高级」指内容更深——不是年龄分段。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一处：把条件反射当夸张。它其实精确得可怕——刺激配对、关键期、重复次数、睡眠状态下的可塑性，每一条都在后来的行为科学里有对应。第二处：把 hypnopædia 读成「补课」。它是道德灌输，不是知识传授，主任自己说了，道德教育「在任何情况下都不该是有理性的」。</p>
+  <p><span class="tag t-inf">推断</span>第三处是译本容易造出的假对称。睡眠课里只报了四种颜色：Alpha 灰、Gamma 绿、Delta 卡其、Epsilon 黑。Beta 的颜色在整堂课里没有出现，全书只有第 4 章一句「紫红褐色的 Beta-Minus」带过。若你手上的译本给 Beta 补了一种颜色，那是编辑的善意，不是原文。</p>
+</section>
+
+<section id="s8">
+  <h2><span class="num">9</span><span>第 3 章：三段并置</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这一章在做什么：把全书的三条主线压进同一段时间，用形式演示「同时发生」。删掉它，故事仍然完整，但读者会失去唯一的总览——后面每一章都只是其中一条线的展开。它是全书的缩微模型，不是插曲。</p>
+  <p><span class="tag t-inf">推断</span>关键内容就在手法上：不给分隔符，不给过渡句，只给一个报时。四千个电钟同时敲四点，读者从一个场景被扔到另一个场景。三条线长度相当，谁也不是主线；这正是要点——在这个社会里，历史、欲望、孤独不是三个话题，是同一套管理的三个面。</p>
+  <p><span class="tag t-src">原书</span>Mond 的那句话是全书最出名的一句，也是最容易被当成作者观点的一句：「History is bunk.」（第 3 章）历史是胡话。说完他挥手，把哈拉帕、乌尔、底比斯、巴比伦、雅典、罗马、耶路撒冷、大教堂、《李尔王》、帕斯卡一并挥掉。</p>
+  <p><span class="tag t-inf">推断</span>但要注意他接下去说的：这不是他的历史哲学，是他的教学政策。他解释为什么「不教历史」——教了，人就会比较；比较，就不满足。他的身份是世界控制官，这段话是行政说明，不是作者自白。把它当赫胥黎的历史观，是本章第一大误读。</p>
+  <p><span class="tag t-inf">推断</span>第二条线在更衣室。一百个浴缸、八十台振动真空按摩机、八个香氛龙头、合成音乐。Lenina 与 Fanny 的对话全是琐事：怀孕替代疗法、腰带、谁跟谁。但琐事底下有硬制度：Fanny 劝她别四个月只跟一个男人，理由是主任讨厌「任何强烈或拖长的事」。</p>
+  <p><span class="tag t-inf">推断</span>第三条线在男更衣室，最短。Bernard 隔着过道听 Henry 与助理预定官议论 Lenina，用词像挑肉：「她是个好姑娘，弹性极好」「我早晚要她」。Bernard 咬牙，想打他们，但他们是两个，又大又壮。这条线是全书唯一「有人在听」的线，也是唯一让读者与某个角色共享同一个秘密的线。</p>
+  <p><span class="tag t-inf">推断</span>三条线之上还有一层：花园。主任带着学生看儿童性游戏，一个男孩不肯参加，被送去见心理学助理监督；一个女孩叫 Polly Trotsky，名字本身就是笑话——把革命者的姓给了个正在玩性游戏的孩子。这条线把「压抑曾经存在」讲成了一个猎奇故事。</p>
+  <p><span class="tag t-inf">推断</span>三条线共享的结论藏在对家庭的判决里：世界满是父亲，因此满是痛苦；满是母亲，因此满是各种变态。这句话解释了为什么这一章要同时放三个场景：家庭、性、历史是同一笔支出的三张账单。</p>
+  <p><span class="tag t-inf">推断</span>宗教那条线没有独立场景，它藏在索麻的广告词里。同一章里，Mond 讲基督教曾经存在，Henry 推销索麻，两句话被并排放着：一种提供安慰的旧技术，一种提供安慰的新技术，中间隔着流水线。作者不评论，只让它们挨着。</p>
+  <p><span class="tag t-src">原书</span>新技术的说明书只有一句：「All the advantages of Christianity and alcohol; none of their defects.」（第 3 章）基督教与酒精的一切好处，没有它们的任何坏处。这句话是全书对索麻最完整的定义，比任何人物评论都准。</p>
+  <p><span class="tag t-inf">推断</span>同一条线上还有两句口诀，作用相当于教义问答：「One cubic centimetre cures ten gloomy sentiments」（第 3 章）一立方厘米治好十种忧郁；以及「一克胜过一个咒骂」。它们押韵、好记、可重复，正是睡眠教育要的形式——道德必须朗朗上口，不能讲道理。</p>
+  <p><span class="tag t-src">原书</span>还有一个数字值得记，它把教育换算成次数：「One hundred repetitions three nights a week for four years」（第 3 章）每周三夜、连做四年、每次一百遍。Bernard 自己乘出来是六万二千四百次，然后骂一句「白痴」。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，找主次。三条线没有主次，任何「这一章主要在讲历史」的概括都会漏掉三分之二。第二，把 Mond 当作者。他是被质询者，第 16 至 17 章才轮到他还手。第三，版本问题：若你读的译本在本章内加了空行、小标题或分隔符，那是编辑加工，原文没有——加了，这一章就变成三篇短文，形式即论点的效果就没了。</p>
+  <p><span class="tag t-inf">推断</span>第四处更隐蔽：中译常把这一章读成「反性」或「反宗教」。它两边都不反。它展示的是一种管理术：把性从生育里拆出来，把宗教从信仰里拆出来，把历史从记忆里拆出来，剩下的空位用消费和索麻填上。三条线合起来说的不是道德沦丧，是功能替换。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">10</span><span>第 4–5 章：一个错位的人与一场团结会</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：把 Bernard 从「参观者中的一个」变成「错位者」，并顺带把世界国的社交仪式完整演一遍。删掉它，全书不会缺情节，但会缺一个对照样本——一个身体不合格的 Alpha-Plus 会怎么不信这套，而他的不信为什么长得像自怜而不是批判。</p>
+  <p><span class="tag t-inf">推断</span>第 4 章分两节，第一节在电梯与屋顶。Lenina 当众约 Bernard 去新墨西哥，这是她公开证明自己对 Henry 不忠的方式；Bernard 的反应是窘迫，他想「换个地方谈」，她以为他怕脏话。两个人在同一个句子里用了不同的语法：她要的是公开，他要的是私下。</p>
+  <p><span class="tag t-inf">推断</span>升降工这一笔很短，但不是闲笔。他是个 Epsilon-Minus 半低能，只会喊「屋顶！」，被阳光一照像从昏迷里醒过来，随后扩音器一句「下去，十八层」，他又沉回去。全书对等级最狠的一笔在这里：不是他受苦，是他只在两个词之间活着。</p>
+  <p><span class="tag t-inf">推断</span>Bernard 的处境则用尺子量出来：他比 Alpha 标准身高矮八厘米，体型偏瘦。在这个世界，体型即等级，因为睡眠教育让所有人对「大就是高」有偏见。所以他跟 Delta 说话要平视，而平视让他受辱；受辱让他更孤僻，孤僻又加重别人对他的轻视。</p>
+  <p><span class="tag t-src">原书</span>他自己那句自述，是全书最短的心理描写：「I am I, and wish I wasn’t」（第 4 章）我是我，而我但愿我不是。七个词里有两次「我」，中间隔着一个愿望。这句不能用「自卑」概括，它说的是身份本身成了负担。</p>
+  <p><span class="tag t-inf">推断</span>第 4 章第二节把他送到 Helmholtz 那里，完成一次结构上的并置：Bernard 因为身体不足而孤立，Helmholtz 因为能力过剩而孤立。两人的孤独来源相反，结果相同。作者用一句判断把它们焊在一起——他们共有的，是知道自己是个人的那种知识。</p>
+  <p><span class="tag t-src">原书</span>这句话值得逐字引：「What the two men shared was the knowledge that they were individuals.」（第 4 章）这两个人共有的，是知道自己是个人的那份知识。注意「知识」这个词：在这个世界里，自我意识是一种知识，而知识是要被管理的。</p>
+  <p><span class="tag t-inf">推断</span>Helmholtz 的档案也在这章交代清楚：情绪工程学院的讲师，写标语、写感觉电影脚本、写睡眠教育韵文，运动健将，四年内六百四十个姑娘。他不缺任何东西，所以他缺的是「值得写的东西」。他的抱怨很具体：句子可以漂亮，但句子背后没有内容。</p>
+  <p><span class="tag t-inf">推断</span>第 5 章换到团结会。这是全书唯一一次把仪式完整写下来的场合：十二个人围一张圆桌，男女交替，先喝爱杯，再唱三首《团结赞美诗》，合成低音从上方说话，「大存在者的脚步在楼梯上」，然后全场起立、绕圈、拍打、喊「狂欢—狂欢」，灯转红，人散开。</p>
+  <p><span class="tag t-src">原书</span>喝杯时的公式是明白写着的：「I drink to my annihilation」（第 5 章）我为我的湮灭而饮。这不是隐喻，是仪式的目的说明：个体要自愿地消失进「更大的存在」。和它配对的还有一句「我为他的到来将临而饮」，三杯递进，像弥撒。</p>
+  <p><span class="tag t-inf">推断</span>关键内容还有一处容易漏：Bernard 在仪式里也跳了、也喊了，但他听不见。他喊「我听见他来了」，然后自己知道这是谎。这一句是全书对「假装信仰」最准的描写——他不反抗，他配合，只是没有感觉。第 5 章结束时他比开头更孤独，因为别人被填满了。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把团结会读成讽刺派对。它在文本里的名字是 service（礼拜）、hymn（赞美诗）、loving cup（圣餐杯），功能与宗教完全对应；读成派对，就看不见作者真正的论点——宗教没有被消灭，它被改制成了团体活动。</p>
+  <p><span class="tag t-inf">推断</span>第二，把 Bernard 当英雄。他的「反抗」是身体自卑的副产品，不是思想；他能说出的最激进的话是「我希望我不是我」。第 11 章他一朝得势就立刻腐化，这不是人物崩坏，是第 4 章就埋好的。</p>
+  <p><span class="tag t-inf">推断</span>第三，译本常把 pneumatic 译成「丰满」「有曲线」。这词在书里是「充气的」，和瓶装、气囊、人造同属一套词。译成「丰满」只剩性感，译成「充气」才带出物化：她像一只瓶子。这个词全书出现十几次，译法不统一，读起来会以为是两个人在夸两种东西。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">11</span><span>第 6–7 章：去保留地的路</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：把世界国和保留地接上，并让读者第一次从外部看世界国。第 6 章是出发前的两道手续——情感手续与行政手续；第 7 章是到达。删掉它，全书就只剩一个社会，没有参照系，John 的愤怒会变成个人脾气。</p>
+  <p><span class="tag t-inf">推断</span>情感手续在海上。Bernard 停住螺旋桨，悬在离浪一百英尺的空中，说这样他才觉得「更是他自己」，「不那么完全是某个东西的一部分」。Lenina 哭了，说这地方可怕，要求开收音机。两个人对同一片海的两种反应，是全书最经济的一次价值观对照。</p>
+  <p><span class="tag t-inf">推断</span>她的反驳句是背下来的：「每个人为每个人工作」「我们不能缺少任何一个人」「连 Epsilon 也有用」。这三句是她在学校夜里听了一百五十遍、连听十二年的东西。她不是在选择立场，她是在复述录音。</p>
+  <p><span class="tag t-inf">推断</span>行政手续在主任办公室。Bernard 拿着 Mond 签字的许可去盖章，主任看见「新墨西哥保留地」几个字，忽然讲起自己二十多年前的一次假期：他带一个 Beta-Minus 去，午睡醒来她不见了，暴雨，马跑了，他伤了膝盖，找了一夜没找到。</p>
+  <p><span class="tag t-inf">推断</span>这段自述是全书情节的引信，也是全书最像「人物」的一段。一个最讲究规矩的人，泄露了自己唯一一次违规；泄露之后他立刻恼怒，转而用「阿尔法有义务表现得幼稚」来训 Bernard，并威胁把他调到冰岛。羞耻转成权力，只用了一段。</p>
+  <p><span class="tag t-inf">推断</span>第 6 章第三节到圣菲。Warden 的官腔把保留地的行政参数念了一遍：五十六万平方公里，四个子保留区，五千多公里围栏，六万伏电压，约六万印第安人与混血，没有条件反射，有婚姻、家庭、祖灵崇拜、祖尼语与西班牙语、美洲狮与毒蜥。</p>
+  <p><span class="tag t-src">原书</span>他念得最得意的一句是判决：「To touch the fence is instant death」（第 6 章）碰到围栏立即死亡。接着补一句「没有谁能逃出保留地」。这两句把保留地的性质说尽了：它不是荒野，是一所带高压电的露天保留区。</p>
+  <p><span class="tag t-inf">推断</span>第 7 章到达。Malpais 第一次出现时是石的船、干的血色的尘、无风的烟柱。作者的写法和写孵化中心时一样细，但方向相反：那边全是玻璃、镍、瓷、红光；这边全是土、骨、羽、蛇、汗。对照是结构，不是风景描写。</p>
+  <p><span class="tag t-inf">推断</span>关键内容有三处必须看清。第一处是那个下梯子的老人：牙齿掉光，脸像黑曜石，身体瘦到见骨。Lenina 问「他怎么了」，Bernard 说「他老了，就是这样」——这句回答解释了世界国为什么要让人六十岁「啪」一下结束。</p>
+  <p><span class="tag t-src">原书</span>第二处是两句卫生标语被当场拆掉。Lenina 说「But cleanliness is next to fordliness」（第 7 章）清洁近乎敬福特；Bernard 接一句「civilization is sterilization」（第 7 章）文明就是消毒。两句都是睡眠教育里的小学课本，念出来却像在骂人。</p>
+  <p><span class="tag t-inf">推断</span>第三处是广场上的舞与鞭。面具、蛇、玉米粉、水、鹰像与被钉的人像，然后一个十八岁的男孩绕蛇堆走圈，狼面具的男人用皮鞭抽他，抽了七圈，血在流，男孩不出声，最后扑倒。Lenina 掩面哭，Bernard 劝，群众散。</p>
+  <p><span class="tag t-inf">推断</span>这里还有一个反讽值得单独记：Lenina 喜欢那些鼓。她闭上眼，任鼓声灌满自己，然后想起团结会，在心里念「狂欢—狂欢」。两种仪式在她耳朵里是同一种东西——因为她只听得见节奏，听不见意义。第 18 章的收尾正是这个反讽的兑现：人群用「狂欢—狂欢」的调子模仿鞭打。</p>
+  <p><span class="tag t-inf">推断</span>这段的功能不是猎奇。它给出了一个与索麻完全相反的技术：用痛来换雨、换玉米、换成年身份。John 后来在灯塔里做的，就是把这套技术搬进英国——第 18 章的自我鞭笞，在第 7 章已经有了原型。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把保留地当「自然状态」或「原始乌托邦」。它有围栏、有电、有巡官、有飞行器起降点，它是被划出来、被保存、被参观的。这一点读错，全书的政治经济学就全反了。</p>
+  <p><span class="tag t-inf">推断</span>第二，漏读 John 的第一次出场。他在旁观那场鞭打，而且他说的是「我本该在那儿」「他们嫌我肤色，不让我当祭品」。他羡慕那个被打的男孩。这句话如果在初读时被当成背景，第 18 章就会显得突然。</p>
+  <p><span class="tag t-inf">推断</span>第三，忽略一个道具：Lenina 的索麻瓶没带。原文特意点明这是「前所未有的一次疏忽」，两个人口袋都空。她此后所有的恐惧、呕吐、哭泣，都发生在这个防护被撤走之后。译文若把这一句处理成随口一提，后面的心理线就断了。</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">12</span><span>第 8 章：Linda 与 John</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这一章在做什么：全书唯一一次正面写「教育如何失败」。一个 Beta 女工用一本胚胎库操作手册、一堆瓶装世界的回忆，去教一个在保留地长大的孩子；结果教出一个用莎士比亚给世界分类的人。删掉它，John 的一切判断都失去来源。</p>
+  <p><span class="tag t-inf">推断</span>形式也特殊：全章几乎没有对话，是一个男人对着 Bernard 回忆，句子短，时间乱跳，从四岁跳到十六岁再跳回四岁。这不是意识流，是创伤记忆的排序方式——先记住声音和气味，再记住事件。</p>
+  <p><span class="tag t-inf">推断</span>关键内容的第一层是三个文本。Linda 在墙上用炭写字：「猫在席上」「小孩在罐里」。她能给儿子的第一本书，是她自己那本《胚胎的化学与细菌学条件设置：Beta 胚胎库工人实用手册》。他读了十五分钟才读完标题，然后把书扔在地上哭。</p>
+  <p><span class="tag t-src">原书</span>那个识字课本的原句在书里是印刷体大写，像一块砖：「THE CAT IS ON THE MAT.」（第 8 章）猫在席上。这就是 Linda 能给的全部文明。对照后面他读到的第一句莎士比亚——「躺在发臭的床上出汗」——落差就是这一章的全部内容。</p>
+  <p><span class="tag t-inf">推断</span>第二层是那本莎士比亚。它不是谁郑重送给他的，是 Popé 从羚羊穴的箱子里翻出来、随手扔在卧室地上的；Linda 说「里面全是胡话，不过够你练阅读」。全书最重要的文本以这种方式进入，这个安排本身就是论点：文化遗产在文明里是禁书，在野蛮人那里是废纸。</p>
+  <p><span class="tag t-inf">推断</span>第三层是 Popé。John 对 Popé 的恨，先于语言：他还是个很小的孩子时被从一个男人怀里抱走、放到外屋、门关上；后来他看见 Popé 的黑手放在 Linda 胸上，长发像蛇绕过她的喉咙。他拿刀刺了 Popé 两下，被反手扭住，最后哭出来，Popé 笑着叫他「勇敢的 Ahaiyuta」。</p>
+  <p><span class="tag t-inf">推断</span>这一段必须和世界国的性道德并读。同一个动作——一个男人和一个女人上床——在伦敦是社交礼节，在保留地是丑闻，在 John 眼里是母亲的堕落。三套道德在同一张床上叠着，这就是全书要处理的题。谁只读一套，谁就会把 John 读成「保守」。</p>
+  <p><span class="tag t-inf">推断</span>第四层是成年礼。男孩们下到羚羊穴，他被拦下、被骂「白毛」「母狗的儿子」、被扔石头、流血跑进黑暗。他坐在崖边，手腕的血一滴一滴落在月光里，想到「明天，明天，再一个明天」。这一夜之后，他拥有了三样东西。</p>
+  <p><span class="tag t-src">原书</span>他把自己的遭遇说成一条通则：「They’re beastly to one.」（第 8 章）他们待人很坏。注意是 one，不是 me——他不说「他们对我坏」，他说「他们待人坏」。这个代词把个人的委屈换成了世界的规律，也预告了他后来那套道德分类。</p>
+  <p><span class="tag t-src">原书</span>作者的总结只有一句，七个词，是全书最重的句子之一：「He had discovered Time and Death and God.」（第 8 章）他发现了时间、死亡与上帝。注意顺序：先是时间（明天还会来），再是死亡（可以往下跳一步），最后才是神。</p>
+  <p><span class="tag t-inf">推断</span>关键内容还有一层容易被忽略：Bernard 的动机。他听完 Linda 的身世，立刻算出一件事——这个年轻人的父亲是谁。于是他提出带他们回伦敦，而且主动加一句「Linda 当然也一起」。这不是善心，是筹码。第 9 至 10 章的反杀，在这一刻就设计好了。</p>
+  <p><span class="tag t-src">原书</span>John 的回应是那句书名：「O brave new world that has such people in it.」（第 8 章）啊，勇敢的新世界，竟有这样的人在里面。他说这话时想的是 Lenina；Bernard 以为他在赞美伦敦。一句台词被两个人听成两个意思，这是全书最漂亮的一次调度。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把 John 的莎士比亚当「文明遗产的胜利」。他手上的书是禁书、残本、偶然得来，他半懂不懂，常常拿句子当咒语用。他捍卫的不是文明，是他自己用这些句子拼出来的一套分类。</p>
+  <p><span class="tag t-inf">推断</span>第二，把 Linda 教他读书当插叙跳过。这一段是全书因果的枢纽：没有那些墙上的字，就没有莎士比亚；没有莎士比亚，就没有「妓女」「淫秽」这套词；没有这套词，第 13 章的暴怒与第 17 章的辩论都不成立。</p>
+  <p><span class="tag t-inf">推断</span>第三，「Time and Death and God」的中译顺序。常见译法把三个词并列，读起来像三个抽象概念；原文是三个「发现」，一次比一次具体，而「神」是在血滴在石头上的时候来的。译成并列，这一句就从事件变成格言。</p>
+</section>
+
+<section id="s12">
+  <h2><span class="num">13</span><span>第 9–10 章：最短的一章与最快的一次翻盘</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：合成一个机械反转。第 9 章把「看」变成单向的——他看她，她不知道；第 10 章把「看」变成公开的——所有人看主任。两章加起来不到三千词，完成全书最大的一次位置交换：Bernard 从被羞辱者变成审判者。</p>
+  <p><span class="tag t-inf">推断</span>第 9 章是全书最短的一章，也是唯一没有对话的一章。Lenina 吞了六个半克，去月球度十八小时的假；Bernard 趁这段时间飞圣菲、打电话、办手续。两条线交叉的窗口只有这几小时，而作者把这个窗口留给了一个闯进房间的男人。</p>
+  <p><span class="tag t-inf">推断</span>关键内容的第一层是时间戳。上午十点三十四分落在圣菲邮局屋顶，十点三十七分接通白厅，十点三十九分是第四秘书，十点四十四分是第一秘书，十点四十七分半是 Mond 本人。五个时间点，二十二分钟，一次制度内的破格。作者用日程表写权力。</p>
+  <p><span class="tag t-inf">推断</span>第二层是那个房间。John 砸窗进来，打开绿色手提箱，闻到她的香水，摸到拉链，展开内衣又慌忙放回，把香粉抹在自己胸口和手臂上，然后跪在床边背莎士比亚。这是一场把欲望翻译成文本的仪式，不是偷窥。</p>
+  <p><span class="tag t-src">原书</span>他背的第一句是：「Her eyes, her hair, her cheek, her gait, her voice」（第 9 章）她的眼睛、头发、面颊、步态、声音。他没有碰她；他把不能碰的东西编成清单。这一章的力量全在这个反差上：一个最想动手的人，最后只动了嘴。</p>
+  <p><span class="tag t-inf">推断</span>第三层是那个没做的动作。他想到只要拉一下颈后的拉链就行，然后闭眼、甩头，像狗从水里出来那样把自己抖干净，骂自己「可憎的念头」。这个动作在第 13 章会反过来发生——那时是 Lenina 自己拉开拉链。</p>
+  <p><span class="tag t-inf">推断</span>第 10 章是全书的翻盘点，写法却极冷。主任把 Bernard 叫到受精室，当着全体高声宣布他的罪状：对运动与索麻的异端见解、性生活的不正统、拒绝在办公时间外「像瓶里的婴儿」。然后问：你有什么理由不该现在执行判决。</p>
+  <p><span class="tag t-inf">推断</span>Bernard 的理由是两个活人。Linda 走进来，臃肿、掉牙、笑着叫他 Tomakin；John 走进来，跪下，说「My father!」。全场笑到失控。主任捂耳朵跑出去，随后辞职，再没进过孵化中心。整个场面不到两千词。</p>
+  <p><span class="tag t-src">原书</span>笑点在哪，值得说清。在这个世界里，「父亲」不是感人词，是淫秽词——比「母亲」更下流，因为它带出「生育」这个动作。所以那声「My father!」引爆的不是感动，是脏话效果。读错这一点，这场戏就变成家庭团聚。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把第 9 章当情欲场面读。它里面没有接触，只有引用；John 的克制不是害羞，是他那套分类还不允许他把 Lenina 放进「可以碰」的格子里。这一章写的是分类，不是欲望。</p>
+  <p><span class="tag t-inf">推断</span>第二，把 Bernard 的胜利当正义。他没有举证，没有辩论，他用的武器是「母亲」这个词的社会杀伤力。他自己也知道：第 11 章他一得势就立刻变成另一个人。这场翻盘检验的不是制度的漏洞，是羞耻的威力。</p>
+  <p><span class="tag t-inf">推断</span>第三，忽略主任的辞职。文本只给了一句交代：他当场辞去职务，再没踏进中心。一个最严格的规矩执行者，被一个词毁掉，而制度没有为他辩护——这比任何批判都冷。译文若把这句轻轻带过，读者会以为他只是丢了脸。</p>
+</section>
+
+<section id="s13">
+  <h2><span class="num">14</span><span>第 11–12 章：名人</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：把「成名」的机制摊开给人看。John 成了展品，Bernard 借光，Lenina 借光，三个人的社会位置同时上升或坠落；与此同时，作者把文明的所有部门过了一遍——工厂、学校、媒体、医院。删掉它，第 10 章的反杀会显得像胜利，而这里要说明它只是换了羞辱的对象。</p>
+  <p><span class="tag t-inf">推断</span>第 11 章开头先处理 Linda。她拒绝见客，因为她的样子不能见人；她要求的是索麻，而且是越来越多的索麻。医生起先不答应，后来随她，日剂量涨到二十克，并私下判断她一两个月内会死于呼吸中枢麻痹。这是全书唯一一次给出明确预后。</p>
+  <p><span class="tag t-inf">推断</span>这一段的功能是双重的。它证明索麻是制度而不是消遣——一个人可以合法地把自己吃死，只要她不承担任何工作；它同时把 John 的处境定下来：他有一个正在自杀的母亲，而他无力阻止。</p>
+  <p><span class="tag t-inf">推断</span>关键内容的第一层是那场著名的参观。路线从查令十字塔顶开始，到灯具厂、到伊顿、到电视台工厂。作者在这一段用的是目录式写法：八十三名几乎无鼻的黑人 Delta 在冷压，五十六名鹰鼻姜发 Gamma 在看管车床，一百零七名耐热的塞内加尔 Epsilon 在铸造车间，三十三名 Delta 女工在切螺丝。</p>
+  <p><span class="tag t-inf">推断</span>再往下是装配车间：四十七个金发脑袋对四十七个棕发脑袋，四十七个塌鼻对四十七个鹰钩，四十七个后缩的下巴对四十七个突出的下巴；成品由十八个一模一样的赤褐色头发 Gamma 姑娘检验，由三十四个短腿左撇子 Delta-Minus 装箱，由六十三个蓝眼、亚麻色头发、有雀斑的 Epsilon 半低能装车。</p>
+  <p><span class="tag t-src">原书</span>带队的「人力要素经理」收尾时说了一句自夸：「we hardly ever have any trouble with our workers」（第 11 章）我们跟工人几乎从不发生麻烦。他把这句话说得像企业宣传，而读者刚刚看完八十三个同一个卵出来的工人，正在做同一个动作。</p>
+  <p><span class="tag t-inf">推断</span>John 的反应是全章的重心。他在工厂里吐了，在伊顿听见学生看见苦修者的影像就大笑时也几乎失控。他问「他们为什么笑」，校长答「因为它实在太可笑了」。这一段把「能不能被逗笑」变成了道德测试：笑的能力在这里是被训练出来的，而他没受过这种训练。</p>
+  <p><span class="tag t-src">原书</span>伊顿那段还有一句对话必须引：「Do they read Shakespeare?」（第 11 章）他们读莎士比亚吗？校长夫人脸红，说当然不；图书馆只有工具书，想消遣就去感觉电影。这里「当然不」的语气，比任何禁令都说明问题：禁书不需要法律，只需要不好意思。</p>
+  <p><span class="tag t-inf">推断</span>死亡条件反射那段，是全书唯一明说的幼儿政策：从十八个月起，每个孩子每周两个上午去「临终医院」，最好的玩具放在那里，死亡日有巧克力奶油。目的是让他们把死亡当成一件日常事。这段话由校长用介绍课程的语气说出，前后没有任何评论。</p>
+  <p><span class="tag t-inf">推断</span>第 11 章末尾落到 Lenina 身上。她因为认识 John 而爆红：青年福特协会请她演讲，学院请她吃饭，她上过感觉新闻，跟首席法官度过一个周末，跟坎特伯雷大主教区的咏唱长度过另一个。她的自白是：所有人都想知道跟野蛮人做爱是什么感觉，而她不知道。</p>
+  <p><span class="tag t-inf">推断</span>第 12 章反过来写 Bernard 的坠落。他办了一场晚会，请了咏唱长，John 却把自己锁在房里不出来，用祖尼语骂人，还往地上吐口水。客人当场散去，咏唱长丢下一句「改改你的作风」就走了。Bernard 一个人哭，然后吃了四片索麻。</p>
+  <p><span class="tag t-inf">推断</span>这两章合起来是一条抛物线：第 10 章他在受精室获胜，第 11 章他被众人捧着，第 12 章他被同一批人丢下。作者不写他做错了什么，只写他的位置依赖别人的目光。</p>
+  <p><span class="tag t-inf">推断</span>第 12 章还有一条平行的线，容易被主线盖住：Mond 在读一篇论文《生物学新论》，读得很满意，然后批「新颖、巧妙、但异端，且就现行秩序而言危险而具有颠覆性。不予发表」，并考虑把作者送到圣赫勒拿的海洋生物站。这是全书唯一一次让我们看见审查的具体动作。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，这一大段参观常被读成「世界博览会式的炫技」。其实它是全书第三次参观，三次的对象依次是胚胎、工人、学生；读者的位置跟着一路下移，从看生产到看被生产的人，最后看被生产的人怎么笑。</p>
+  <p><span class="tag t-inf">推断</span>第二，死亡条件反射常被当黑色幽默。它在文本里是一项有课程表、有玩具、有点心的政策，和睡眠教育同级。把它当笑话，就漏掉了全书最直接的一句话：这个社会从小训练人不要为死者难过，好让死者可以被迅速处理。</p>
+  <p><span class="tag t-inf">推断</span>第三，「O brave new world」在这里第二次出现，语气是反胃。中译常把它统一处理成赞叹，读者就看不出同一句台词在三次使用中的升降。这句台词必须跟着 John 的生理反应走：第一次是心动，第二次是恶心，第三次是号令。</p>
+</section>
+
+<section id="s14">
+  <h2><span class="num">15</span><span>第 13–14 章：拒绝、死亡与条件反射</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：把两场遭遇摆在一起。第 13 章是性爱场景被拒，第 14 章是母丧场景被闯。前者是两套性道德的正面撞击，后者是两套死亡观的正面撞击。删掉它，John 的「分类」就没有具体内容，只剩一个形容词。</p>
+  <p><span class="tag t-inf">推断</span>关键内容的第一层在第 13 章，结构很干净：Lenina 吃了半克索麻，穿上白色水手服，主动上门；John 跪下来吻她的手，背莎士比亚；她说「你要是喜欢我，为什么不说」；他说「在 Malpais，人们结婚」；她说「这想法真可怕」。</p>
+  <p><span class="tag t-src">原书</span>那句「What a horrible idea!」（第 13 章）是全书最重要的一次文化误译。她不是嫌婚姻麻烦，她是真的被「永远」这个词吓到——在她的世界里，长期只跟一个人在一起是病，是「强烈而拖长」，连主任都要管。她说完这句，两个人的语法就再也接不上了。</p>
+  <p><span class="tag t-inf">推断</span>接下来是动作序列，写得极准：她解腰带、拉下拉链、脱下长裤、脱掉内衣，他一直后退，退了四步，靠到墙上；她靠近，他把她的手腕抓住，甩开；她看见的不是他的脸，是一张「凶猛的陌生人的脸」；然后他喊出那个词。</p>
+  <p><span class="tag t-src">原书</span>那个词是：「Whore! Impudent strumpet!」（第 13 章）妓女！不要脸的娼妇！这两个词不是他自己的，是莎士比亚的——第 8 章他刚在《奥赛罗》与《哈姆雷特》里读到过。他用来骂她的语言，正是他唯一拥有的文明遗产。</p>
+  <p><span class="tag t-inf">推断</span>这一巴掌之后，他立刻开始背《哈姆雷特》关于「腰部以下都是魔鬼」的那一段，边走边背。这个细节说明他的暴怒不是欲望受挫，是分类崩溃：她主动、快乐、毫无羞耻，而他手上只有「圣女」与「娼妇」两个格子。她两个都不是。</p>
+  <p><span class="tag t-inf">推断</span>第 13 章的收尾是一个电话。Linda 病危，被送到帕克巷临终医院。John 挂上电话就跑了，Lenina 从浴室出来，确认他走了，才敢出来，跑进电梯。两人最后一句是「我的马尔萨斯腰带」——她要回腰带，他要赶去看母亲死。</p>
+  <p><span class="tag t-inf">推断</span>第 14 章是全书写得最不客气的一章。病房有二十张床，每张床脚一台电视，每十五分钟自动换一次香氛，合成音乐不停。护士的介绍词是「我们尽量营造一种愉快的氛围，介于一流旅馆和感觉宫之间」。这句话本身就是判决。</p>
+  <p><span class="tag t-inf">推断</span>Linda 四十四岁，看上去像怪物，因为这一病房的其他人都老到失去形状，反而显得像孩子。她认不出儿子，把他放进自己的索麻假期里，叫他「Popé」，然后说「每个人都属于每个……」——话没说完，呼吸停了。</p>
+  <p><span class="tag t-inf">推断</span>这一段有个残酷的技术细节：她的最后一句话是那条标语的前半句。她连死都在复述睡眠教育。这不是作者的抒情，是因果：她用索麻度过的那些年，把她的语言磨成了几句口号。</p>
+  <p><span class="tag t-inf">推断</span>然后是一群八岁的 Delta 男孩进来。他们是同一个博卡诺夫斯基组，穿卡其，来做死亡条件反射。他们围着 Linda 的床，说「她怎么这么胖」「看她的牙」，其中一个从床底下钻出来，被 John 一把拎起来打了耳光。</p>
+  <p><span class="tag t-src">原书</span>护士的反应是全书最冷的一句：「the scandalous exhibition」（第 14 章）丢脸的展览。她看见的不是一个儿子在哭，是一场表演失控；在她看来，这种哭可能让整个组倒退六到八个月。</p>
+  <p><span class="tag t-inf">推断</span>这场冲突的实质是两种「得体」。John 的得体是哭、是守灵、是承认死者重要；护士的得体是不哭、是分神、是让死亡成为日常。作者让护士说出「你可能会让他们对这件事产生最有害的想法」，把「有害」定义为「认为死亡可怕」。</p>
+  <p><span class="tag t-inf">推断</span>护士最后的处理方式是教科书式的：她不再管 John，转身对孩子们喊「谁要吃巧克力泡芙」。整组人一齐喊「我要」，二十号床被彻底忘掉。这一句是全书对「注意力经济」最早、也最准的一次描写。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把 John 的暴怒读成厌女或性压抑。他的问题是分类不足，不是欲望过盛；他打的那一巴掌，打的是自己无法安置的东西。这一点若读错，第 18 章他鞭打 Lenina 就会显得只是重复。</p>
+  <p><span class="tag t-inf">推断</span>第二，把 Linda 之死当情节需要。它是全书对索麻的最终判决：她不是死于贫困或暴力，她死于自己的假期。医生早就说了，呼吸中枢会麻痹；她照吃不误，因为这个世界给她的唯一权利就是放假。</p>
+  <p><span class="tag t-inf">推断</span>第三，「behave」的译法。护士那句「你就不能守规矩吗」，常见译法是「你不能规矩点吗」，字面对，语气错。behave 在这个世界里是有技术含义的：按条件反射行事。译成「规矩」会变成礼貌问题，译成「正常点」才带出那层意思。</p>
+</section>
+
+<section id="s15">
+  <h2><span class="num">16</span><span>第 15 章：索麻之乱</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这一章在做什么：全书唯一一次集体行动，也是 John 唯一一次主动出击。它的功能不是展示镇压，而是展示消化——一场暴动没有流血、没有逮捕，只用了香氛、水枪和一段亲昵的声音，两分钟就结束了。</p>
+  <p><span class="tag t-inf">推断</span>关键内容从场子开始。医院杂役是一百六十二个 Delta，分两个博卡诺夫斯基组：八十四个红头发的女工，七十八个深色长头男工。下班时他们在门厅排队领索麻，副司库打开铁盒，一百六十二个人同时「哦——」了一声，像看烟花。</p>
+  <p><span class="tag t-inf">推断</span>John 从电梯出来时脑子里还是母亲的死。他被人推、被肘撞，才醒过来，看见满厅卡其色的同一张脸，想到「像蛆」，想到米兰达那句「多少好看的人啊」。然后他站上桌子，开始讲话。</p>
+  <p><span class="tag t-src">原书</span>他的第一句是禁令，不是演说：「Don’t take that horrible stuff. It’s poison, it’s poison.」（第 15 章）别拿那可怕的东西，那是毒药，是毒药。他重复「毒药」，因为他没有别的词——他没有「成瘾」「依赖」「药理」这些概念，只有「毒」。</p>
+  <p><span class="tag t-src">原书</span>然后是那句口号：「I come to bring you freedom」（第 15 章）我来给你们自由。这句在书里是第一次被人喊出来，喊的人不会定义它，听的人也不需要定义。第 16 章 Mond 会拿这句话当面嘲笑他：指望 Delta 懂什么叫自由。</p>
+  <p><span class="tag t-inf">推断</span>转折点是一个词。当他说「全扔掉」，Delta 们的理解才真正发生——不是「自由」，是「扔掉」。愤怒的低声起来了，因为索麻配给是他们唯一确凿的利益。作者在这里写得很清楚：意识形态没有打动他们，剥夺打动了。</p>
+  <p><span class="tag t-inf">推断</span>接下来是扔盒子。他把小药盒一把一把往内院窗外扔，Helmholtz 赶到，笑了一声，也动手扔，还打人。Bernard 在边上三次进退：想帮、停下、又羞、又上前、又停下，最后站在那儿发抖。警察戴着防毒面罩冲进来。</p>
+  <p><span class="tag t-inf">推断</span>Bernard 那三次进退是全书对他最准的一笔，也最容易被当笑话跳过。他不是不想帮，他是在计算；计算的结果是他既没帮上，也没跑掉。作者用一句话收尾：他喊「救命」，越喊越响，为的是给自己一个正在帮忙的幻觉。</p>
+  <p><span class="tag t-inf">推断</span>警察的三样工具要记住。肩上背的喷雾机，喷索麻蒸汽；便携合成音乐盒，放《反骚乱讲话第二号（中等强度）》；水枪装强效麻醉剂，逐个放倒最凶的。三样都不是武器，都是情绪设备。这是全书对治安最具体的一段描写。</p>
+  <p><span class="tag t-src">原书</span>那段广播的判断句值得引：「At peace, at peace.」（第 15 章）平安，平安。它接下去问：这是干什么呢，为什么你们不都快快乐乐、和和气气地在一起？连戴面罩的警察听了都眼眶发湿。两分钟后，Delta 们互相拥抱、接吻、哭着道别。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把这场读成「起义失败」。它没有失败，它被安抚了：没有审判、没有伤亡，只有新补的一批药盒和一句「再见，我最亲爱的朋友」。这个结局比镇压更彻底，因为它证明反抗可以被消费掉。</p>
+  <p><span class="tag t-inf">推断</span>第二，忽略 Bernard 的犹豫。这一章的主角表面是 John，结构上却是 Bernard：他的三次进退把「旁观者」这个词落实了。第 16 章他被带走时还在喊「不是我，是他们」，根在这里。</p>
+  <p><span class="tag t-inf">推断</span>第三，「自由」的译法。中译通常顺译成「我来给你们自由」，读起来像解放宣言；原文的荒谬在于说话人自己也不知道这个词指什么。译文若把语气处理得庄严，反讽就没了；要让它听起来像一句背下来的台词。</p>
+</section>
+
+<section id="s16">
+  <h2><span class="num">17</span><span>第 16–17 章：Mond 的辩护</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这两章在做什么：全书论点所在。前面十五章都是展示，这里第一次让制度开口为自己辩护，而且辩护有效。删掉它，全书就退化成一本反乌托邦宣传册；保留它，它才是一本需要读者自己下判断的书。</p>
+  <p><span class="tag t-inf">推断</span>关键内容的第一层是处置：三个人被带进控制官的书房，结果三种。Helmholtz 去福克兰群岛，Bernard 被抬去注射、送床，John 留下。处置之前有一段铺垫：John 在书架上翻到一本《我的一生与工作》，作者是「我们的福特」。</p>
+  <p><span class="tag t-inf">推断</span>《奥赛罗》为什么被禁，Mond 给的理由很短：因为它旧。John 反问：即使它美？Mond 答：尤其因为它美。美的旧东西会让人向往旧东西，而我们要人喜欢新的。这几句是全书对「审查」最经济的一次解释，也是全书对「美」最不友好的一次定义。</p>
+  <p><span class="tag t-inf">推断</span>接下来是论证的第一步：高级艺术需要不稳定的社会作原料。原话是「you can’t make tragedies without social instability」（第 16 章）没有社会不稳定，就造不出悲剧。这个社会里人什么都不缺，也就没有悲剧的对象；所以牺牲高级艺术，换感觉电影和香氛管风琴。</p>
+  <p><span class="tag t-inf">推断</span>第二步是 Cyprus 实验。福特纪年四七三年，控制者把塞浦路斯清空，移入两万两千名特别准备的 Alpha，把全部农业与工业设备交给他们，让他们自治。结果与理论预测完全一致：地没种好，工厂罢工，法令无效，人人钻营职位。</p>
+  <p><span class="tag t-inf">推断</span>这里有个数字必须看清：六年之内爆发内战，死了十九个人，两万两千名幸存者一致请求世界控制者收回该岛。是十九个，不是一万九千——这个数字常被误读，而它恰恰是论点：连十九个死者都足以让 Alpha 社会崩掉，可见这个等级需要多少人为它垫底。</p>
+  <p><span class="tag t-inf">推断</span>第三步是冰山与工时。最适人口像冰山，九分之八在水下，九分之一在水上；水下的人更幸福，因为他们的工作轻、时间短、有索麻、有运动、有不受限的性。作者还补了一个反例：一个半世纪前全爱尔兰试行四小时工作日，结果是骚动与索麻消耗大增。</p>
+  <p><span class="tag t-inf">推断</span>第四步是科学。这是全书最反直觉的一段：科学也被上锁了。理由是每一个纯科学的发现都潜在地具有颠覆性，所以只允许研究眼前问题，其余一律劝阻。Mond 自己交代，他年轻时是个不错的物理学家，好到看出「我们全部的科学只是一本烹饪书」。</p>
+  <p><span class="tag t-src">原书</span>他为此付出的代价说得很轻：「I rather regret the science.」（第 16 章）我有点想念科学。他本可以去岛上做研究，也可以进控制者会议，他选了后者，把科学让掉。这一句让这个人物从「制度代言人」变成「第一个付账的人」。</p>
+  <p><span class="tag t-inf">推断</span>然后他给出一条自评，我认为是全书最锋利的一句：幸福是个难伺候的主人，尤其是别人的幸福；对一个没有被条件反射过的人来说，它比真理难伺候得多。这句话把「暴政」翻译成了「服务业」，也把 Mond 的疲惫写实了。</p>
+  <p><span class="tag t-inf">推断</span>第 17 章转到神。Mond 从保险柜里拿出《圣经》、《效法基督》、威廉·詹姆斯的《宗教经验之种种》，还有纽曼与曼恩·德·比朗。他说这些是「色情旧书」：神在保险柜里，福特在书架上。</p>
+  <p><span class="tag t-inf">推断</span>他的神学论证只有三步。第一，宗教感情需要匮乏作燃料：人老了、力气退了、世界褪色了，才转向不变的东西。第二，这个社会把匮乏取消了：青春、富足、索麻、社会秩序都在，宗教就成了多余。第三，所以神现在的显现方式是「不在」。</p>
+  <p><span class="tag t-src">原书</span>这句「不在」的原文很短：「he manifests himself as an absence」（第 17 章）他以缺席的方式显现。这不是无神论，是更难受的一种说法：神还在，只是被这套安排挤到了看不见的地方。John 立刻回一句「那是你的错」。</p>
+  <p><span class="tag t-inf">推断</span>John 的三次反攻都在这章，也都被挡回。第一攻：神是高贵与英雄的理由。Mond 答：文明不需要高贵与英雄，那些是政治效率低下的症状；有战争、有分裂的忠诚、有要抵抗的诱惑，才有英雄。第二攻：那就给人克制与贞洁的理由。Mond 答：贞洁意味着激情，激情意味着神经衰弱，神经衰弱意味着不稳定。</p>
+  <p><span class="tag t-inf">推断</span>第三攻最狠，也最容易被读漏。John 不谈神了，他谈「代价」：这里什么都不够贵。他要「有眼泪的东西」，要「活得危险」。Mond 的回答很干脆：这也是有的，我们每月做一次暴力激情替代疗法。</p>
+  <p><span class="tag t-src">原书</span>于是有了那段对喊：「I want God, I want poetry, I want real danger, I want freedom, I want goodness. I want sin.」（第 17 章）我要神，我要诗，我要真正的危险，我要自由，我要善，我要罪。六个「我要」排下来，越往后越不像要求，越像宣战。</p>
+  <p><span class="tag t-inf">推断</span>Mond 的回应是全书最著名的一次概念替换：你不是在要求什么，你是在要求不幸的权利。John 接了，说「我要求不幸的权利」。Mond 再加一句更长的清单：还有变老、变丑、阳痿、梅毒、癌症、吃不饱、长虱子、明天不知会发生什么、染上伤寒、受各种说不出的痛。</p>
+  <p><span class="tag t-src">原书</span>John 的回答只有四个词：「I claim them all」（第 17 章）这些我全要。Mond 耸肩，说「那就请便」。这场辩论到此结束，没有胜负宣判，作者也不给。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把 Mond 当反派。他不是，他是全书唯一不撒谎的人：他承认自己在付账，承认自己想念科学，承认这套秩序是用艺术与真理换来的。把他读成恶人，这一章就白读了。</p>
+  <p><span class="tag t-inf">推断</span>第二，十九与一万九千。这个数字错读会把 Cyprus 实验的意义反过来：变成「Alpha 也会大批死亡」，而原文说的是十九个人死掉就足以让两万两千人求饶。这个数字是全书对等级制最冷的辩护，也是最容易被读者替作者改掉的一处。</p>
+  <p><span class="tag t-inf">推断</span>第三，「你要的是不幸的权利」常被当成 Mond 的胜利。其实这是 John 的转守为攻：他不再争「幸福好不好」，他争「谁有权定义幸福」。他要的不是不幸本身，是不被配给的幸福。这一点读出来，最后那句「这些我全要」才不是赌气。</p>
+  <p><span class="tag t-inf">推断</span>第四，「nobility and heroism」的译法。常见译作「高尚与英雄主义」；原文更接近「贵族气与英雄气」，指社会里多余出来的那部分人与其风险。译成道德词，Mond 的论证会显得庸俗；译成社会词才刺人：这套秩序容不下任何不能被计算的人。</p>
+</section>
+
+<section id="s17">
+  <h2><span class="num">18</span><span>第 18 章：灯塔</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>这一章在做什么：把前面十七章的线索收到一个身体上。它同时是第 7 章的净化仪式、第 8 章的自我惩罚、第 11 章的公开表演、第 15 章的配给消费。删掉它，全书会停在一场辩论上，而作者要的是辩论之后的后果。</p>
+  <p><span class="tag t-src">原书</span>开头先做净化：John 用芥末加温水催吐，吐完说「I ate civilization.」（第 18 章）我吃了文明。三个词，主语是一个身体，宾语是一整套制度。全书对文明下过很多定义，这一句最实在——它是可以被吃下去、也可以被吐出来的东西。</p>
+  <p><span class="tag t-inf">推断</span>关键内容第一层是选址。他挑了 Puttenham 与 Elstead 之间一座废弃的航空灯塔，钢筋水泥，状况极好，视野极佳。他随即为这份「太好了」而不安，第一夜故意不睡，跪着轮流向克劳狄斯乞恕的那个天、向祖尼的 Awonawilona、向耶稣与 Pookong 祈祷，用整夜的痛把居住权挣回来。</p>
+  <p><span class="tag t-inf">推断</span>然后是采购清单：四床黏胶羊毛毯、绳子、钉子、胶、工具、火柴、锅、两打种子、十公斤小麦粉。他拒绝合成淀粉与棉屑代面粉，却没能拒绝腺体饼干与维他命牛肉代用品，回头看着罐头骂自己软弱。这是全书对「消费社会无法退出」最有趣的一次说明。</p>
+  <p><span class="tag t-inf">推断</span>他做弓。找白蜡树，取六英尺无枝的干，剥皮，一层层削，削到与自己等高，中间硬、两端活。他做得很投入，然后突然发现自己一边削一边在唱歌——他立刻脸红，进屋烧水，拿出芥末罐。</p>
+  <p><span class="tag t-inf">推断</span>这是全章的枢纽。让他害怕的不是唱错歌，是「快乐」本身：他来这里是为了赎罪，快乐意味着他又忘了 Linda。自罚的触发点不是罪，是幸福，这个设定非常狠。</p>
+  <p><span class="tag t-inf">推断</span>鞭子用打结的绳索做成。三个 Delta-Minus 农工开车经过，看见一个年轻人光着上身抽自己，背上一道道血痕；他们停下车数：一、二、三……第八下之后他跑到林边呕吐，回来继续，九、十、十一、十二。司机小声说「福特」。</p>
+  <p><span class="tag t-inf">推断</span>这一段把痛变成了景观。三个 Delta 不是恶人，他们只是看见了不认识的东西；他们只是数数和感叹，像看杂耍。第 18 章后面的整场灾难就是这一小段的放大：一个人自罚，围观者计数。</p>
+  <p><span class="tag t-inf">推断</span>三天后记者来了。《每小时广播》那位戴着铝制烟囱帽，帽里装着收发报机，帽檐弹出麦克风；他问「说说您为什么突然离开伦敦」，又问「还有那根鞭子」。John 的回答是五个祖尼词，然后一脚踹在他尾骨上。此后四家报纸的记者陆续被打发走。</p>
+  <p><span class="tag t-inf">推断</span>这一段的作用是交代传播链：从口头传闻到报纸，从报纸到感觉电影公司，最后到观众。群众不是自己来的，是被发行网络送来的。核心人物是达尔文·波拿巴，感觉公司的「大猎物摄影师」，在假橡树的树洞里蹲了三天，录下鞭打、呻吟、咒骂与云雀叫，剪成《萨里郡的野蛮人》。</p>
+  <p><span class="tag t-src">原书</span>十二天后片子发行。第二天下午，他的独居被一大群直升机打破；书里写那支队伍从天边压过来，最后成了「a dark cloud ten kilometres long」（第 18 章）一道十公里长的黑云。这是全书唯一给出的规模数字。</p>
+  <p><span class="tag t-inf">推断</span>注意这里没有给人数。原文只给三级递增：先是几十，然后成百，最后是那道十公里的云。任何「来了几千人」的说法都是转述者补的，原文没有。</p>
+  <p><span class="tag t-inf">推断</span>人群要什么写得很清楚。他们往他身上扔花生、口香糖、腺体饼干，喊「鞭子，鞭子」，然后整条人线用缓慢沉重的节奏齐喊「我们—要—鞭子」。到第七八遍，别的词全消失了。这不是暴民，是观众在点播节目。</p>
+  <p><span class="tag t-src">原书</span>那句齐喊是全书最后一句群众台词：「We—want—the whip」（第 18 章）我们要鞭子。三个词被拖成三拍，像口号也像儿歌。第 5 章团结会的「狂欢—狂欢」用的是同一个节奏型；作者让同一个节奏在两种场合出现，这就是他的判决。</p>
+  <p><span class="tag t-inf">推断</span>Lenina 在这一刻到场。她和一个红脸青年坐直升机来（她喊他「Henry」，所以是 Henry Foster），脸色苍白，笑着，几乎是在哀求。John 看见她，冲上去，用鞭子抽她，喊「娼妇」「淫妇」，一边抽一边喊「烧掉，淫欲，烧掉」。</p>
+  <p><span class="tag t-inf">推断</span>这是全书最难读的一段，也最容易被读成单纯的厌女暴力。要看清的是他抽的对象在滑动：他先抽她，然后鞭子落到自己肩上，喊「杀死它」，人群再互相抽。痛在他这里是可以转移的账，而他一直在找一个能收账的人。</p>
+  <p><span class="tag t-src">原书</span>人群的反应才是真正的结局。他们不是来救人的，也不是来惩罚的；他们被痛的魅力吸引，开始模仿他的动作，互相抽打，然后有人唱起「狂欢—狂欢」，全体跟上。作者对这场模仿的判断只有一句，用词是「that habit of cooperation」（第 18 章）那种合作的习性——被条件反射植入的、对一致与和解的渴望。</p>
+  <p><span class="tag t-inf">推断</span>第二天早上他醒来，先是不明白，然后「突然想起一切」，捂着脸喊「我的上帝」。报纸登了昨夜「赎罪的狂欢」。</p>
+  <p><span class="tag t-inf">推断</span>结尾只有几句：他们推开虚掩的门，屋里是关着窗的昏暗，拱门下悬着一双脚。没人说话。那双脚「像两根不慌不忙的指南针」慢慢转向右，北、东北、东、东南、南，停一下，再慢慢转回左。</p>
+  <p><span class="tag t-inf">推断</span>这里必须说清：书里没有写「他上吊了」。没有绳子，没有凳子，没有动词，只有一双脚在拱门下转，转速像指南针找北。作者把死亡写成一个指向动作：他到最后还在找方向，而方向已经没有意义。</p>
+  <p><span class="tag t-inf">推断</span>会卡在哪。第一，把结局读成「社会杀了他」。文本里没有任何人动手，他是独自死的；但第 18 章的全部力量在于：社会不需要动手，只需要观看。第二，把人群读成暴民。他们自始至终没有攻击他，他们要的是节目；暴民会被镇压，消费者不会，消费者会把一个人的死变成下一期节目。第三，灯塔的方位常被略去——它是导航设施改成的隐居处，最后变成景点；这个空间反讽删掉，结尾就只剩一个抽象的荒野。</p>
+  <p><span class="tag t-inf">推断</span>第四，那根鞭子的三重身份。它是从保留地带来的仪式工具，是他成名作的道具，最后是观众点播的节目。三样东西是同一根绳子。读懂这一点，第 18 章就不是「一个人疯了」，而是「一个人的痛怎样变成节目」。</p>
+</section>
+
+<section id="s18">
+  <h2><span class="num">19</span><span>书末附录 A 人物、术语与中译对照</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>人物按出场顺序，只列会读错的。Bernard Marx，阿尔法加心理学家，身高不足，第一个「错位者」；Lenina Crowne，贝塔加，胚胎库护士；Helmholtz Watson，情绪工程学院讲师，体能过剩、能力过剩；Mustapha Mond，西欧常驻世界控制者，全书唯一诚实的辩护人。</p>
+  <p><span class="tag t-inf">推断</span>John，保留地出生，Linda 之子，读莎士比亚长大；Linda，贝塔减，胚胎库工人，二十多年前在保留地失踪，死于索麻；Tomakin，即孵化与条件设置中心主任，John 的生父，第 10 章后辞职；Fanny Crowne，Lenina 的同事，最标准的舆论传声筒。</p>
+  <p><span class="tag t-inf">推断</span>Henry Foster，受精室技术员，Lenina 的主要伴侣；Benito Hoover，好脾气的 Alpha，全书唯一不需要索麻的人；Popé，保留地的印第安男人，莎士比亚全集的来源；Mitsima，教 John 制陶与做弓的老人；Dr. Shaw，临终医院医生，负责 Linda 的索麻剂量。</p>
+  <p><span class="tag t-inf">推断</span>术语给英文原词，之后只用中文。Bokanovsky's Process，博卡诺夫斯基过程，一个卵分裂成八到九十六个胚胎；hypnopædia，睡眠教育，睡眠中重复口令以塑造判断；soma，索麻，官方配给的合成情绪药；Solidarity Service，团结会，十二人一组的集体仪式；feelies，感觉电影，可看可听可嗅可触。</p>
+  <p><span class="tag t-inf">推断</span>三个建议改译的词。hypnopædia 宜作「睡眠教育」，不宜作「催眠教学」，书里明说受试者在睡眠中，不是被催眠；decanting 宜作「出瓶」，不宜作「分娩」，因为它正是要取消分娩；freemartin 宜作「自由马丁」加注「激素处理成不育的雌性」，不宜译「雌雄同体」，那会读成生理事实而非制度产物。</p>
+  <p><span class="tag t-inf">推断</span>其余常错词：Malthusian belt，马尔萨斯腰带，装避孕用品的腰带；Pregnancy Substitute，怀孕替代疗法，用激素模拟怀孕；D.H.C.，孵化与条件设置中心主任；A.F.，福特纪年，以福特 T 型车上市为元年，书中当代是 A.F. 632；V.P.S.，暴力激情替代疗法，每月一次，用肾上腺素制造恐惧与暴怒的生理等效。</p>
+  <p><span class="tag t-inf">推断</span>地名与机构名不必意译，但要知道其中几个在做双关。Charing-T Tower 把查令十字的「十字」换成了福特的 T；Fordson Community Singery 把「社区唱诗堂」安在一个汽车品牌词上；Park Lane Hospital for the Dying 把伦敦的高价住宅街名给了临终医院。译名若只音译，这些反讽会全部消失。</p>
+</section>
+
+<section id="s19">
+  <h2><span class="num">20</span><span>书末附录 B 来源清单与待核实项</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span>底本：Faded Page 电子书，编号 20160545，据 1932 年 Chatto &amp; Windus 初版校，Distributed Proofreaders Canada 制作，2016 年 5 月 30 日首发，2026 年 1 月 17 日最后更新。本地全文 405,185 字节，65,061 词，十八章。</p>
+  <p><span class="tag t-inf">推断</span>引文方法：每条原书引文都从该文件逐字复制，含连字 hypnopædia 的 æ、分写的 every one、旧式标点；每条不超过三十词，用六词前缀做过全文检索，全部命中。未命中者已替换或删除，没有一条是凭记忆写的。</p>
+  <p><span class="tag t-inf">推断</span>谈话档为零。原因是施工图没有列出任何本轮实测可点开的访谈材料；按契约，未列出的不许新编，所以宁可为空。凡涉及作者本人说法处，一律降为转述并标 ⚠。</p>
+  <p><span class="tag t-rep">转述</span>1946 年作者序不在本版全文内，检索 Foreword 与 1946 均为零次。该序中「若重写会给独裁者第三个选项」的说法，我按通行二手说法转述，未见合法全文可核，标 ⚠。</p>
+  <p><span class="tag t-inf">推断</span>待核实五项：一，五种中译的版次、书名与译者署名，未逐本核对；二，Beta 的等级色只在第 4 章一句「紫红褐色」出现，睡眠教育课文里没有，中译是否补全未核；三，各译本是否在本章内加了分隔符或小标题，未核；四，各译本对 negro、Dravidian 等词的处理，未核；五，电影与剧集改编未纳入，正文不引其情节。</p>
+</section>
+
+<footer>
+  生成于 2026-12-14 · 来源清单与交叉验证记录见同目录 <code>Brave New World-来源清单.md</code><br>
+  本页全部英文引句均从 Faded Page #20160545 文本逐字复制，以六词前缀做过全文检索，41 条全部命中；定位只用章号，不用页码。`作者谈话` 为 0 条：1946 年作者序不在本版全文内，凡涉及作者自述处一律降为转述并标注。中译名与译本信息据各社书目，未逐本核对版次。凡两说以上一律并列不裁断。
+</footer>
+</main>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    progress.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    var cur = sections.length ? sections[0].id : null;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i].getBoundingClientRect().top <= 130) cur = sections[i].id;
+    }
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('active', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  document.querySelectorAll('main section > h2').forEach(function(h){
+    h.setAttribute('role','button');
+    h.setAttribute('tabindex','0');
+    h.setAttribute('aria-expanded','true');
+    function toggle(){
+      var sec = h.parentElement;
+      var collapsed = sec.classList.toggle('collapsed');
+      h.setAttribute('aria-expanded', String(!collapsed));
+    }
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  document.getElementById('expand-all').addEventListener('click', function(){
+    document.querySelectorAll('main section.collapsed').forEach(function(s){
+      s.classList.remove('collapsed');
+      var h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded','true');
+    });
+  });
+  document.getElementById('collapse-all').addEventListener('click', function(){
+    document.querySelectorAll('main section').forEach(function(s){
+      s.classList.add('collapsed');
+      var h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+;/* ===== pad-2026-10-04 · 目录抽屉 + 主题切换 ===== */
+(function(){
+  var root = document.documentElement, KEY = 'ra-theme';
+  function sys(){ return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  function saved(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function paint(t){
+    root.setAttribute('data-theme', t);
+    var b = document.getElementById('themebtn');
+    if (b) b.textContent = (t === 'dark') ? '☀ 浅色' : '◐ 深色';
+  }
+  paint(saved() || sys());
+  var tb = document.getElementById('themebtn');
+  if (tb) tb.addEventListener('click', function(){
+    var n = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, n); } catch(e) {}
+    paint(n);
+  });
+  try {
+    if (window.matchMedia && !saved()) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var on = function(){ if (!saved()) paint(sys()); };
+      if (mq.addEventListener) mq.addEventListener('change', on); else if (mq.addListener) mq.addListener(on);
+    }
+  } catch(e) {}
+  var bd = document.body, nb = document.getElementById('navbtn'), sc = document.getElementById('navscrim');
+  function set(on){
+    bd.classList.toggle('nav-open', on);
+    if (nb) nb.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (nb) nb.addEventListener('click', function(){ set(!bd.classList.contains('nav-open')); });
+  if (sc) sc.addEventListener('click', function(){ set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  Array.prototype.forEach.call(document.querySelectorAll('#toc a'), function(a){
+    a.addEventListener('click', function(){ if (window.innerWidth <= 900) set(false); });
+  });
+})();
+</script>
+</body>
+</html>

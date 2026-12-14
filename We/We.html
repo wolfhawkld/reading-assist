@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* pad-2026-10-04 深色：尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《We》阅读指引与结构解剖</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --talk:#8a4b7a; --talk-bg:#f8e9f4;
+  --warn:#a33;
+  /* pad-2026-10-04 · 原硬编码浅色提为变量，供深色覆盖 */
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232; --cardread:#fcfbf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .1s linear}
+aside{
+  position:fixed;top:0;left:0;bottom:0;width:252px;overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--line);padding:22px 18px 40px;
+}
+aside .brand{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;margin-bottom:2px}
+aside .brand small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px;margin-top:4px}
+aside nav{margin-top:18px}
+aside nav a{
+  display:block;padding:5px 10px;margin:1px 0;border-radius:6px;
+  color:var(--ink2);text-decoration:none;font-size:12.5px;line-height:1.5;
+  border-left:2px solid transparent;
+}
+aside nav a:hover{background:var(--hover);color:var(--ink)}
+aside nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+aside nav .grp{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin:16px 0 6px;padding-left:10px;font-weight:600}
+aside .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+aside .tools button{
+  font:inherit;font-size:11.5px;padding:4px 10px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);
+}
+aside .tools button:hover{border-color:var(--accent);color:var(--accent)}
+main{margin-left:252px;padding:0 40px 120px;max-width:900px}
+.hero{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:15px;font-style:italic;margin-bottom:20px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 24px;font-size:13px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;display:inline-block;min-width:52px}
+.legend{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.legend h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.legend ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.legend li{margin:3px 0}
+section{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:flex-start;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:15px;flex:0 0 auto;padding-top:2px;min-width:26px}
+h2 .caret{color:var(--ink3);font-size:12px;margin-left:auto;transition:transform .18s;flex:0 0 auto;padding-top:5px}
+section.collapsed h2 .caret{transform:rotate(-90deg)}
+section.collapsed > *:not(h2){display:none}
+h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:14px;font-weight:600;margin:20px 0 6px;color:var(--ink2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+blockquote{
+  margin:14px 0;padding:12px 16px;background:var(--panel);
+  border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:14px;
+}
+blockquote p{margin:4px 0}
+blockquote .gloss{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2)}
+td{color:var(--ink2)}
+td b,td strong{color:var(--ink)}
+.tag{
+  display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;
+  vertical-align:1px;white-space:nowrap;font-weight:500;
+}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-talk{background:var(--talk-bg);color:var(--talk)}
+.warnbox{
+  margin:14px 0;padding:12px 16px;background:var(--warnbg);border:1px solid var(--warnline);
+  border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--warnink);
+}
+.keybox{
+  margin:16px 0;padding:14px 18px;background:var(--accent-bg);
+  border-radius:10px;font-size:14px;color:var(--boxink);
+}
+.keybox strong{color:var(--keyink)}
+.quote-cn{color:var(--ink2)}
+footer{padding:40px 0 0;color:var(--ink3);font-size:12.5px}
+@media(max-width:900px){
+  /* pad-2026-10-04 · 目录不再整体消失，改为可滑出的抽屉 */
+  aside{
+    display:block;width:min(86vw,320px);z-index:120;
+    transform:translateX(-102%);transition:transform .22s ease;
+  }
+  body.nav-open aside{transform:none}
+  main{margin-left:0;padding:0 20px 80px}
+  .hero{padding-top:58px}
+}
+
+/* 返回书目总览 */
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;
+  font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;
+  border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+
+/* ===== pad-2026-10-04 · 深色主题；data-theme 由 <head> 同步脚本设置，避免白闪 ===== */
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4; --cardread:#1a1c20;
+}
+:root[data-theme="dark"] .backlink{box-shadow:none}
+:root[data-theme="dark"] aside{box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* ===== pad-2026-10-04 · 浮动控件（目录 / 主题）===== */
+#ctl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:130;display:flex;gap:8px}
+#ctl button{-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+#ctl button:hover{color:var(--ink);border-color:var(--accent)}
+#ctl #navbtn{display:none}
+/* ★ 必须带 #ctl 前缀：`#ctl button{display:flex}` 是 (1,0,1)，裸 `#navbtn` 只有 (1,0,0) 压不过它 */
+@media(max-width:900px){#ctl #navbtn{display:flex}}
+#navscrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:110;opacity:0;
+  pointer-events:none;transition:opacity .2s}
+body.nav-open #navscrim{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="ctl">
+  <button id="navbtn" type="button" aria-controls="toc" aria-expanded="false">☰ 目录</button>
+  <button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button>
+</div>
+<div id="navscrim"></div>
+
+<aside>
+  <div class="brand">《We》<small>阅读指引与结构解剖 · 2026-12-14</small></div>
+  <div class="tools">
+    <button id="expand-all">全部展开</button>
+    <button id="collapse-all">全部折叠</button>
+  </div>
+  <nav id="toc">
+    <div class="grp">上部 · 速览</div>
+    <a href="#s0">1 这份报告怎么用</a>
+    <a href="#s1">2 一句话定位：用单数写一个只有复数的世界</a>
+    <a href="#s2">3 骨架：40 篇笔记是一条下滑曲线</a>
+    <a href="#s3">4 五个核心判断</a>
+    <a href="#s4">5 怎么读笔记体</a>
+    <div class="grp">下部 · 逐段深挖</div>
+    <a href="#s5">6 版本、中译与底本限制</a>
+    <a href="#s6">7 Record 1–4：宣言、绿墙与时刻表</a>
+    <a href="#s7">8 Record 5–9：第一次越界</a>
+    <a href="#s8">9 Record 10–14：古屋</a>
+    <a href="#s9">10 Record 15–19：嫉妒这种病</a>
+    <a href="#s10">11 Record 20–24：组织浮出水面</a>
+    <a href="#s11">12 Record 25–29：一致日</a>
+    <a href="#s12">13 Record 30–34：镇压与手术</a>
+    <a href="#s13">14 Record 35–40：结局为什么由治愈者讲述</a>
+    <a href="#s14">15 对读：《我们》与《美丽新世界》</a>
+    <a href="#s15">16 术语、人名与中译对照</a>
+    <div class="grp">附录</div>
+    <a href="#s16">17 书末附录 A 人物与术语表</a>
+    <a href="#s17">18 书末附录 B 来源清单与待核实项</a>
+  </nav>
+</aside>
+
+<main>
+<a class="backlink" href="../index.html">← 返回书目总览</a>
+
+<header class="hero">
+  <h1>《We》阅读指引与结构解剖</h1>
+  <div class="sub">叶夫根尼·扎米亚京 ／ 1920 ／ 反乌托邦三部曲之首 ／ 阅读指引与结构解剖</div>
+  <div class="meta">
+    <div><b>一本</b>1920 年写成（一说 1921 年完成），<b>英译本先行</b>：1924 年 E. P. Dutton 在纽约出版 Zilboorg 译本，俄文原版反而长期只能在境外印行，苏联境内直到 <b>1988 年</b>才正式解禁</div>
+    <div><b>篇幅</b>英译 <b>67,225</b> 词，<b>40 篇 Record</b>（笔记），编号 1–40 连续无缺。最短的是 Record 33（297 词），最长的是 Record 40（3,428 词，结局）</div>
+    <div><b>版本</b>E. P. Dutton &amp; Company（纽约）1924，Gregory Zilboorg 英译。本报告据 Project Gutenberg <b>#61963</b>（据 Dutton 1924 年版校，PGDP 据 HathiTrust 影像制作，2020-04-27 发布，2024-10-17 更新），388,361 字节</div>
+    <div><b>中译</b>范国恩译，译林出版社 2013（《反乌托邦三部曲：我们》，ISBN 978-7-5447-4091-3）；2023 新版（290 页，精装，ISBN 978-7-5447-9494-7）</div>
+    <div><b>结构</b>40 篇<b>笔记</b>，不是「章」。全书由 Д-503 以第一人称写给「你们」（后代或外星读者），用单数讲一个只有复数的国家</div>
+    <div><b>定级</b><b>A 级</b>。美国口径：1924 年出版物已公版。★ 但底本是<b>英译而非俄文原作</b>，凡涉原文措辞一律写「据 Zilboorg 英译」。`原书` <b>57 条</b></div>
+  </div>
+</header>
+
+<div class="legend">
+  <h3>可信度标注（本报告四档）</h3>
+  <ul>
+    <li><span class="tag t-src">原书</span> ★ 全书 <b>57 条</b>，全部从 PG #61963 逐字复制，每条 ≤30 词，定位只给 <b>Record 编号</b>，不给页码。★ 全部为 <b>Zilboorg 1924 年英译</b>，不是俄文原作；该译本与俄文原本的关系本轮未核到一手比对，因此全书不出现「完整」「未删节」这类断言</li>
+    <li><span class="tag t-talk">作者谈话</span> <b>0 条</b>。扎米亚京的《我害怕》（1921）与 1931 年致斯大林的信，本轮均未取得可点开的完整合法文本，无法按档位核验，因此整档空缺。凡涉及作者自述处一律降为转述，并写明转自何处</li>
+    <li><span class="tag t-rep">转述</span> 对奥威尔 1946-01-04《论坛报》书评、赫胥黎「未读过本书」的说法、以及出版史的忠实复述。<b>3 条</b>，每条写明转自何处；未能核到原信的（赫胥黎那句）标 ⚠</li>
+    <li><span class="tag t-inf">推断</span> 我的结构判断：日记体是论点、I-330 是异常值、结局是「叙述被消毒」而非「叙述能力被摘除」。<b>146 条</b>，每条给依据，可被反驳</li>
+  </ul>
+  <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">
+    这本书有一层别的书没有的麻烦：<b>它先有英译，后有俄文</b>。1924 年纽约出的 Zilboorg 译本，长期是英语世界唯一入口；俄文原版在苏联境内 1988 年才面世。因此任何英译引文都隔着一层，本报告把这一限制写在正文第 6 节与附录 B，不含糊过去。另一处：40 篇「笔记」常被中文介绍写成「三十一章」，是错的。
+  </p>
+  <h3>引文核验级别（2026-10-02 补）</h3>
+  <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">本书落在 <b>B 级（带页码引文）</b>：无公开全文，但上海译文 2016 修订版的<b>逐章页码已由独立来源核实成立</b>，另有带页码引文（<b>p.14／p.19／p.25</b>）。</p>
+</div>
+
+<section id="s0">
+  <h2><span class="num">1</span><span>这份报告怎么用</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这份报告写给两类人：第一次读《我们》的中文读者，和读过一遍但觉得「不过如此」的人。上部前五节给判断，二十分钟能读完；下部按四十篇笔记逐段拆，供第二遍对照。你可以先读上部，再决定要不要读下部。</p>
+  <p><span class="tag t-inf">推断</span> 叙述者 D-503 对未来读者说过一句近乎恳求的话：你们至少要想一想，这有帮助。这也是本报告唯一想遵守的方法：这本书不怕你聪明，怕你懒。</p>
+  <p><span class="tag t-inf">推断</span> 每条正文前的方括号标签说明这段话的来路。「原书」是从英文底本逐字抄下的句子，后面标（Record N）；「转述」是别人对这本书的说法，会写明是谁；「推断」是我的判断，你可以反驳。「作者谈话」这一档本书没有可用材料，全篇为零。凡我拿不准的，写「⚠」，不写猜测。</p>
+  <p><span class="tag t-inf">推断</span> 不给纸本位置，只给篇号，因为这本书的版式太多，同一段在不同版本里能差出一大截。你手边无论是哪个中译本，按 Record 编号都能找到。引文保留英文原文，译文放在引文前后，是我自己的直译，不抄任何中译本。</p>
+  <p><span class="tag t-inf">推断</span> 第一次读，可以跳过第 16 节的术语表和两个附录；它们是查的，不是读的。真正需要慢下来的是第 4 节（五个判断）和第 14 节（结局）。如果时间只够读一节，读第 14 节。</p>
+  <p><span class="tag t-inf">推断</span> 三遍读法。第一遍只跟故事：一个人爱上了一个不该爱的人，告发了一群人，最后被治好了。第二遍看结构：四十篇怎么长短不一，哪几篇丢了标题。第三遍看语言：他什么时候说「我」，什么时候说「我们」，什么时候改用被动句。第三遍最慢，也最值。这个顺序不要倒过来，先看语言会把故事弄丢。</p>
+</section>
+
+<section id="s1">
+  <h2><span class="num">2</span><span>一句话定位：用单数写一个只有复数的世界</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 一句话定位：这是一本用第一人称单数写成的书，而它描写的世界只允许一个语法上的主语——「我们」。这不是主题，是语法。全书的力量来自这个矛盾：一个「我」在纸上不停地写「我们」，而每写一次，那个「我」就少一点。</p>
+  <p><span class="tag t-src">原书</span> “Yes, we; that is exactly what I mean, and "We" shall, therefore, be the title of my records.”（Record 1）注意顺序：先有「我」在写，才有「我们」做标题。D-503 说得很清楚，这些记录只是「我们的生活」的导数。导数需要原函数；他把自己当成了原函数。</p>
+  <p><span class="tag t-inf">推断</span> 日记体在这里不是方便叙事的壳。国家的合法性建立在「没有私人视角」上：玻璃墙、街膜、护卫、公开投票。而写日记需要一个关起门来的空间，一个只对一个人说话的声音。D-503 一开始把日记写成给外星人的国书，越写越像忏悔录；形式没变，收信人变了。这是全书最安静的一次政变。</p>
+  <p><span class="tag t-src">原书</span> “Some of them wrote for contemporaries, some for the future generations but none of them ever wrote for their ancestors”（Record 5）他说自己比历史上任何作者都难，因为他写给「祖先」——那些还活在自由里的野蛮人。这句话是反的：他其实在写给自己的后代，而他的后代已经被他这样的人改造过了。</p>
+  <p><span class="tag t-inf">推断</span> 我数过英文底本里的人称。Record 1 出现 17 次 I、5 次 we；Record 40 长 6.7 倍，却只有 15 次 I，每千词 4.4 次，而开头是 33.3 次；we 与 I 的比值从 0.29 升到 0.93。Record 14 一次 we 也没有——那是三角破裂、他独自坐在冷地板上的那一篇。数字不能证明文学价值，但它能证明一件事：这本书的情节，是一个代词坏掉的过程。</p>
+  <p><span class="tag t-inf">推断</span> 所以书名不是「集体」的意思，也不是「团结」的意思。它是「我」写下「我们」这两个字时，手上沾的那个东西。中文译成《我们》是对的；但如果读者把书名读成一种抒情，就正好读反了。</p>
+  <p><span class="tag t-inf">推断</span> 还有一个中文读者容易滑过去的点：「我们」在中文里可以包括听者，也可以把听者排除在外；俄文的 мы 没有这层分别，英译的 We 用大写把它变成一个专名。书名一旦是专名，它就不再是「我和你加在一起」，而是「那个东西」。D-503 效忠的不是同胞，是「那个东西」。</p>
+  <p><span class="tag t-inf">推断</span> 收信人的设定也值得停一下。他反复说你们在月球、金星、火星上，这既是科幻布景，也是一个法律漏洞：写给外星人不算通敌，写给同胞才算。整本书因此是一封瓶中信，投递地址是「未来」。在这份英译里，这个「你们」从头到尾没有被回答过一次。</p>
+  <p><span class="tag t-inf">推断</span> 这也是全书最孤独的地方：一个人对着没有回音的地址，写了四十篇。他能坚持写，不是因为勇敢，是因为他需要一个不会被国家读到的读者。到最后他发现，这个读者也不存在——Record 40 就是写给「没有人」的报告。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">3</span><span>骨架：40 篇笔记是一条下滑曲线</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 骨架：四十篇笔记，编号连续，多数篇开头三行小标题，像实验记录。前九篇建立世界，第十到十九篇把主人公推进古屋与地下，第二十到二十九篇让反对派浮出水面，第三十到三十四篇是起义与手术，第三十五到四十篇收束。说是「下滑曲线」不够准确：它是一条先加速、后拉平的曲线。</p>
+  <p><span class="tag t-src">原书</span> “the process of hardening and crystallization of life has evidently not been completed even here in our State.”（Record 6）开头的世界还在「结晶」，还有杂质；这句话是全部四十篇的引信。国家不是已经完成的天堂，是一个正在施工的工地——而 D-503 本人就是这个工地的建筑师。</p>
+  <p><span class="tag t-inf">推断</span> 篇幅也在说话。Record 1 只有五百多词，Record 33 只有二百九十七词（全书最短），Record 40 有三千四百多词（全书最长）。中间那些篇大多在一千二到两千二百词之间摆动。第一次读到 Record 33 会觉得「怎么突然这么短」；那不是偷懒，是一个人只剩一口气时的记录长度。最后一篇突然变长，因为他已经不再是一个人，而是一台记录仪。</p>
+  <p><span class="tag t-inf">推断</span> 还有一个可查的结构标记：Record 11、27、33、38、39 没有那三行小标题。它们分别是：第一次崩溃、去墙外之前、手术前夜、最后一次见 I-330、自首。国家要求每件事都有提要；提要消失的地方，就是国家语言失效的地方。我认为这是全书最经济的一个设计，比任何口号都狠。</p>
+  <p><span class="tag t-src">原书</span> “Daylight. It is clear. The barometer--760 mm.”（Record 40）最后一条记录以天气开头。没有日期，没有标题，没有「我」。只有气压。这就是曲线的终点：不是黑暗，是晴朗。</p>
+  <p><span class="tag t-inf">推断</span> 所以我不赞成把这本书当成「越来越压抑」来读。它的压迫感不是递增的，是变清晰的：每过一篇，能解释的东西少一点，能测量的东西多一点。到最后一篇，一切都被解释了，而解释的人已经不在了。</p>
+  <p><span class="tag t-inf">推断</span> 上面五个阶段的切分是我的，不是作者的。原书没有分部，只有编号。你可以按自己的读法切，但有一条线不要切错：Record 25 的一致日投票是全书唯一一次公开的「不」，它把前后两半彻底分开。之前是私人的病，之后是公共的战争。</p>
+  <p><span class="tag t-inf">推断</span> 还有一个计时器很容易被漏掉。Record 1 说一百二十天后积分号建成；这个倒计时在中间近三十篇里几乎消失，直到 Record 30 才突然回到桌上：起义就定在试飞那天中午十二点。国家的时间是表格，个人的时间是倒计时；两者只在最后十篇里对上。谁忘了这个数字，谁就会觉得后半部来得太急。</p>
+  <p><span class="tag t-inf">推断</span> 四十这个数字也值得一记。它不是三十九，不是四十一，是一个十进制的整数，一个报表上的整数。国家用整数思考；而整本书的裂缝，恰好都出现在除不尽的地方。</p>
+  <p><span class="tag t-inf">推断</span> 还有一条分界：前三十九篇都是日记，只有第四十篇不是。它没有「昨天」「今天」的叙述位置，没有「我越来越」的病程，只有一串事实和一句结论。日记需要一个人；报告只需要一支笔。第四十篇之所以读起来像另一个人写的，是因为它确实是另一个人写的——那个人已经被治好了。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">4</span><span>五个核心判断</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 判断一：它常被叫作「反乌托邦」，这个标签不错，但太松。更准确的说法是「反数学」——不过要先限定：反的不是数学，是把数学的确定性搬进伦理。One State 的合法性不靠枪，靠一句没人能否认的话：二乘二等于四。你承认前提，就没有出口。</p>
+  <p><span class="tag t-src">原书</span> “Remember, only the four rules of arithmetic are unshakeable and eternal!”（Record 20）这是 D-503 在为自己论证「权利等于力量」时的原话。同一篇里他把人分成「吨」和「克」：吨有权利，克有义务。冷酷之处不在于他这么说，而在于这段话在算术上没错。</p>
+  <p><span class="tag t-inf">推断</span> 但扎米亚京不是反数学。他是造船工程师，一辈子跟公式打交道。他让数学反过来咬人：Record 19 用「三阶无穷小」把十二个人的死说成可以忽略的误差；Record 30 又让 I-330 用同一套数学反问「最后一个数是多少」。反的不是数学，是国教化的数学。这一点如果读反，全书就会变成一篇反对科学的小册子。</p>
+  <p><span class="tag t-inf">推断</span> 判断二：日记体是论点，不是形式。一个只有复数的世界，必须靠一个单数的声音来叙述；叙述这个行为本身就是违禁品。这不是「个人对抗集体」的老话，这是语法层面的起义。</p>
+  <p><span class="tag t-src">原书</span> “I am only one of the many mathematicians of the United State.”（Record 1）他开篇就把自己降为「之一」。紧接着又说要记下「我们所想的」。两句话之间有一个裂缝：一个是编号，一个是作者。全书就长在这条裂缝里。</p>
+  <p><span class="tag t-inf">推断</span> 修正一处流行说法：不是「他用第一人称单数写作」，而是「他大多数时候用复数造句，只在发病时用单数」。Record 14 的 we 是零，Record 40 的 we 是十四次，而 I 只剩十五次。单数不是他的常态，是他的症状。正因为如此，最后那次「康复」才可怕：症状消失了，声音也换成了「我们」。</p>
+  <p><span class="tag t-inf">推断</span> 判断三：爱情是漏洞，不是主题。I-330 的功能不是女主角，是一个无法约分的余数。她让 D-503 的计算出现余数，而国家最不能容忍的就是余数。</p>
+  <p><span class="tag t-src">原书</span> “It could not be defeated because it was beyond reason.”（Record 8）他童年在课堂上为根号负一哭过；成年后，同样的东西换了一张脸回来。这句话是全书对「异常值」最准确的定位：不是不理性，是理性够不到。</p>
+  <p><span class="tag t-inf">推断</span> 嫉妒、梦、想象力，都是同一个余数。Record 14 的标题是 “Mine”，O-90 说「你不再是我的了」，D-503 立刻纠正「我从不属于任何人」——两句话用的都是所有格，而一个国家如果连「我的」都不允许，它就必须连「我」一起删除。爱情在这里不是拯救，是泄漏点。</p>
+  <p><span class="tag t-inf">推断</span> 还要补一句：余数会被利用。I-330 不是一个只会爱的女人，她在 Record 30 里比 D-503 更懂数学，在 Record 27 里比他会政治。把她说成「爱情化身」，是把一本政治小说读成了言情。</p>
+  <p><span class="tag t-inf">推断</span> 判断四：结局确实由治愈者讲述，这一点原文撑得住；但「叙述能力被摘除」不准确。被摘除的是比喻和情感，叙述非但没停，还变快了、变干了、变准了。</p>
+  <p><span class="tag t-src">原书</span> “I am healthy, perfectly, absolutely healthy”（Record 40）这是手术后第一段里的自我鉴定。他还在写，还在用破折号，还在意节奏；他只是不再打比方。文体成了手术的记录。</p>
+  <p><span class="tag t-inf">推断</span> 他三次看 I-330 在 Gas Bell 下窒息，事后用的词是「漂亮」，同一段里用了两次。这不是冷酷的修辞，这是失去了把「漂亮」和「残忍」放在一起的能力。</p>
+  <p><span class="tag t-inf">推断</span> 我也不接受「三部曲里只有这一本由治愈者讲完」这种排他说法。《一九八四》的结尾同样是改造后的温斯顿在第一人称里「爱老大哥」。更站得住的表述是：只有这一本把治愈写成了文体事件——最后一段的句法就是手术的产物。这个判断可以被检验：把 Record 40 和 Record 1 并排读，句长、比喻密度、第一人称频率全变了。</p>
+  <p><span class="tag t-inf">推断</span> 判断五：中译的损失在编号，但不在「冷感」这三个字上。中文读者完全读得出 D-503 是一个编号；真正丢掉的是三样更具体的东西。</p>
+  <p><span class="tag t-src">原书</span> “(A consonant means a male Number.)”（Record 19）这一句把命名规则说破了：辅音是男，元音是女。D、R、S 是男，I、O、U 是女。中文照搬字母，规则还在，但读者不会去注意；一旦音译成「德」「伊」，规则就彻底消失。</p>
+  <p><span class="tag t-inf">推断</span> 第二样是 Number 这个词的日常性。英文里它既是「号码」，也是「一个人」；国家用称呼门牌的方式称呼公民。中文若译「号码」，冷；若译「编号」，更冷；若译「人」，全毁。第三样是俄文的 я 与 мы 的形态变化，据 Zilboorg 英译只能看到 I 与 we，看不到词尾怎么变。这一层我无法从英译核实，标 ⚠。</p>
+  <p><span class="tag t-inf">推断</span> 还要说清一点：把字母改成汉字，损失的不只是冷感，更是「可读性」。D-503 一眼能看出是字母加数字，是一个编号；「德五零三」看起来像人名，读者会下意识给他一个人格。这不是译者的错，是两种文字系统的差。最稳妥的做法是保留拉丁字母与连字符，让编号一直是编号。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">5</span><span>怎么读笔记体</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 怎么读笔记体：把它当文件读，不当小说读。文件有日期、有编号、有涂改、有残缺；小说有铺垫、有高潮。这本书两者都有，但它更愿意让你看见前者。</p>
+  <p><span class="tag t-src">原书</span> “Let this diary give the curve of the most imperceptible vibrations of my brain, like a precise seismograph”（Record 5）他自己给了读法：这是地震仪，不是回忆录。地震仪不解释，只记录。所以遇到前后矛盾，先别急着说作者写错——那可能是震中。</p>
+  <p><span class="tag t-inf">推断</span> 三条具体建议。第一，读每篇开头那三行小标题，那是他给自己写的提要；到后面提要消失，你就知道他在失控。第二，注意他删改的现场：Record 5 里他写下想把这些划掉，接着又说「不，我不划」；想删又留下，这是自我审查的活体。第三，注意他称呼「你们」的语气：从教科书式的解释，到 Record 33 的「再见，我未知的、亲爱的人」，中间隔着一个人的瓦解。</p>
+  <p><span class="tag t-src">原书</span> “I am writing a fantastic novel.”（Record 18）他说这话时是痛苦的，因为他想写的是「献给国家的数学长诗」。这句自嘲是全书的诚实之处：它承认自己已经变成了它不想成为的东西。</p>
+  <p><span class="tag t-inf">推断</span> 最后一条：不要相信他，也不要不信他。他既不是可靠叙述者，也不是反讽者；他是一个正在被两种语言撕开的人。读他的正确姿势是：每句都先信，每句都打一个问号，然后看哪个问号在下一句被回答。</p>
+  <p><span class="tag t-inf">推断</span> 另外，注意叙述与对白的分工。叙述部分是国家语言的沉积层：句子整齐、比喻来自机械、动词被动；对白部分才是事情发生的地方：打断、抢话、答非所问。D-503 的转变，先出现在他引用的对白里，很久以后才出现在他自己的句子里。想早知道他要出事，就看他开始用谁的口气说话。</p>
+  <p><span class="tag t-inf">推断</span> 每篇开头那三行小标题也值得单独看一眼。它是国家的公文格式：名词、名词、名词，没有动词，没有主谓。人一旦只用名词思考，就不会问「谁做的」。到 Record 11 他干脆宣布不要标题——那不是文学实验，是一个人开始拒绝填表。</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">6</span><span>版本、中译与底本限制</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 版本先说清楚。本报告依据 Project Gutenberg 第 61963 号电子书，据 E. P. Dutton 1924 年纽约版制作，译者 Gregory Zilboorg，全书四十篇，六万七千余词。这个版本 2020 年 4 月上线，2024 年 10 月更新，正文前有一篇译者前言，正文后是许可证。</p>
+  <p><span class="tag t-inf">推断</span> 必须交代的一件事：我读的是 1924 年的英译，不是俄文原作。Zilboorg 的译本与俄文之间是否存在删节、软化、句子合并，学界有讨论；本轮我没有找到可靠的一手比对，所以不作判断。这意味着本报告里所有「原文」二字，指的都是这份英译。</p>
+  <p><span class="tag t-inf">推断</span> 由此产生四条纪律。第一，全书不对这份英译是否齐全作任何断言，我没有资格说。第二，凡涉及「俄文怎么写的」，一律写「据 Zilboorg 英译」。第三，英译 1924 年的用词带有那个时代的痕迹，比如对黑人嘴唇的反复描写、对「野人」的称呼；引用时照抄，不替作者消毒，也不把它当成作者的全部态度。第四，俄文的双关、词尾、语气词，我一概不猜；标 ⚠ 的地方就是猜不动的地方。</p>
+  <p><span class="tag t-inf">推断</span> 中译方面，通行的有范国恩译本，译林出版社 2013 年《反乌托邦三部曲》收入，2023 年出新版。本报告不逐句对照中译，术语以英文底本为准；你在中译本里遇到不同的译名，不算谁错，算两套系统的差。译文我一律自己直译，不抄任何中译本的原句。</p>
+  <p><span class="tag t-inf">推断</span> 还有一件事：本版卷首只有 Zilboorg 1924 年的译者前言。后来各种版本附的序，包括 1946 年前后那批评论，不在本全文内，本报告一句不引。你要是看到别人引「1946 年序」里的漂亮话，先问一句：那句话在这四十篇正文里吗？</p>
+  <p><span class="tag t-inf">推断</span> 最后一个技术提醒：这份电子文本按七十来个字符硬换行，英文引文常被切断。你拿一句话去检索，可能因为换行而落空；把整段接起来再搜就命中。本报告的每条引文，我都用接行后的全文核过。</p>
+  <p><span class="tag t-inf">推断</span> 还有一点容易误会：四十篇编号连续，一到四十，没有缺号。正文在“THE END”处结束，后面是许可证文本，不是第四十一篇。有人把许可证里的说明当成作者的话引用，那是把包装当成了内容。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">7</span><span>Record 1–4：宣言、绿墙与时刻表</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这四篇是世界说明书，顺序有讲究：先公告，再街道，再制度，再卧室。删掉任何一篇，读者都会以为 One State 只是一套暴力机器；其实它先给你看它的自我证明，再给你看它的建筑，最后才让你看见窗帘。它的恐怖不在于禁止，而在于安排。</p>
+  <p><span class="tag t-src">原书</span> “Long live the United State! Long live the Numbers!! Long live the Well-Doer!!!”（Record 1）公告的结尾是三句万岁，对象分别是国、号码、恩主。全书没有宪法，只有这三句欢呼和一条性许可法。D-503 是积分号的建造者，他的任务是把「数学上无懈可击的幸福」送到别的星球；如果对方不懂，就强迫他们幸福。这句话不是反派台词，是报纸社论。</p>
+  <p><span class="tag t-inf">推断</span> 注意这篇的口气：它不是一个人在说话，是一份文件在说话。D-503 先抄公告，再写自己的反应——「我写这几行时脸在发烧」。抄写与发烧之间，就是全书的位置：他是一个被文件感动的人。第一遍读很容易把这段当成世界观交代，漏掉「感动」这个动作。</p>
+  <p><span class="tag t-src">原书</span> “the deep meaning of the dance is contained in its absolute, ecstatic submission”（Record 2）他在船坞看见调节球、曲柄、工作梁一起动，得出一个结论：舞蹈之所以美，因为它是「不自由的动作」。这是全书的美学纲领。国家不只要人服从，还要人觉得服从好看。Record 2 后半的阅兵式就是这句话的实景：四列纵队、铜管乐、每走一步都升得更高。</p>
+  <p><span class="tag t-src">原书</span> “a sterile, faultless sky”（Record 2）他赞美没有一朵云的天空，顺手嘲笑古代诗人喜欢「无意义的、不成形的、愚蠢地奔涌的水汽」。这句审美判断比政治判断更可怕：他不是被迫喜欢玻璃，他是真的觉得云难看。全书的洗脑成功，写在天气预报里。</p>
+  <p><span class="tag t-inf">推断</span> Record 3 还有一段常被跳过的算术。古代国家禁止杀一个人，却不禁止「把人类生命的总和减少五千万年」；D-503 说这道题今天任何一个十岁号码半分钟就能算出来。这不是玩笑，这是 Record 19「三阶无穷小」和 Record 20「吨与克」的第一次预演。国家的伦理不是没有算术，是算术太好。</p>
+  <p><span class="tag t-src">原书</span> “to reduce the general sum of human life by fifty million years was not considered criminal”（Record 3）他把杀人换算成减法，然后惊讶古人算不出来。读者在这里应该停一下：这套换算后来被用在他自己身上——Record 19 的十二个号码、Record 31 的「手术」、Record 40 的处决，都是同一道减法。</p>
+  <p><span class="tag t-src">原书</span> “Twice a day, from sixteen to seventeen o'clock and from twenty-one to twenty-two, our united powerful organism dissolves into separate cells”（Record 3）这是时刻表的全部仁慈：一天里有两小时属于个人。其余时间，几百万人同时起床、同时工作、同时把勺子送到嘴边。Record 4 补上最后一块：玻璃墙，“we live surrounded by transparent walls which seem to be knitted of sparkling air”（Record 4）；只有性日才发粉票、才准落窗帘。</p>
+  <p><span class="tag t-src">原书</span> “I feel a desire to compose verses, or prayers which are the same”（Record 3）他对着墙上的紫色数字想写诗，接着自己补了一句：诗和祈祷是一回事。这是全书对「国家宗教」最准确的供词。时刻表不是行政工具，是圣像；D-503 不是公务员，是祭司。谁把 Tables 只读成作息表，谁就漏掉了这层。</p>
+  <p><span class="tag t-src">原书</span> “They were able to compose only by bringing themselves to strokes of inspiration,--an extinct form of epilepsy.”（Record 4）讲堂上，讲师用「癫痫」解释旧时代的艺术，学生哄笑；然后 I-330 坐上那架「皇家」钢琴，弹了一段「疯狂的、抽搐的、响亮的」东西，D-503 立刻癫痫发作。这一篇把「艺术即疾病」的官方定义和主人公的亲身症状放在同一个下午，讽意极准。</p>
+  <p><span class="tag t-inf">推断</span> Record 4 还有一件小道具：音乐计量器，转动手柄一小时能出三首奏鸣曲。国家不是不要艺术，它要可计数的艺术。这解释了后面 R-13 为什么能一边写诗一边把死刑判决改写成韵文——他不是坏诗人，他是一个按件计酬的诗人。Record 12 会把这点说透：诗是国家服务，诗是商品。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在三处。第一，Record 2 的散步常被当成世界观展览，漏掉 I-330 的第一次动作：她不是调情，她要看他的手。那双「猿一样」的手在 Record 28 被她说成「太阳和树林的血」，是她后来招募他的理由。第二，Record 3 的数学伦理容易被当成讽刺笑话；它是正题，Record 20 会把它推到「吨有权利，克有义务」。第三，Tables 若只译成「时刻表」，会丢掉 Record 3 自己点破的宗教戏仿——他对着表想写「诗，或者祈祷，反正是一回事」。</p>
+  <p><span class="tag t-inf">推断</span> 还有一处中译几乎必失：Record 2 里 O-90 说「他登记在我名下」，用的是登记簿的语言。中文若译成「他是我的」，听起来像爱情；原文是户籍口吻。国家把亲密关系也编了号，这句话是全书第一次让人不舒服的地方，而它出自一个最温柔的人之口。</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">8</span><span>Record 5–9：第一次越界</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这五篇是五次门槛：性、古屋、梦、自首、处决。每一次 D-503 都走到门口，四次退回来，一次进去了。功能是把「越界」变成可计量的日课——每天一小步，直到他发现自己已经回不去。这也解释了为什么前半部读起来像反复：重复本身就是国家的时间感。</p>
+  <p><span class="tag t-src">原书</span> “A Number may obtain a license to use any other Number as a sexual product.”（Record 5）这条三百年前的法律，是全书最冷的一句。它不禁止性，它把性变成行政手续：体检、荷尔蒙、粉票、申请。D-503 用除法解释幸福：嫉妒是分母，分母归零，整条分数就变成「壮丽的无限」。他写这段时是真诚的，这才是最难读的地方。</p>
+  <p><span class="tag t-src">原书</span> “The denominator of the fraction of happiness is reduced to zero”（Record 5）把这句话和 Record 14 并排看，会看出全书的算术：国家把分母去掉，是为了让分数「无限」；而一个无限大的幸福，等于没有具体的人。D-503 后来在 Record 24 自己算出了反面：「爱是死亡的函数」。同一套算法，先算出天堂，再算出死亡。</p>
+  <p><span class="tag t-inf">推断</span> Record 5 还交代了这座城的来历：两百年战争，城市对乡村，石油食品发明，全球只有十分之二的人活下来。D-503 写这段时用的是「清洗」这个词，语气像在说一次大扫除。这是全书第一次让你看见建国的尸体，而且它被放在解释性爱许可证的同一篇里——性和死亡被安排在同一篇里，不是巧合。</p>
+  <p><span class="tag t-src">原书</span> “there the spies were henbane; here they are lilies-of-the-valley”（Record 7）他用气味为告密者辩护：同样是气味，有的难闻，有的好闻。这句诡辩暴露了教育成功——他能把「监视」说成「铃兰」。同篇里 S-4711 的眼睛是「两把钻头」，一直钻到他不敢承认的地方。</p>
+  <p><span class="tag t-inf">推断</span> Record 6 的古屋值得慢慢看。门是一个老太婆，嘴已经长死，嘴唇折进嘴里；楼梯又宽又黑；房间里有佛像是铜的、书是彩色的、家具有「癫痫」的曲线。D-503 的第一反应不是害怕，是「无法化成方程」。这句话是全书的关键：他判断一个东西是否真实，标准是能不能被公式化。古屋之所以危险，正因为它不能。</p>
+  <p><span class="tag t-src">原书</span> “Thousands of microscopic States, fighting eternal wars, pitiless like--”（Record 6）他把每个旧式家庭叫作「微观国家」，彼此打永恒的仗。这是全书对「私人生活」的定义：私人生活不是温情，是内战。国家之所以要取消它，理由就在这里——它真的会伤人。</p>
+  <p><span class="tag t-inf">推断</span> 但作者没有站在国家这边。古屋的混乱里有一样东西是国家没有的：不可替换。佛像只有一尊，床只有一张，镜子只照过某些人。D-503 在镜子里看见自己的脸，第一次觉得「人的脑袋是不透明的，只有两只小窗」。这句话是全书对「玻璃墙」最温柔的反驳：真正的人有内部。</p>
+  <p><span class="tag t-src">原书</span> “they came to put on the altar of the United State their beloved ones, their friends, their own selves”（Record 8）这是护卫局门口的队伍。告密被写成献祭，而且告密者献的是「自己」。D-503 站在队伍外面，脚像焊在地上；他后来反复解释这次为什么没进去。我的判断是：他不是不敢告密，他是不敢成为祭品。</p>
+  <p><span class="tag t-inf">推断</span> Record 8 的童年插曲也不是闲笔。他小时候为根号负一哭过，捶桌子喊「把它拿走」；二十年后，同一个东西换成长着黑眉的女人回来。数学在这本书里从来不是冷冰冰的背景，它是童年创伤的语言。谁能让他重新变成一个为方程哭泣的孩子，谁就能救他，也就能毁他。</p>
+  <p><span class="tag t-inf">推断</span> 也是在这里，R-13 一边把死刑判决改写成诗，一边和他称兄道弟，说三个人是一个家庭。国家最稳固的时候，是它的诗人也相信自己在写诗。而 D-503 站在护卫局门口，脚像焊在人行道上，进不去；他说那个东西无法被击败，因为它超出理性。</p>
+  <p><span class="tag t-src">原书</span> “the victory of all over one, of the sum over the individual”（Record 9）处决被写成一场礼拜：六十六圈看台、铸铁路臂、电刀、化成一滩化学纯水，然后是诗人的朗诵和妇女的献花。国家把杀人做成了美学，这比杀人本身更值得盯住。D-503 看完之后的感受是「净化，像一场雷雨」——他不是麻木，他是被感动了。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在三处。第一，“It's clear” 是他的口头禅，也是反讽机关：每次他说清楚，下一步就不清楚，Record 6 里他自己骂过这句「该死的清楚」。中译若每次换说法，机关就散了，最好统一成一个固定句式。第二，性许可制常被读成「性解放」；它恰恰取消了欲望的主体，把对方变成「产品」。第三，Record 9 的处决不只是暴行，它是一场文艺晚会；读者若只记住电刀，就漏掉了诗。</p>
+</section>
+
+<section id="s8">
+  <h2><span class="num">9</span><span>Record 10–14：古屋</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这五篇把古屋从布景变成入口。Record 10 是房间，11 是镜子，12 是诗，13 是雾与医院，14 是床与地板。空间一层层往里：街、门、楼梯、房间、柜子、走廊。作者在这里为 Record 17 的「临时死亡」挖好了竖井，也为全书最重要的一个词——「你」——铺好了路。</p>
+  <p><span class="tag t-src">原书</span> “I became glass-like and saw within myself. There were two selves in me.”（Record 10）这是全书第一次明确出现「两个我」。触发它的是一杯绿酒、一支烟和一个吻，但真正的机关是那面街膜：每条街都装着监听器，人连呼吸都被登记。私密不是被禁止的，是被听走的。</p>
+  <p><span class="tag t-src">原书</span> “the official notification advising me that Number I-330 had had me assigned to her”（Record 10）连私情也走公文：先由她在系统里「登记」他，再由控制员递给他一封通知，再由他把粉票交出去。全书没有一次爱情不是通过表格发生的。这不是讽刺装饰，这是小说的主要装置——国家连欲望都发了编号。</p>
+  <p><span class="tag t-inf">推断</span> 注意 D-503 收到通知后的第一反应：他想把通知寄给 O-90，让「局面机械地解决」。这是他处理一切情感冲突的方法：交给流程。Record 14 他对 O-90 说不出话，也是因为流程里没有「我不爱你了」这一栏。一个人只会填表，最后就会被表填满。</p>
+  <p><span class="tag t-inf">推断</span> Record 10 里有一个很小的动作：I-330 把烟灰弹在粉票上。这张票是国家发的性许可，她却拿它当烟灰缸。这个动作比任何宣言都清楚：她不承认那张票的权威。D-503 看见了，但他当时只注意到她的膝盖和绿酒。读者如果也只看这些，就会错过全书最便宜的一次反抗。</p>
+  <p><span class="tag t-src">原书</span> “No other choice. Tertium non datur.”（Record 11）这是 R-13 的天堂诗：要么没有自由的幸福，要么没有幸福的自由，没有第三种。全书对极权最简洁的自我表述，出自一个诗人，而且他说这话时是真诚的、带笑的。D-503 听完的感想是「他的头脑多么有条理」——这句赞美比诗更冷。</p>
+  <p><span class="tag t-inf">推断</span> Record 11 也是三角破裂的地方。三年的友谊，因为一个女人的名字，在一句话里断掉。D-503 在镜子前看见「他」——一个皱眉、黑眉、眼窝发青的陌生人，然后说「真正的我不是他」。这句自我诊断是全书前半部最准的一句，也是他后来一切妥协的起点：他把生病的自己当成外人，就可以不必负责。</p>
+  <p><span class="tag t-src">原书</span> “Two times two--eternal lovers”（Record 12）这是 R-13 诗集里的名句，把乘法表写成一对永不分离的情人。D-503 读得入迷，还替他论证：哥伦布发现美洲，R-13 发现数字森林里的新大陆。这一段要读慢，因为它不是反讽——诗写得确实不坏。国家宣传最有效的时候，是它真的好看的时候。</p>
+  <p><span class="tag t-inf">推断</span> 同篇列举了国家的诗歌门类：数学规范、荆棘、每日颂恩主、法庭判决之花、迟到者、性卫生诗。诗不再是夜莺的乱叫，是国家服务，是商品。D-503 对此的评价是「我们的神就在下面，在局里、厨房里、商店里」。他不是在抱怨，他是在自豪。</p>
+  <p><span class="tag t-src">原书</span> “The gods have become like us, ergo we have become like gods.”（Record 12）这句是全书对「内在化」最简洁的描写：不是神下来了，是人把自己做成了神，然后按神的规格改造别人。记录写给外星人的结尾也是这句的延长：我们要来，让你们的生活和我们一样理性。</p>
+  <p><span class="tag t-src">原书</span> “Thou lovest fog, dost thou?”（Record 13）英文用古体的 thou，俄文用 ты——亲密的、上对下的「你」。中文只有一个「你」，这层主奴关系几乎无法移植。D-503 听见这个称呼，立刻承认「我是奴隶，这很好」。他不是被说服的，他是被一个代词说服的。</p>
+  <p><span class="tag t-src">原书</span> “I saw the key in the keyhole of the closet and the ancient ring upon it was still swinging but I-330 was not there.”（Record 13）她在一间只有一个出口的房间里消失，只剩钥匙在晃。第一遍读会当成超自然；Record 17 会证明那是柜子后的暗道。作者把答案提前放在这里，只是没说是暗道——他要的不是悬念，是重读。</p>
+  <p><span class="tag t-src">原书</span> “You are not the same, not the same man! You are no longer mine!”（Record 14）O-90 的「我的」和 D-503 的「我从不属于任何人」撞在一起。他无法再碰她，坐在冷地板上。Record 14 的标题是 “Mine”，和书名对撞：在一个取消所有格的制度里，「我的」是最危险的一个词。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在两处。第一，thou 无法译，读者若不懂，就漏掉 Record 13 的核心：她把他变成奴隶，而他觉得「应该如此」。第二，Record 14 常被读成情感纠纷；其实它是全书唯一一次正面讨论所有权——国家拥有身体，O-90 想要一个「我的」孩子，D-503 连「我的」都不敢说。三种所有权，三种罪，而且互相排斥；他一种也守不住，只能看着它们互相抵消。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">10</span><span>Record 15–19：嫉妒这种病</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这五篇把「爱情」正式变成「病」。Record 15 给器械，16 给诊断，17 给空间，18 给哲学，19 给算术。国家要切除一个东西，先得给它命名、定位、定价；这五篇就是命名过程。等读者跟着 D-503 走进医院，已经默认了「灵魂」是一个器官。</p>
+  <p><span class="tag t-src">原书</span> “They have all kinds of instruments, but the best of all is the Gas Bell.”（Record 15）二建师轻描淡写地介绍手术部：把老鼠放在钟下抽气，看它慢慢稀薄而死；国家只是把这个实验「用于更高的目的」。同一段还有那个著名的比喻：外科医生和割喉者都拿刀，区别只在「一个标加号，一个标减号」。逻辑轮一转，谋杀就成了行善。</p>
+  <p><span class="tag t-inf">推断</span> 这个「加减号」的比喻要记住，它是全书政治神学的核心。国家不是不承认杀人，它承认，然后把减号翻成加号。Record 31 的「大手术」、Record 40 的 Gas Bell，都是同一只手在转轮子。读者若把它当成黑幽默，就低估了它的分量：这是一套自洽的道德记账法。</p>
+  <p><span class="tag t-inf">推断</span> Record 15 还有一条暗线：船坞里抓到一个「没有号码的人」。二建师说这人不知怎么混进来的，送去手术部「把秘密抽出来」。这是全书第一次出现「墙外的人已经进来了」，比 Mephi 的涂鸦早得多。读者若只记住 Gas Bell 的说明，会漏掉这个警报：围城早已开始，只是城里的人不知道。</p>
+  <p><span class="tag t-inf">推断</span> 接下来几天，D-503 的日子变成一片「黄色」：干、热、没有阴影的沙。他跟踪 I-330 的楼，在街上站一个小时，看窗帘，打电话听忙音。这一段写得像戒毒。扎米亚京不写「思念」，他写时间怎么被拉长、颜色怎么被抽掉。这是全书最像现代小说的地方。</p>
+  <p><span class="tag t-src">原书</span> “Apparently a soul has formed in you.”（Record 16）医生说这话时带着笑，像在报一个有趣的病例。接着医生用剪刀嘴说出 “Incurable”（Record 16）这个词。灵魂不是宗教问题，是「镜面被烧软后能吸住印象」的能力——你看见的一条皱纹、听见的一滴水，从此永远留在里面。这是全书对记忆最准确的描写，也是对痛苦最准确的描写。</p>
+  <p><span class="tag t-inf">推断</span> 这一段还有一个政治含义：国家不怕你有思想，怕你有留存。思想可以被纠正，留存不能。一个记得水滴声的人，就是一个不能被完全重写的人。所以「灵魂」必须被切除，不是因为它邪恶，是因为它不可清空。</p>
+  <p><span class="tag t-src">原书</span> “This Green Wall is I think the greatest invention ever conceived.”（Record 17）他去古屋的路上沿着绿墙走，看见墙外涌来的根、枝、花、叶，像一波要把他淹没的绿浪；他紧抓树枝，觉得「人被墙救了」。同篇那头黄眼睛的野兽让他闪过一个念头：它也许比我幸福。他立刻把这个念头压下去，说「我是例外，我有病」。</p>
+  <p><span class="tag t-inf">推断</span> Record 18 的五十次咀嚼值得单独说。国家规定每口食物嚼五十下，食堂里有节拍器打拍子；D-503 一边数，一边觉得「我活得和大家分开了，隔着一层吸音的软墙」。这就是全书对「异化」的写法：不是被压迫，是被同步。你数对了五十下，你就还是自己人。</p>
+  <p><span class="tag t-inf">推断</span> 同篇 O-90 的信也值得抄下来看。她说这些天像过了十年二十年，房间不是方的，是圆的，她一圈一圈走，找不到门。这封信是全书唯一一封真正的私人信，没有编号，没有公文，还有一块墨渍。D-503 盯着那块墨渍，觉得它像一片云，把四周压暗——他的「灵魂」就是从这块墨渍开始工作的。</p>
+  <p><span class="tag t-inf">推断</span> Record 17 的「临时死亡」是全书结构上的枢纽。他钻进柜子，平台往下走，他失去意识几秒，醒来在一条地下走廊；走廊尽头是那个「剪刀嘴」医生。古屋、医院、地铁、护卫局，从此被一条地下网络连起来。这也是为什么后文他一看见「走廊」就发抖：那不是通道，是国家的血管。</p>
+  <p><span class="tag t-src">原书</span> “I want to see, to see only once the little fold of skin here at the wrist”（Record 19）O-90 在讲台上救下一个孩子，回头就向 D-503 要一个孩子。她说只要看一次手腕上那点软褶，然后去死也愿意。D-503 把 I-330 的粉票递给了她——用别人的许可，换一个自己的孩子。这是全书最脏的一次善意。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在三处。第一，「灵魂」若译得太神圣，会读成宗教话语；它是医学术语，指感受与记忆的容量。第二，Record 19 的「三阶无穷小」若跳过，就接不上 Record 20 的吨与克：十二个人的死被算成可忽略项，这不是冷血，是数学。第三，O-90 要孩子不是情感副线，是国家生育权的正面冲突；她明知会被处死，仍要一个「只属于我」的东西。</p>
+  <p><span class="tag t-inf">推断</span> 还有一个细节：他答应 O-90 之后，脑子里想的是童年从积累塔上往下看的感觉——人像小点，心口发甜，「要是跳下去呢」。这次他真的跳了。作者用同一个比喻写好奇和作恶，意思是：他给 O-90 一个孩子，不是因为爱，是因为想知道跳下去是什么感觉。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">11</span><span>Record 20–24：组织浮出水面</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这五篇从「病」转入「政治」。Record 20 是权利哲学，21 是侦察，22 是街头，23 是花，24 是前夜。Mephi 从一个墙上的词变成一群人，D-503 从一个病人变成共谋。结构上，这一组的功能是让读者先接受国家的自我论证，再看见它怎么使用暴力——顺序不能反。</p>
+  <p><span class="tag t-src">原书</span> “Right is a function of might.”（Record 20）这一篇是全书最像论文的一段：权利是力量的函数；一边是盎司，一边是吨；一边是「我」，一边是「我们」。结论是「吨有权利，克有义务」。D-503 写这段时刚刚「放电」，自我感觉良好，所以他写得理直气壮。</p>
+  <p><span class="tag t-src">原书</span> “tons--rights, grams--duties”（Record 20）四个词，把整个政治哲学说完了。注意它的单位：不是「人」，是「重量」。一个人有多重，就有多少权利；而号码的重量由国家称。这套换算不需要暴力就能运转，因为每个人都想成为吨的一部分。</p>
+  <p><span class="tag t-inf">推断</span> 我不认为这是作者的观点，这是 D-503 在为自己找台阶。证据在下一篇：他刚写完「克有义务」，就在街上为一个陌生女人扑向警卫，差点被抓。他的身体先于他的哲学造反了。扎米亚京的写法是让论点先站住，再让情节把它推倒；读者若只抄那段格言，就会把小说读成政治学讲义。</p>
+  <p><span class="tag t-inf">推断</span> Record 21 的空城也值得注意。他去了古屋，老太婆说「没人，没人，来也没用」；院子空了，风在墙外，鸟一次次撞上电网又退回去。这一段没有事件，只有空。作者用一整篇写「找不到人」，是为了让下一篇的街头抓捕显得突然——组织不是不存在，是你看不见。</p>
+  <p><span class="tag t-inf">推断</span> 十到十二架护卫飞艇低低地飞，管子垂下来；S-4711 说这叫「预防」：医生在病人还没病的时候就动手。这句话把全书的安全逻辑说尽了：不需要罪证，只需要趋势。D-503 问「为什么今天这么多」，等于问「我是不是已经被算进去了」。</p>
+  <p><span class="tag t-inf">推断</span> 这一组还有一个很容易漏的对称：Record 22 的街上，一个女人喊「够了！你敢！」冲进行刑队；Record 25 的广场上，另一个女人举起手说「反对」。两次都是身体先动，理由后到。扎米亚京把政治写成一种姿势——不是纲领，是站出来的那一下。</p>
+  <p><span class="tag t-src">原书</span> “the most difficult and the most exalted love is--cruelty”（Record 21）这是 U- 的台词，不是旁白。她一边说一边把笑脸贴满 D-503 的脸，像给婴儿裹襁褓。全书最温柔的动作常常来自最执行公务的人；这不是人物反差，是制度把温柔也编了码。</p>
+  <p><span class="tag t-src">原书</span> “I am myself a microbe”（Record 22）街头抓捕那场戏里，他冲出去救一个以为是 I-330 的女人，结果发现不是；S-4711 站出来作证他有病，他才被放回队伍。他随后想：健康的人感觉不到自己的眼睛、牙齿、手指；能感觉到，就是发炎。所以自我意识是一种病。这个定义漂亮得让人不安。</p>
+  <p><span class="tag t-src">原书</span> “I was a crystal and that there was a door in me”（Record 23）他在 I-330 的膝上溶解，觉得自己是一块有门的晶体。这一篇的标题是「晶体的溶解」，写的是幸福，也是解体。同一篇她忽然问积分号什么时候造好——读者应该在这里警觉：她问的不是他的工作，是船期。</p>
+  <p><span class="tag t-src">原书</span> “love is the function of death”（Record 24）他自己推出了公式：爱的极限是死亡，因为死亡是自我在宇宙里最彻底的溶解。推出来之后，他仍然想要。这一句是全书对「理性无法治理欲望」最简洁的证明，也是他后来接受手术的心理伏笔。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在两处。第一，Record 20 的「权利等于力量」常被当成作者立场；它是人物的自我说服，紧接着就被 Record 22 的情节反驳。第二，Record 21 那句「最困难的爱是残酷」是 U- 的话，不是格言；中译若不加引号或加错引号，会误认成作者判断。</p>
+  <p><span class="tag t-inf">推断</span> Record 22 的「不是她」是全书最重要的一个否定。他冲出去，不是为了 I-330，而是为了一个背影；等他看清那张有雀斑的脸，他先感到「疯狂的喜悦」——不是她，就不必死。然后他立刻喊「抓住她」。这一秒钟里的两层心思，比后面所有的自白都诚实：他愿意为她死，但更愿意死的不是她。</p>
+  <p><span class="tag t-inf">推断</span> Record 23 的花开是一个反向的奇迹。他下楼，看见扶手椅、鞋、徽章、灯泡、别人丢的手帕、控制员的墨渍，全都「开了」。这不是世界变了，是他的感受力回来了。国家最怕的就是这个：一个人一旦觉得普通东西好看，他就不会再满足于「有用」。美是效率的敌人。</p>
+  <p><span class="tag t-inf">推断</span> 但这一篇也有一个很冷的动作：她走时把丝袜放在桌上，压住了稿子，纸片散了一地；她走后他试着把顺序排回去，排不回去。这是全书对「记录」最直白的隐喻：顺序已经乱了，而混乱不是从外部来的，是从他自己身上来的。</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">12</span><span>Record 25–29：一致日</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这五篇是全书唯一一次公开的「不」。Record 25 投票与暴动，26 涂鸦与发热，27 墙外，28 解释，29 怀孕。功能是把私人的病变成公共事件，同时让 D-503 第一次看见「外面」。从结构上说，这是全书的中点，也是唯一一次让读者以为事情可能成功。</p>
+  <p><span class="tag t-src">原书</span> “I saw thousands of hands arise "opposed" and fall back.”（Record 25）程序走到「反对者」时，他看见数千只手举起来，又落下去；其中一只是 I-330 的。没有票数，没有统计，只有「数千」。国家可以公布「一致通过」，因为反对没有被计数——不被计数，就不存在。</p>
+  <p><span class="tag t-inf">推断</span> 这场戏的调度值得注意：Well-Doer 从天上降下来，像新耶和华；看台是蛛网；五分钟静默像暴风雨前的闷；然后诗人朗诵；然后投票；然后暴动。扎米亚京把整场写成一次弥撒，而弥撒被打断了。打断它的不是警察，是几千个举手的人。这是全书唯一一次「我们」被用在反对上。</p>
+  <p><span class="tag t-inf">推断</span> 暴动里最刺痛人的不是血，是 R-13。他抱着 I-330，像猩猩一样从一排凳子跳上另一排；D-503 追上他，打了他的头。三个人三年的「家庭」，在几秒钟里变成一场抢夺。作者没有评价这一拳，只写「我感到一种解放，全身都轻了」。这是嫉妒第一次变成暴力，也是全书唯一一次他打赢。</p>
+  <p><span class="tag t-inf">推断</span> Record 26 的「疹子」是个好比喻。MEPHI 的白纸一夜之间贴满墙、地铁、长椅、车厢；S-4711 够不着那张纸，差一英寸；D-503 帮他撕下来，他笑了。医生说，出疹子比低烧好，因为能确诊。国家欢迎反抗，只要反抗能显出形状——显出形状，就能切掉。</p>
+  <p><span class="tag t-inf">推断</span> Record 27 的墙外写得像一次感官过载：太阳不是均匀的光，是一堆跳动的碎片；树像蜡烛、像蜘蛛、像绿色的喷泉；脚下不是平面，是软的、活的、会弹的东西。D-503 的第一反应是「回去」，第二反应是「我被掐住了」。这段不是田园牧歌，是晕眩。作者要让读者和他一起站不稳。</p>
+  <p><span class="tag t-src">原书</span> “Do you realize that all that was certain has come to an end?”（Record 25）暴动之后，I-330 坐在最高一排玻璃凳上，肩上流着血，却兴奋地说：明天谁也不知道会发生什么，所有的确定都结束了。这句话是全书对「自由」的定义：不是幸福，是不确定。她为这个定义付了命。</p>
+  <p><span class="tag t-src">原书</span> “to take into consideration their votes would mean to consider as a part of a magnificent, heroic symphony the accidental cough of a sick person”（Record 26）第二天报纸把暴动写成「一小阵混乱」，说反对者的票就像音乐厅里病人的咳嗽。这个比喻把「少数」再一次变成噪音。国家不镇压异议，它把异议降级为杂音。</p>
+  <p><span class="tag t-src">原书</span> “All must become insane; we must become insane as soon as possible!”（Record 27）墙外，他站在岩石上对几百个裸体的人喊出这句。这不是疯话，是全书的政治纲领：如果理性只服务于一个答案，那就必须放弃那个答案。注意他说的是「我们」，不是「我」——他第一次把疯当成集体的出路。</p>
+  <p><span class="tag t-src">原书</span> “The half we have lost. H2 and O, two halves”（Record 28）I-330 用水的化学式解释墙外的人：氢和氧，两个半份，合起来才是水、河流、海、风暴。这是全书唯一一段正面提出「另一种社会」的地方，而它用的是化学，不是道德。扎米亚京让反对派也用科学说话，这一点很关键：他不是反科学，他是反垄断。</p>
+  <p><span class="tag t-inf">推断</span> Record 29 的 O-90 挺着肚子来找他，说「我要死了，随它去」。D-503 的心里出现「一种不舒服的、甚至疼痛的压缩」，然后他立刻用生理学解释：心脏只是个泵，收缩是技术上的荒谬，所以爱和怜悯都是病。这一段是全书最残忍的自嘲：他连自己的心疼都要用工程术语消掉。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在三处。第一，一致日的投票没有票数，想找「多少人反对」的读者会失望；扎米亚京故意不给数字，因为数字是国家的语言。第二，墙外的裸体人不是纯洁的乌托邦：他们也有等级、也有图腾、也在准备夺船杀人。第三，Record 28 的「熵与能量」必须停一下解释：熵是平衡，是死亡；能量是差异，是生命。不懂这一对词，后半本就只剩情节。</p>
+  <p><span class="tag t-inf">推断</span> Record 28 的搜查是全书最紧张的一段室内戏。护卫一层层查过来，他把几张稿子塞在身下，坐在椅子上，感觉椅子的每个原子都在抖；U- 走过来，对 S-4711 说「他总是在桌前，从不爱惜自己」。她替他撒了谎。这段戏说明：国家的机器不是无缝的，缝隙常常由一个小人物的私心撑开。</p>
+</section>
+
+<section id="s12">
+  <h2><span class="num">13</span><span>Record 30–34：镇压与手术</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这五篇把时间压缩到四十八小时：Record 30 定计划，31 国家公告，32 街头抓捕，33 告别，34 试飞。功能是让「自由还是幸福」的抽象争论落到一个具体的中午十二点。全书到这里不再有新的观念，只有倒计时。</p>
+  <p><span class="tag t-src">原书</span> “name the last number!”（Record 30）I-330 用一道小学题拆掉他的历史哲学：既然数字没有最后一个，革命也不会有最后一次。D-503 说「我们的革命是最后一次，所有人都知道」，这句话是全部极权主义的自白。她接着说他犯了伽利略的错误：知道地球绕太阳，却不知道太阳系还绕着别的中心。</p>
+  <p><span class="tag t-src">原书</span> “MECHANISMS HAVE NO FANCY”（Record 31）国家公告用大写字母宣布：机器没有幻想，所以人也不该有；幻想是额叶下部的一个「小神经结」，三次 X 光就能永久治愈。公告的口气是广告：欢呼吧，路已经打开，赶快去手术。极权最自信的时候，说话像推销。</p>
+  <p><span class="tag t-src">原书</span> “a miserable little nervous knot in the lower region of the frontal lobe of the brain”（Record 31）这句话必须逐字读。手术有解剖位置、有剂量、有疗程，它不是「洗脑」的比喻，它是一项临床技术。扎米亚京的可怕之处就在这里：国家不用意识形态说服你，它给你定位，然后照射。</p>
+  <p><span class="tag t-src">原书</span> “For I do not want salvation”（Record 31）I-330 说「你将被治好，所以我们告别」，他回答他不要得救。这是全书唯一一次他明确选择不幸福。注意他说的是「得救」，不是「自由」；在那个世界里，这两个词是同义的，而他是第一个拒绝得救的人。</p>
+  <p><span class="tag t-inf">推断</span> Record 32 的「拖拉机」是全书最好的一个比喻。被手术的人排成链，手臂挽着手臂，像重型机器下坡一样把人群围起来，赶进手术室。他们不是恶人，他们是已经「健康」的人。这一篇让读者看见：当多数人被治好，健康就成了暴力。</p>
+  <p><span class="tag t-inf">推断</span> 这一篇也是 O-90 最后一次作为「人」出现。她从人群里被风刮到他面前，像一件从衣架上滑落的制服，蹲在门阶上，说每夜坐在黑里想那个孩子的脸。D-503 摸她的头，觉得自己很大、她很小，像古人对自己「私人的孩子」。这是他最后一次有父亲的感觉，而他没有认。</p>
+  <p><span class="tag t-inf">推断</span> Record 30 的计划本身很具体：中午十二点，趁观察员进餐厅，把他们锁在里面，夺船；如果不行，就把发动机的喷口朝下，用尾焰烧城市。I-330 说这不是请客，是革命。D-503 的第一反应是「革命不可能，我们的革命是最后一次」。这句台词应该被记住：每一个被驯服的人，都会替驯服他的人守门。</p>
+  <p><span class="tag t-inf">推断</span> Record 33 只有二百九十七词，是全书最短。它没有标题，只有「这一天」。报纸宣布明天所有号码都要来手术，不来的送进机器；他把报纸往书架上一放，报纸掉在地上。就这些。中译本若把它和前后合并排版，会毁掉全书最重要的一次喘息——一个人只剩这么点字数了。</p>
+  <p><span class="tag t-src">原书</span> “Ah! It is your work! You did your 'duty'!”（Record 34）长臂人宣布「我们什么都知道」之后，I-330 隔着桌子对他说的就是这句。她认定是他告的密。文本却把线索引向 U-：他想起她伏在他桌上读那些「被遗忘的稿纸」。这是一场没有澄清的误会，也是全书最冷的一处。</p>
+  <p><span class="tag t-inf">推断</span> 会卡在两处。第一，告密者是谁，原文没有明写。文本给的是 D-503 的推断：U- 读了他的稿纸；但长臂人又说「还不知道你们的号码」，这与「读过稿子」矛盾。我标 ⚠，不替作者补。第二，I-330 至死可能都以为是他——这让 Record 40 的处决多了一层：她死前没有原谅他，而他已经不在乎原谅。</p>
+  <p><span class="tag t-inf">推断</span> Record 31 的告别也值得停。她没有哭，没有解释，只说「你将被治好，所以我们告别」。然后她把手放在他肩上，眼睛不放开他的眼睛，说「那么，明天十二点」。她把最后的约定说成一句口令。这是全书唯一一次她把「爱」说成命令，也是唯一一次他听懂了口令却没有去。</p>
+  <p><span class="tag t-inf">推断</span> Record 34 的试飞写得像一次死亡预演。太阳是哑的，星星像冷银的汗，机器在耳边吼而他只看见静；每个人都不敢说话。D-503 想：要是这一切不在这里，而在靠近地面的地方发生就好了。这句话是全书最像人的一句——他到最后一刻还在替别人挑一个更软的着陆点。</p>
+  <p><span class="tag t-inf">推断</span> 同篇的「三个被宽恕的人」是作者埋的一个小故事：三个号码被免除工作一个月，他们不会玩，只会走到原来的岗位前，对着空气锯木头、抡锤子，第十天手拉手走进河里。这个故事不是插曲，是全书对「被解放」的预言：一辈子被安排的人，突然自由，会先发疯，再自杀。</p>
+</section>
+
+<section id="s13">
+  <h2><span class="num">14</span><span>Record 35–40：结局为什么由治愈者讲述</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 最后六篇收束全部线索：Record 35 谋杀未遂，36 与恩主辩论，37 城市末日，38 最后一夜，39 自首，40 手术后的报告。它要回答的不是「他会不会反抗」，而是「谁有资格讲完这个故事」。答案在最后一篇的第一行就给了：一个已经被治好的人。</p>
+  <p><span class="tag t-src">原书</span> “And I consider I killed her.”（Record 35）他举起活塞杆，要砸 U- 的头；U- 却误解了他的动作，主动脱衣躺下。他笑到不能自持，手一松，活塞掉在地上。这句「我认为我杀了她」是全书最精确的一次自我审判：他承认的不是结果，是意图。国家后来也正是按意图给他做的手术。</p>
+  <p><span class="tag t-inf">推断</span> Record 36 是全书的思想高潮，而不是动作高潮。Well-Doer 是个秃头的、像苏格拉底的老者，坐在雾一样的高处，用一套无懈可击的论证告诉他：钉人的人比被钉的人更吃力、更重要，所以刽子手更该得赏；真正的爱人类必须是「代数式的」，因此必然不人道。D-503 找不到反驳，因为他以前也这么想过。</p>
+  <p><span class="tag t-src">原书</span> “algebraic love for humanity must inevitably be inhuman”（Record 36）这句话要放在整本书的算术线索里读：从 Record 3 的「减少五千万年」，到 Record 19 的「三阶无穷小」，到 Record 20 的「吨与克」，最后到这里——「代数式的爱」。四步，一步比一步动听，一步比一步杀人。</p>
+  <p><span class="tag t-inf">推断</span> 恩主最后那一击不是论证，是揭底：他们要你，只因为你是积分号的建造者。D-503 听完笑了，笑得停不下来，然后跑出去。这一笑是全书最像自由的一次，也是最后一次。因为笑完之后，他只剩一个念头：见她一面。</p>
+  <p><span class="tag t-inf">推断</span> 跑出去之后有一段全书最软的文字。他坐在通往机器的台阶上，脸是湿的，喊「救救我」，然后想：如果他有母亲，像古人那样，她在乎的就不是「积分号的建造者」，不是 D-503，不是国家的一个分子，而只是「她自己身上的一块肉」——一块被踩过、被闷死、被丢掉也还是她的肉。这段话没有引号里的口号，只有一个孤儿在算自己还剩多少。</p>
+  <p><span class="tag t-inf">推断</span> Record 37 是全书唯一一次写「国家正在结束」。食堂里一声巨响，叉子停在半空，几百万人跑上街；天上的鸟像黑色的三角形落满屋顶；西边有沉闷的轰鸣；被手术过的人排成队列往西走。D-503 在人群里跑，看见玻璃墙后有人在白天赤身裸体抱在一起，没有窗帘，没有粉票。他说：这是末日。</p>
+  <p><span class="tag t-inf">推断</span> 然后是 I-330 的房间。桌子四脚朝天，床斜着，地上全是粉色票根，上面全是他的名字；他一张张捡起来，抹平，放回桌上，然后笑出声。他说笑是有颜色的，这一种是「人被炸开之后飞在空中的碎片」。这一段没有一个形容词是多余的，也没有一句控诉。作者只是把现场摆好，让读者自己踩上去。</p>
+  <p><span class="tag t-src">原书</span> “she did not utter a word.”（Record 40）他坐在恩主旁边，看 I-330 被三次放进 Gas Bell；她始终不说话，只看着他，直到眼睛闭上。他注意到她的牙齿「尖而白，很好看」。这句观察是全书最恐怖的地方，因为它不是恶意的，是审美的——他已经失去了把美和痛苦连起来的那根线。</p>
+  <p><span class="tag t-src">原书</span> “all was very pretty”（Record 40）同一段里「漂亮」用了两次。然后他说：「明天他们都要走上恩主的机器。不能延期，因为西部还有混乱、呻吟、尸体、野兽。」注意语气的转折：从审美直接跳到行政。这就是手术后的句法：先描述，再安排，中间没有愤怒。</p>
+  <p><span class="tag t-src">原书</span> “For Reason must win.”（Record 40）全书最后一句。不是「我们赢了」，是「理性必须赢」；不是事实，是义务。这句话把整本书的道德账目翻了过来：如果理性必须赢，那么被杀的人就只是算式里的余数。D-503 说这话时是平静的，这才是结局的冷。</p>
+  <p><span class="tag t-inf">推断</span> 所以「结局由治愈者讲述」这个判断成立，而且比通常的说法更狠：不是叙述能力被摘除，是叙述被消毒。他还能写，写得比以前更清楚、更短、更有条理；他失去的是比喻、是犹豫、是把两件不相干的事放在一起的能力。文体就是手术的疤痕。</p>
+  <p><span class="tag t-inf">推断</span> 我要修正「三本书里只有这一本由治愈者讲完」这个说法。《一九八四》的结尾也是被改造后的温斯顿在心里「爱老大哥」，叙述者同样活着、同样被治好。更准确的表述是：只有这一本让治愈者用公文语气把爱人的处决写成天气报告，而且不解释。差别不在「谁讲」，在「讲成了什么文体」。</p>
+  <p><span class="tag t-inf">推断</span> 中译在这里有一处几乎无法保住的东西：clear。全书开头他说「一切在我眼里都是清楚的」，中间他骂「这句该死的清楚」，最后他说「天亮了。很清楚」。同一个词从信仰变成口头禅，再变成尸检报告。中译若在三个地方用了不同的词，最后的回环就断了；若强行统一，又可能别扭。这是译者的两难，也是读者判断译本的一个硬指标。</p>
+  <p><span class="tag t-inf">推断</span> 还有一个没有解开的结：I-330 房间里那些粉票，除了 D-503 的名字，还有一个「F.」。他把它们扫到地上，用脚跟碾，却从没问过 F 是谁。这个字母是作者故意留下的余数——在一个一切都必须被解释的结尾里，只有这个字母没有解释。它证明这本书还没有被完全治好。</p>
+</section>
+
+<section id="s14">
+  <h2><span class="num">15</span><span>对读：《我们》与《美丽新世界》</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 两本书常被并置，因为都是「幸福国家」的反面教材。但它们的装置不同，混着读会读丢东西。最根本的差别有三条：We 没有名字，BNW 有；We 的女人还怀孕，BNW 的孩子在瓶子里；We 的结局是治愈，BNW 的结局是流放和自杀。</p>
+  <p><span class="tag t-rep">转述</span> 据赫胥黎 1932 年的小说，World State 用波卡诺夫斯基流程把一枚卵分成几十个胚胎，用睡眠教育把阶级口令写进孩子的梦，用索麻让不高兴的人立刻高兴，用「团结仪式」代替宗教。它有名字：Bernard Marx、Lenina Crowne、Mustapha Mond；它有保留地，作为「过去」的动物园；它有一个从保留地回来的 John，读过莎士比亚，最后在灯塔里上吊。这些设定在书里都写得很清楚，不需要辩护。</p>
+  <p><span class="tag t-inf">推断</span> 把两套装置并排，会看出一个反向的进化。We 的控制是建筑学的：墙、玻璃、时刻表、看台、走廊；BNW 的控制是生物学的：胚胎、反射、激素、气味。We 靠匮乏（性按票、物按需、时间按表）；BNW 靠过剩（想吃什么有什么，想谁有谁）。前者像监狱，后者像游乐场。扎米亚京写的是「用数学造出来的监狱」，赫胥黎写的是「用舒适造出来的游乐场」。</p>
+  <p><span class="tag t-inf">推断</span> 反对者的形状也不同。Mephi 是一个组织：有名字、有岩石上的图腾、有夺船计划、有爆炸、有几十个被抓的人。John 是一个人：没有组织，没有纲领，只有一本莎士比亚和一套从母亲那里继承的羞耻。所以 We 的政治性更强：它相信集体行动可能；BNW 的政治性更弱：它只相信一个人能否保住灵魂。前者是革命小说，后者是道德寓言。</p>
+  <p><span class="tag t-inf">推断</span> 统治者的辩论也值得对读。Record 36 的 Well-Doer 用「代数式的爱」说服 D-503；BNW 的 Mond 用「幸福需要牺牲艺术与科学」说服 John。两个统治者都比反对者更会讲道理，也都读过书。这是两本书最像的地方：它们都不把暴君写成蠢货。暴君一旦有了论证，读者就不能靠鄙视他脱身。</p>
+  <p><span class="tag t-rep">转述</span> 影响问题要小心。奥威尔在 1946 年 1 月 4 日的《Tribune》上评过《我们》，说《美丽新世界》部分取自它；这是可以引的二手说法。赫胥黎本人则称，写《美丽新世界》时没有读过《我们》。这一说法常被引用，但我没有核到一手信件，标 ⚠。时间上，1924 年英译在纽约出版，1932 年 BNW 问世，影响是可能的；作者本人则是否认的。</p>
+  <p><span class="tag t-inf">推断</span> 所以我的判断是：这不是「谁抄谁」的问题，是两本书各自回答同一个问题的不同版本。We 问：如果幸福可以被证明，你会不会接受证明的结论？BNW 问：如果幸福可以被制造，你会不会接受制造出来的那一份？前者是数学的诱惑，后者是化学的诱惑。前者需要你签字，后者只需要你张嘴。</p>
+  <p><span class="tag t-inf">推断</span> 读法建议：先读 We，再读 BNW，你会觉得 BNW 太舒服、太长、太多解释；先读 BNW，再读 We，你会觉得 We 太短、太冷、太像一份病历。两种顺序都对。唯一不要做的是把两本书的机关混在一起谈——「编号」是 We 的，「条件反射」是 BNW 的，它们不是同一套东西。</p>
+  <p><span class="tag t-inf">推断</span> 两个「外面」也不一样。We 的墙外是一片活着的森林：有裸体的人、有孩子、有图腾、有政治计划，他们能造炸药、能夺船。BNW 的保留地是一个被保存下来的穷地方：有疾病、有宗教、有母职，但它是被管理的，是给城里人看的「过去」。所以 We 的墙外是另一种未来，BNW 的墙外是另一种过去。前者的反抗有出路，后者的反抗只有退路。</p>
+  <p><span class="tag t-inf">推断</span> 两个「集体仪式」也可以对看。一致日是投票加处决：几百万人举手，然后看一个人化为水。BNW 的团结仪式是吃药、唱歌、互相触摸，最后「融为一体」。前者用恐惧把人缝起来，后者用快感把人泡在一起。扎米亚京的仪式有敌人，赫胥黎的仪式没有敌人——因为敌人已经被泡软了。</p>
+  <p><span class="tag t-inf">推断</span> 还有诗人。We 仍然需要诗人：R-13 写颂歌，也写死刑判决，最后死在街头（Record 39 里 D-503 跨过他的尸体）。BNW 不需要诗人：它有感觉电影、有气味乐器、有合成音乐，艺术被降级成消遣，而不是被禁止。这是两本书最深的分歧：We 还要费劲把杀人写成诗，BNW 已经不用写诗了，它让人忘记诗是什么。</p>
+  <p><span class="tag t-inf">推断</span> 书名的差别也在说话。《我们》是一个代词，读的时候你必须决定自己站在哪一边；《美丽新世界》出自《暴风雨》里米兰达的一句惊叹，是一个文学典故，读者站在剧场里看一个反讽。前者把你拉进去，后者把你放在观众席。这个差别决定了你合上书时的姿势：一本让你检查自己的语法，一本让你庆幸自己不在场。</p>
+  <p><span class="tag t-inf">推断</span> 性和爱也正好相反。We 给性发许可证，是为了消灭嫉妒：人人有份，分母归零。BNW 从童年起就让孩子玩性游戏，是为了消灭依恋：谁专一，谁就是怪人。一个用配给制，一个用稀释法，目标相同——不让一个人对另一个人重要到可以反抗。区别在惩罚：在 We，专一是罪；在 BNW，专一是失礼。</p>
+  <p><span class="tag t-inf">推断</span> 这也解释了两本书里「嫉妒」的位置。D-503 的嫉妒没有被制度治愈，反而被制度逼成了病，最后只能开刀。BNW 里没有嫉妒的位置，因为没有人值得嫉妒；John 的痛苦不是嫉妒，是羞耻。一个把嫉妒当病灶，一个把嫉妒当不存在。前者更诚实：它承认人会用情。</p>
+  <p><span class="tag t-inf">推断</span> 结局的写法也相反。We 不给我们尸体：Record 9 的犯人化成一滩化学纯水，I-330 在钟下闭眼，连一句遗言都没有；国家连死亡都要处理成无残留。BNW 给了我们一具尸体：John 在灯塔里上吊，脚慢慢转，读者看得见。一个把死写成蒸发，一个把死写成重量。谁更冷，要看你怕哪一种。</p>
+</section>
+
+<section id="s15">
+  <h2><span class="num">16</span><span>术语、人名与中译对照</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这一节给的是英文底本的词、字面直译、以及它在书里干什么。它不是任何译本的术语表；不同译本用词不一，以你手上那本为准。名字一律保留拉丁字母与数字。</p>
+  <table>
+    <thead><tr><th>英文</th><th>直译</th><th>在书里的作用</th><th>档位</th></tr></thead>
+    <tbody>
+      <tr><td>United State</td><td>统一国</td><td>国家的正式名，单数</td><td>原书</td></tr>
+      <tr><td>One State</td><td>单一国</td><td>评论常用，正文少见</td><td>推断</td></tr>
+      <tr><td>Number</td><td>号码</td><td>公民的正式称呼</td><td>原书</td></tr>
+      <tr><td>unif</td><td>制服</td><td>灰蓝色连体服，胸前有号码徽章</td><td>原书</td></tr>
+      <tr><td>Well-Doer</td><td>造福者</td><td>最高统治者，每年改选一次</td><td>原书</td></tr>
+      <tr><td>Guardians</td><td>护卫</td><td>秘密警察，眼睛像钻头</td><td>原书</td></tr>
+      <tr><td>Green Wall</td><td>绿墙</td><td>城墙加电网，隔开「野蛮世界」</td><td>原书</td></tr>
+      <tr><td>Tables</td><td>时刻表</td><td>作息法，带「石板」的宗教回声</td><td>原书</td></tr>
+      <tr><td>pink check</td><td>粉票</td><td>性许可，按荷尔蒙分配</td><td>原书</td></tr>
+      <tr><td>Integral</td><td>积分号</td><td>玻璃飞船，用于向外星输出幸福</td><td>原书</td></tr>
+      <tr><td>Mephi</td><td>梅菲</td><td>墙外的反抗组织，名字取自 Mephisto</td><td>原书</td></tr>
+      <tr><td>Gas Bell</td><td>煤气钟</td><td>抽气处决装置，来自老鼠实验</td><td>原书</td></tr>
+      <tr><td>the great Operation</td><td>大手术</td><td>用 X 光照射额叶下部的幻想中枢</td><td>原书</td></tr>
+      <tr><td>Ancient House</td><td>古屋</td><td>前现代住宅，被改成博物馆</td><td>原书</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag t-inf">推断</span> 人名只有六个需要记：D-503（叙述者，积分号建造者）、I-330（异常值，Mephi 成员）、O-90（圆形的、想当母亲的女人）、R-13（诗人，厚嘴唇）、S-4711（护卫，驼背，耳朵像翅膀）、U-（控制员，鱼鳃一样的脸颊）。其余人物用职务称呼：二建师、薄医生、胖医生、老太婆、恩主。</p>
+  <p><span class="tag t-inf">推断</span> 编号不是随便编的。Record 19 明说：辅音是男，元音是女。D、R、S 是辅音，I、O、U 是元音。所以你在读到「一个女号码」「一个男号码」时，其实可以从字母直接判断，不必等作者说明。这条规则在中文里只剩字母，读者多半不会注意；一旦音译，规则就彻底消失。</p>
+  <p><span class="tag t-inf">推断</span> 为什么不音译？因为音译会送出两样东西。第一是「可替换性」：D-503 和 R-13 看起来是同一类东西，改成「德五零三」「尔十三」，就变成两个人名，读者会开始记人物关系，而不是记编号。第二是「制度的语气」：国家用称呼门牌的方式称呼你，这个冷感来自字母加数字的格式，不来自读音。</p>
+  <p><span class="tag t-inf">推断</span> 还有三个词，中译怎么处理都损。Tables：译「时刻表」准确，但丢了「石板」的宗教回声，Record 3 把它比作圣像、想对它祈祷，这层就淡了。Integral：译「积分号」准确，但中文读者不一定知道这是一艘船的名字，也不一定知道积分是「把碎片合成整体」的意思——而这正是国家的计划。unif：译「制服」准确，但原文是把 uniform 剪短的生造词，带着一种工业化造词的冷。</p>
+  <p><span class="tag t-inf">推断</span> 最后说 United State。英文是单数，不是 United States；俄文原意是「统一的国家」。中文若译「合众国」，会让人想到美国；若译「大一统国」，又太像中国古代。这个词的难处不在词义，在联想。我的建议是：第一次出现时加一句「注意是单数」，之后就按译本走，不必每次纠正。</p>
+  <p><span class="tag t-inf">推断</span> 「Well-Doer」不是名字，是职位。Record 25 和 Record 26 说得很清楚：每年改选一次，这是第四十八次，程序是举手。所以这个国家有选举，只是没有候选人、没有票数、没有秘密。把它译成「恩主」「造福者」「仁君」都行，但要知道它是一个官衔，像「总统」；D-503 效忠的不是一个人，是一个任期。</p>
+  <p><span class="tag t-inf">推断</span> 「he-Number / she-Number」也值得单说。英文靠前缀标性别，中文只能在「号码」前面加「男」「女」。这看起来是小事，其实决定了阅读时的感受：在英文里，性别是编号的一个属性，像型号；在中文里，性别是加在人身上的标签。前者更冷，因为它把性别也变成了规格。</p>
+  <p><span class="tag t-inf">推断</span> 最后提醒一句：不要在中文里把 Number 译成「数字」。「数字」是数学对象，「号码」是被编号的人。这本书的恐怖恰恰在于这两个意思被合并了：他们既是数字，又是号码。中文若只取「数字」，会读成寓言；只取「号码」，会读成监狱。两个意思都要留着，哪怕句子会别扭一点。</p>
+  <p><span class="tag t-inf">推断</span> 还有一处英文底本自己就不统一：同一个东西，有时写 pink check，有时写 pink ticket。前者像票据，后者像许可证。中译若统一成一个词，读者会以为它只有一种法律性质；若保留两种，又会以为有两个东西。我的建议是统一，但第一次出现时说明它既是许可证也是票据。</p>
+  <p><span class="tag t-inf">推断</span> 「Integral」也不必强求统一。它既是船名，也是数学里的积分；国家给船起这个名字，是想说「把散落的世界合成一个整体」。中文译「积分号」保住了数学，丢掉了「整体」；译「整体号」保住了意思，丢掉了数学。两害相权，我取「积分号」，但在注释里补一句它的动词含义。</p>
+</section>
+
+<section id="s16">
+  <h2><span class="num">17</span><span>书末附录 A 人物与术语表</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 这张表只收反复出现、且对情节有作用的人。编号按字母顺序，不按出场顺序。结局一栏写到全书最后一行，未出场的人不补。</p>
+  <table>
+    <thead><tr><th>人物</th><th>身份</th><th>作用与结局</th><th>档位</th></tr></thead>
+    <tbody>
+      <tr><td>D-503</td><td>积分号建造者，叙述者</td><td>爱上 I-330，告发同伙，接受大手术，写下第四十篇</td><td>原书</td></tr>
+      <tr><td>I-330</td><td>女号码，Mephi 成员</td><td>带 D-503 越墙，一致日举手反对，被捕后死于煤气钟</td><td>原书</td></tr>
+      <tr><td>O-90</td><td>女号码，D-503 的旧情人</td><td>怀了他的孩子，被送出绿墙，此后不再出现</td><td>原书</td></tr>
+      <tr><td>R-13</td><td>国家诗人，三人三角之一</td><td>写颂歌与死刑判决，暴动中抱走 I-330，死于街头</td><td>原书</td></tr>
+      <tr><td>S-4711</td><td>护卫，驼背，耳如翼</td><td>长期跟踪 D-503，也去过墙外，最后接受他的自首</td><td>原书</td></tr>
+      <tr><td>U-</td><td>楼厅控制员，鱼鳃脸</td><td>爱上 D-503，替他遮掩搜查，问他有没有告发 I-330</td><td>原书</td></tr>
+      <tr><td>Well-Doer</td><td>最高统治者，官衔</td><td>每年改选，第四十八次连任，主导大手术</td><td>原书</td></tr>
+      <tr><td>二建师</td><td>积分号副手，瓷脸</td><td>报告事故，报告试飞延期，最后打晕 D-503</td><td>原书</td></tr>
+      <tr><td>薄医生</td><td>医学局医生，剪纸般侧脸</td><td>开假病历，诊断「灵魂」，暗示患病的不止他一个</td><td>原书</td></tr>
+      <tr><td>老太婆</td><td>古屋看门人</td><td>嘴唇长死，替 I-330 望风，是全书的第一个「旧世界」</td><td>原书</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag t-inf">推断</span> 表里最容易被低估的是 U-。她不是喜剧配角：她在搜查时替他撒谎；她最后问他有没有报出 I-330 的名字，他说没有，她哭了。我的推断是，她读过他忘在桌上的稿纸——Record 34 里他自己也这么想；但原文没有坐实。这个人物证明国家机器靠私心运转：不是忠诚，是暗恋。</p>
+  <p><span class="tag t-inf">推断</span> 第二容易被低估的是薄医生。他开假病历、暗示「你不是唯一一个」、建议他去古屋散步。他不是反抗者，他是一个在体制内做小动作的人。扎米亚京把希望放在这种人身上，而不是放在英雄身上；这也是全书对革命文学的一次修正。</p>
+  <p><span class="tag t-inf">推断</span> 人物的排列也有意思：国家这边的人都有职务（恩主、护卫、控制员、二建师、医生），Mephi 这边的人只有编号和身体（I-330 的眉、S-4711 的驼背、R-13 的嘴唇）。国家有职位，反抗者只有特征。这不是作者偏心，是组织程度的差别：一方有编制，一方只有彼此。</p>
+  <p><span class="tag t-inf">推断</span> 术语表已在第 16 节，这里不重复。只补三个表里没列的：街膜（street membrane），嵌在人行道上的监听器；积累塔（Accumulating Tower），城里的钟楼兼电站；积分号（Integral），玻璃飞船。这三个词在正文里出现频率很高，中译名却最不统一。</p>
+</section>
+
+<section id="s17">
+  <h2><span class="num">18</span><span>书末附录 B 来源清单与待核实项</span><span class="caret">▾</span></h2>
+  <p><span class="tag t-inf">推断</span> 底本：Project Gutenberg eBook 第 61963 号，据 E. P. Dutton 1924 年纽约版制作，译者 Gregory Zilboorg，2020 年 4 月 27 日发布，2024 年 10 月 17 日更新。正文四十篇，六万七千余词，编号连续，末段之后是许可证。</p>
+  <p><span class="tag t-inf">推断</span> 中译：范国恩译，译林出版社。2013 年收入《反乌托邦三部曲：我们》；2023 年出新版，ISBN 978-7-5447-9494-7。本报告不逐句对照该译本，术语以英文底本为准。</p>
+  <p><span class="tag t-inf">推断</span> 版本建议：如果你要核对本报告的引文，用这份电子文本最快，因为它是纯文本、可检索、有固定编号；如果你要读中文，用任何一本中译本都行，但先翻到开头确认它保留了 D-503 这种字母加数字的写法。若译者改成了汉字音译，第 4 节和第 16 节的讨论会对不上。</p>
+  <p><span class="tag t-inf">推断</span> 待核实一：Zilboorg 英译与俄文原作的关系。是否存在删节、软化、句子合并，学界有讨论；本轮没有找到可靠的一手比对，因此本报告不对这份英译是否齐全作任何断言，凡说「原文」处均指这份英译。这一条是全报告最重要的限制。</p>
+  <p><span class="tag t-rep">转述</span> 待核实二：赫胥黎称写《美丽新世界》时未读过《我们》。此说常被引用，我未核到一手信件，标 ⚠。可核的是奥威尔 1946 年 1 月 4 日在《Tribune》上的书评，他说《美丽新世界》部分取自《我们》；这是二手说法，不是作者自认。</p>
+  <p><span class="tag t-inf">推断</span> 待核实三：写作年份。通行说法是 1920 年写成，也有 1921 年完成之说，两说并存，本报告取「1920 年前后」。待核实四：苏联境内 1988 年才解禁，这是通行说法，我未核到当时的官方文件，标 ⚠。</p>
+  <p><span class="tag t-inf">推断</span> 引文检索说明：本报告所有英文引文均可在这份 txt 里找到；因原文按七十来个字符硬换行，检索时把整段接起来再搜。每条引文不超过三十词，后面只标 Record 编号，不标纸本位置。全书没有引用任何 1946 年前后的序言文字。</p>
+</section>
+
+<footer>
+  生成于 2026-12-14 · 来源清单与交叉验证记录见同目录 <code>We-来源清单.md</code><br>
+  本页英文引句均从 Project Gutenberg #61963 文本逐字复制并做过全文子串核验，57 条全部命中；定位只用 Record 编号，不用页码。底本为 Gregory Zilboorg 1924 年英译，非俄文原作，全书不断言译本完整。`作者谈话` 为 0 条：相关材料未取得可点开的完整合法文本，整档空缺。人名保留原文编号式写法（Д-503、I-330、O-90、R-13），不作音译——这本身就是报告要讨论的损失之一。
+</footer>
+</main>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    progress.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    var cur = sections.length ? sections[0].id : null;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i].getBoundingClientRect().top <= 130) cur = sections[i].id;
+    }
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('active', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  document.querySelectorAll('main section > h2').forEach(function(h){
+    h.setAttribute('role','button');
+    h.setAttribute('tabindex','0');
+    h.setAttribute('aria-expanded','true');
+    function toggle(){
+      var sec = h.parentElement;
+      var collapsed = sec.classList.toggle('collapsed');
+      h.setAttribute('aria-expanded', String(!collapsed));
+    }
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  document.getElementById('expand-all').addEventListener('click', function(){
+    document.querySelectorAll('main section.collapsed').forEach(function(s){
+      s.classList.remove('collapsed');
+      var h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded','true');
+    });
+  });
+  document.getElementById('collapse-all').addEventListener('click', function(){
+    document.querySelectorAll('main section').forEach(function(s){
+      s.classList.add('collapsed');
+      var h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+;/* ===== pad-2026-10-04 · 目录抽屉 + 主题切换 ===== */
+(function(){
+  var root = document.documentElement, KEY = 'ra-theme';
+  function sys(){ return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  function saved(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function paint(t){
+    root.setAttribute('data-theme', t);
+    var b = document.getElementById('themebtn');
+    if (b) b.textContent = (t === 'dark') ? '☀ 浅色' : '◐ 深色';
+  }
+  paint(saved() || sys());
+  var tb = document.getElementById('themebtn');
+  if (tb) tb.addEventListener('click', function(){
+    var n = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, n); } catch(e) {}
+    paint(n);
+  });
+  try {
+    if (window.matchMedia && !saved()) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var on = function(){ if (!saved()) paint(sys()); };
+      if (mq.addEventListener) mq.addEventListener('change', on); else if (mq.addListener) mq.addListener(on);
+    }
+  } catch(e) {}
+  var bd = document.body, nb = document.getElementById('navbtn'), sc = document.getElementById('navscrim');
+  function set(on){
+    bd.classList.toggle('nav-open', on);
+    if (nb) nb.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (nb) nb.addEventListener('click', function(){ set(!bd.classList.contains('nav-open')); });
+  if (sc) sc.addEventListener('click', function(){ set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  Array.prototype.forEach.call(document.querySelectorAll('#toc a'), function(a){
+    a.addEventListener('click', function(){ if (window.innerWidth <= 900) set(false); });
+  });
+})();
+</script>
+</body>
+</html>
