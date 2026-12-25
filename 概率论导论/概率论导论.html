@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 深色主题尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《概率论导论》伴读卡</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --talk:#7a2e6e; --talk-bg:#f7e9f4;
+  --warn:#a33;
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232;
+}
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.78; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 90px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 0}
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+.topr{display:flex;gap:8px;flex-wrap:wrap}
+.topr a,.topr button{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);text-decoration:none;line-height:1.5}
+.topr a:hover,.topr button:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:30px 0 22px;border-bottom:1px solid var(--line)}
+.kick{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);font-weight:600;margin-bottom:8px}
+.hero h1{font-size:30px;line-height:1.32;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.hero .orig{font-size:13.5px;color:var(--ink3);font-style:italic;margin-bottom:6px}
+.hero .byline{font-size:13px;color:var(--ink2);margin-bottom:16px}
+.onel{margin:0 0 18px;padding:14px 18px;background:var(--accent-bg);border-radius:10px;color:var(--boxink);font-size:15.5px;font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 22px;font-size:12.8px;margin-bottom:14px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chipbg);color:var(--ink2)}
+.chip.cat{background:var(--accent-bg);border-color:var(--linkline);color:var(--accent);font-weight:600}
+.ckstat{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.ckstat b{color:var(--accent);font-size:15px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--bg)}
+nav.toc a{font-size:12px;color:var(--ink2);text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+section{padding:26px 0 4px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:18.5px;font-weight:650;margin:0 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:14px;flex:0 0 auto;min-width:18px}
+h3{font-size:15px;font-weight:600;margin:20px 0 6px;color:var(--ink)}
+p{margin:9px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.checks{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px}
+.ck{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer;font-size:14px;line-height:1.65}
+.ck:hover{border-color:var(--line2)}
+.ck input{margin:5px 0 0;flex:0 0 auto;width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.ck input:checked + span{color:var(--ink3);text-decoration:line-through}
+.subli{margin:4px 0 4px 4px;color:var(--ink2);font-size:13.8px}
+details.ans{margin:5px 0 2px;border:1px dashed var(--line2);border-radius:8px;padding:5px 10px;background:var(--hover)}
+details.ans summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2);outline:none}
+details.ans[open] summary{margin-bottom:4px}
+.ansbody{font-size:13.8px;color:var(--ink2);line-height:1.75}
+blockquote{margin:12px 0;padding:11px 16px;background:var(--panel);border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:13.8px}
+blockquote p{margin:4px 0}
+blockquote.warn{background:var(--warnbg);border:1px solid var(--warnline);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;color:var(--warnink)}
+.tw{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.4px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2);white-space:nowrap}
+td{color:var(--ink2)}
+td strong{color:var(--ink)}
+td:first-child{color:var(--ink)}
+code{background:var(--hover);padding:1px 5px;border-radius:4px;font-size:.9em}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;font-weight:500;margin-right:2px}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-talk{background:var(--talk-bg);color:var(--talk)}
+.foot{padding:26px 0 0;color:var(--ink3);font-size:12.5px}
+.foot p{margin:5px 0}
+.foot a{color:var(--ink2)}
+@media (max-width:640px){
+  .hero h1{font-size:24px}
+  nav.toc{position:static}
+  body{font-size:14.5px}
+  table{font-size:12.8px}
+}
+@media print{
+  nav.toc,.topr,.backlink{display:none}
+  body{background:#fff}
+  details.ans{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <a class="backlink" href="../index.html">← 返回总入口</a>
+  <div class="topr">
+    <a href="概率论导论.md">内容正本</a>
+    <a href="概率论导论-来源清单.md">来源清单</a>
+    <a href="../_书目索引/概率论导论.html">索引</a>
+    <button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button>
+  </div>
+</div>
+<header class="hero">
+  <div class="kick">伴读卡 · 概率与统计 · 01 / 06</div>
+  <h1>概率论导论</h1>
+  <div class="orig">Introduction to Probability</div>
+  <div class="byline">约瑟夫·K·布里茨斯坦、杰西卡·王 · 原书 2015 · 张景肖 译，机械工业出版社 2019</div>
+  <p class="onel">哈佛 Stat 110 的书面版——把「条件化」练成第一反射的概率入门。</p>
+  <div class="meta">
+<div><b>作者</b>Joseph K. Blitzstein、Jessica Hwang（哈佛大学统计系）</div>
+<div><b>原书</b>Introduction to Probability，CRC Press，2015；第 2 版 2019</div>
+<div><b>中译</b>张景肖 译，机械工业出版社，2019-01，450 页，ISBN 978-7-111-61054-0</div>
+<div><b>定位</b>直觉入口｜6 本里的第 1 本</div>
+<div><b>难度</b>★★☆（需单变量微积分）</div>
+<div><b>粗估</b>40–60 h（含做题）</div>
+  </div>
+  <div class="chips"><span class="chip cat">QA 数学</span><span class="chip">形态：伴读卡</span><span class="chip">核验：C 级 · 无原书引文</span><span class="chip">配套：Stat 110 公开课</span><span class="chip">收录 2026-12-25</span></div>
+  <div class="ckstat">勾选进度 <b id="ckdone">0</b> / <span id="ckall">7</span> · 存在浏览器本地（localStorage）</div>
+</header>
+<nav class="toc" aria-label="卡片目录">
+<a href="#s1">1 一分钟</a>
+<a href="#s2">2 骨架：章节地图</a>
+<a href="#s3">3 核心概念</a>
+<a href="#s4">4 怎么读：勾选清单</a>
+<a href="#s5">5 过关自测</a>
+<a href="#s6">6 版本与配套</a>
+<a href="#s7">7 坑</a>
+<a href="#s8">8 与书架接口</a>
+</nav>
+<section id="s1">
+<h2><span class="num">1</span>一分钟</h2>
+<ul>
+<li><strong>这本书是什么</strong> <span class="tag t-rep">转述</span>哈佛 Stat 110 课程的书面版：13 章，从计数、条件概率一路到马尔可夫链、MCMC 与泊松过程；每章末附 R 代码。
+</li>
+<li><strong>它不做什么</strong> <span class="tag t-inf">推断</span>不是测度论教材，也不是统计推断教材——它只管把「概率」讲到你能动手算、能自己验证。
+</li>
+<li><strong>为什么先读它</strong> <span class="tag t-inf">推断</span>它的第一工具是<strong>条件化</strong>：遇到复杂问题先问「条件在什么上」，而不是先背分布表。这正是贝叶斯网络、概率图模型的语言；后半本直接给到 PageRank、MCMC、泊松过程，与你库里的《信息论、推断与学习算法》《强化学习》能对接。
+</li>
+<li><strong>读它的位置</strong> 6 本里的第 1 本（直觉入口）。路线 C 里不当主线，只当「卡住时的翻译器」按章查。
+</li>
+</ul>
+</section>
+
+<section id="s2">
+<h2><span class="num">2</span>骨架：章节地图</h2>
+<div class="tw"><table>
+<thead><tr><th>章</th><th>讲什么</th><th>读法</th><th>一句话</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>概率与计数</td><td>必读</td><td>计数、集合与概率的公理化</td></tr>
+<tr><td>2</td><td>条件概率</td><td>必读</td><td>全书枢纽：全概率公式与贝叶斯法则</td></tr>
+<tr><td>3</td><td>随机变量及其分布</td><td>必读</td><td>随机变量与离散分布</td></tr>
+<tr><td>4</td><td>期望</td><td>必读</td><td>期望与指示变量：线性性是最常用的一招</td></tr>
+<tr><td>5</td><td>连续型随机变量</td><td>必读</td><td>密度函数与常见连续分布</td></tr>
+<tr><td>6</td><td>矩</td><td>重点</td><td>方差、标准差与矩</td></tr>
+<tr><td>7</td><td>联合分布</td><td>重点</td><td>联合、边缘、条件；独立性</td></tr>
+<tr><td>8</td><td>变换</td><td>重点</td><td>随机变量函数的分布</td></tr>
+<tr><td>9</td><td>条件期望</td><td>重点</td><td>条件期望是一个随机变量——全书第二枢纽</td></tr>
+<tr><td>10</td><td>不等式与极限定理</td><td>慢读</td><td>Markov／Chebyshev／Jensen，大数定律与中心极限定理</td></tr>
+<tr><td>11</td><td>马尔可夫链</td><td>先跳读</td><td>状态转移与稳态</td></tr>
+<tr><td>12</td><td>MCMC</td><td>先跳读</td><td>从目标分布里采样</td></tr>
+<tr><td>13</td><td>泊松过程</td><td>备查</td><td>计数过程与到达时间</td></tr>
+</tbody></table></div>
+<blockquote><p>章题中文是<strong>内容概括</strong>，不是中译原章名（逐字待核）<span class="tag t-rep">转述</span>；章号与英文原书目录对应。</p></blockquote>
+<p><strong>推进节奏</strong> <span class="tag t-inf">推断</span>：1–5 章顺序读，每节做 1/3 题；6–9 章重点读；10 章慢读；11–12 章先跳看一遍，学强化学习时再回来精读；13 章备查。</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">3</span>核心概念</h2>
+<div class="tw"><table>
+<thead><tr><th>概念</th><th>一句话</th><th>在哪</th></tr></thead>
+<tbody>
+<tr><td>条件化</td><td>复杂事件拆成「先给定什么、再问什么」；全概率公式是它的账本</td><td>第 2 章</td></tr>
+<tr><td>贝叶斯法则</td><td>先验 × 似然 → 后验：整本书反复回炉的一条公式</td><td>第 2 章</td></tr>
+<tr><td>指示变量</td><td>把「是否发生」变成 0/1 变量；期望线性性由此变成计数工具</td><td>第 2、4 章</td></tr>
+<tr><td>期望线性性</td><td>E(X+Y)=EX+EY，<strong>不需要独立</strong></td><td>第 4 章</td></tr>
+<tr><td>条件期望 E(X｜Y)</td><td>它是 Y 的函数，本身是一个随机变量；重期望公式 E(X)=E(E(X｜Y))</td><td>第 9 章</td></tr>
+<tr><td>条件独立</td><td>给定 Z 之后 X 与 Y 无关——贝叶斯网络的接线规则</td><td>第 7 章前后</td></tr>
+<tr><td>大数定律与中心极限定理</td><td>前者说均值会稳，后者说误差长什么样</td><td>第 10 章</td></tr>
+<tr><td>蒙特卡罗</td><td>用样本均值估期望：大数定律保收敛，中心极限定理给误差条</td><td>第 10 章</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s4">
+<h2><span class="num">4</span>怎么读：勾选清单</h2>
+<div class="checks">
+<label class="ck"><input type="checkbox" data-k="概率论导论:1"><span>第 1–5 章 顺序读</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论导论:2"><span>1–5 章 每节做 1/3 习题（题量大，不求全做）</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论导论:3"><span>第 6–9 章 重点读</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论导论:4"><span>第 10 章 慢读，读完做「过关自测」第 2 题</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论导论:5"><span>第 11–12 章 先跳看一遍（学强化学习时回来精读）</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论导论:6"><span>第 13 章 留作备查</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论导论:7"><span>写一页小结：「条件化」在自己的研究里出现过哪些地方</span></label>
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">5</span>过关自测</h2>
+<ul>
+<li><strong>Q1</strong> 举一个自己的例子，写出三事件的链式法则展开 P(A∩B∩C)，并说明每一步条件在什么上。
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：P(A∩B∩C) = P(A)·P(B｜A)·P(C｜A∩B)。三个因子依次回答：A 的概率；已知 A 时 B 的概率；已知 A、B 都发生时 C 的概率——不是 P(C｜A)。</div></details>
+</li>
+<li><strong>Q2</strong> 为什么 E(X+Y)=EX+EY 不需要 X、Y 独立？用指示变量说一遍。
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：期望是加权和，线性性对任何联合分布都成立。指示变量时最直观：E(I_A)=P(A)，E(I_B)=P(B)；I_A+I_B 的期望等于「A 发生次数加 B 发生次数」的期望，与独立性无关。独立只在 E(XY)=EX·EY 时才要用。</div></details>
+</li>
+<li><strong>Q3</strong> 「条件期望 E(X｜Y) 是一个随机变量」这句话怎么解释？
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：它是 Y 的函数：Y 取不同值，它取不同值；在 Y 还没被观测前，它本身是随机的。对它再取期望 E(E(X｜Y))=E(X)，这是重期望公式。</div></details>
+</li>
+</ul>
+</section>
+
+<section id="s6">
+<h2><span class="num">6</span>版本与配套</h2>
+<div class="tw"><table>
+<thead><tr><th>版本</th><th>出版信息</th><th>页数</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>原书第 1 版</td><td>CRC Press，2015</td><td>—</td><td><em>Introduction to Probability</em></td></tr>
+<tr><td>原书第 2 版</td><td>2019</td><td>—</td><td>与第 1 版差异未核</td></tr>
+<tr><td>中译（翻译版）</td><td>张景肖 译，机械工业出版社，2019-01</td><td>450</td><td>ISBN 978-7-111-61054-0；出版月有 2019-02 一说</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>配套一：Stat 110 公开课</strong>（stat110.net）<span class="tag t-rep">转述</span>课程视频与习题解答由作者公开，与书的章节一一对应——最省力的配菜。
+</li>
+<li><strong>配套二：R 代码</strong><span class="tag t-rep">转述</span>每章末附 R 代码，可以拿书里的例子自己跑一遍蒙特卡罗。
+</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span class="num">7</span>坑</h2>
+<ul>
+<li><strong>题量大</strong>：每章几十道，不要企图全做；按「每节 1/3」推进。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>术语</strong>：中译个别表述与国内教材不同，旁边放一本陈希孺对照。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>前置</strong>：需要单变量微积分；没有的话先补积分换元与分部积分。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>别把它当统计书</strong>：它讲「由分布推数据」，不教「由数据推参数」。<span class="tag t-inf">推断</span>
+</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2><span class="num">8</span>与书架接口</h2>
+<div class="tw"><table>
+<thead><tr><th>读到</th><th>回去翻</th><th>接口</th></tr></thead>
+<tbody>
+<tr><td>第 4、7 章</td><td>《思考，快与慢》</td><td>基准率、回归平均是同一批直觉</td></tr>
+<tr><td>第 10 章</td><td>《信息论、推断与学习算法》第 2–3 章</td><td>熵就是负的期望；KL 不是距离</td></tr>
+<tr><td>第 11 章</td><td>《强化学习》</td><td>状态转移、条件期望、马尔可夫链</td></tr>
+<tr><td>第 10 章</td><td>《几何原本》《数学原理》</td><td>演绎与概率：两种严谨</td></tr>
+<tr><td>第 2 章</td><td>《驯服偶然》第 12 章</td><td>大数定律从赌桌走到社会</td></tr>
+</tbody></table></div>
+</section>
+<footer class="foot">
+  <p><strong>这张卡怎么来的</strong>：C 级伴读卡——无合法全文，<strong>不引原书一句、不给页码</strong>。<span class="tag t-rep">转述</span> 是出版社页／公开目录／书评里的概括，<span class="tag t-inf">推断</span> 是整理者的判断与读法建议。逐条依据见 <a href="概率论导论-来源清单.md">来源清单</a>。</p>
+  <p>《概率论导论》伴读卡 · 2026-12-25 ｜ <a href="../index.html">总入口</a> · <a href="../_书目索引/概率论导论.html">索引碎片</a> · <a href="概率论导论.md">内容正本（Markdown）</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var BOOK = "概率论导论", KEY = 'ra-card:' + BOOK;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.ck input'));
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  function paint(){
+    var d = boxes.filter(function(b){ return b.checked; }).length;
+    var e = document.getElementById('ckdone'); if (e) e.textContent = d;
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-k');
+    if (st[id]) b.checked = true;
+    b.addEventListener('change', function(){
+      st[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+  /* 主题切换：与总入口共用 ra-theme 这个 key */
+  var root = document.documentElement, tb = document.getElementById('themebtn');
+  function cur(){ return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function label(){ if (tb) tb.textContent = cur() === 'dark' ? '☀ 浅色' : '◐ 深色'; }
+  label();
+  if (tb) tb.addEventListener('click', function(){
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('ra-theme', n); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

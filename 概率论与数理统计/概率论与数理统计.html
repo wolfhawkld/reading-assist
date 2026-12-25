@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 深色主题尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《概率论与数理统计》伴读卡</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --talk:#7a2e6e; --talk-bg:#f7e9f4;
+  --warn:#a33;
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232;
+}
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.78; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 90px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 0}
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+.topr{display:flex;gap:8px;flex-wrap:wrap}
+.topr a,.topr button{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);text-decoration:none;line-height:1.5}
+.topr a:hover,.topr button:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:30px 0 22px;border-bottom:1px solid var(--line)}
+.kick{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);font-weight:600;margin-bottom:8px}
+.hero h1{font-size:30px;line-height:1.32;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.hero .orig{font-size:13.5px;color:var(--ink3);font-style:italic;margin-bottom:6px}
+.hero .byline{font-size:13px;color:var(--ink2);margin-bottom:16px}
+.onel{margin:0 0 18px;padding:14px 18px;background:var(--accent-bg);border-radius:10px;color:var(--boxink);font-size:15.5px;font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 22px;font-size:12.8px;margin-bottom:14px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chipbg);color:var(--ink2)}
+.chip.cat{background:var(--accent-bg);border-color:var(--linkline);color:var(--accent);font-weight:600}
+.ckstat{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.ckstat b{color:var(--accent);font-size:15px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--bg)}
+nav.toc a{font-size:12px;color:var(--ink2);text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+section{padding:26px 0 4px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:18.5px;font-weight:650;margin:0 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:14px;flex:0 0 auto;min-width:18px}
+h3{font-size:15px;font-weight:600;margin:20px 0 6px;color:var(--ink)}
+p{margin:9px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.checks{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px}
+.ck{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer;font-size:14px;line-height:1.65}
+.ck:hover{border-color:var(--line2)}
+.ck input{margin:5px 0 0;flex:0 0 auto;width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.ck input:checked + span{color:var(--ink3);text-decoration:line-through}
+.subli{margin:4px 0 4px 4px;color:var(--ink2);font-size:13.8px}
+details.ans{margin:5px 0 2px;border:1px dashed var(--line2);border-radius:8px;padding:5px 10px;background:var(--hover)}
+details.ans summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2);outline:none}
+details.ans[open] summary{margin-bottom:4px}
+.ansbody{font-size:13.8px;color:var(--ink2);line-height:1.75}
+blockquote{margin:12px 0;padding:11px 16px;background:var(--panel);border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:13.8px}
+blockquote p{margin:4px 0}
+blockquote.warn{background:var(--warnbg);border:1px solid var(--warnline);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;color:var(--warnink)}
+.tw{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.4px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2);white-space:nowrap}
+td{color:var(--ink2)}
+td strong{color:var(--ink)}
+td:first-child{color:var(--ink)}
+code{background:var(--hover);padding:1px 5px;border-radius:4px;font-size:.9em}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;font-weight:500;margin-right:2px}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-talk{background:var(--talk-bg);color:var(--talk)}
+.foot{padding:26px 0 0;color:var(--ink3);font-size:12.5px}
+.foot p{margin:5px 0}
+.foot a{color:var(--ink2)}
+@media (max-width:640px){
+  .hero h1{font-size:24px}
+  nav.toc{position:static}
+  body{font-size:14.5px}
+  table{font-size:12.8px}
+}
+@media print{
+  nav.toc,.topr,.backlink{display:none}
+  body{background:#fff}
+  details.ans{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <a class="backlink" href="../index.html">← 返回总入口</a>
+  <div class="topr">
+    <a href="概率论与数理统计.md">内容正本</a>
+    <a href="概率论与数理统计-来源清单.md">来源清单</a>
+    <a href="../_书目索引/概率论与数理统计.html">索引</a>
+    <button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button>
+  </div>
+</div>
+<header class="hero">
+  <div class="kick">伴读卡 · 概率与统计 · 02 / 06</div>
+  <h1>概率论与数理统计</h1>
+  <div class="orig">中文教材（概率论与数理统计）</div>
+  <div class="byline">陈希孺 · 2000 · 科学出版社／中国科学技术大学出版社</div>
+  <p class="onel">薄、密、不放水的中文标准课——可以当两学期的教材，也可以只当常备字典。</p>
+  <div class="meta">
+<div><b>作者</b>陈希孺（1934–2005），中国科学院院士</div>
+<div><b>版本</b>科学出版社／中国科学技术大学出版社，2000-03，414 页，ISBN 978-7-03-008061-5（2002 重印；2006 中国科学技术大学出版社版）</div>
+<div><b>定位</b>中文主干／常备字典｜第 2 本</div>
+<div><b>难度</b>★★★（教材，不是科普）</div>
+<div><b>粗估</b>30–50 h（含做题）</div>
+  </div>
+  <div class="chips"><span class="chip cat">QA 数学</span><span class="chip">形态：伴读卡</span><span class="chip">核验：C 级 · 无原书引文</span><span class="chip">中文原著</span><span class="chip">收录 2026-12-25</span></div>
+  <div class="ckstat">勾选进度 <b id="ckdone">0</b> / <span id="ckall">7</span> · 存在浏览器本地（localStorage）</div>
+</header>
+<nav class="toc" aria-label="卡片目录">
+<a href="#s1">1 一分钟</a>
+<a href="#s2">2 骨架：章节地图</a>
+<a href="#s3">3 核心概念</a>
+<a href="#s4">4 怎么读：勾选清单</a>
+<a href="#s5">5 过关自测</a>
+<a href="#s6">6 版本与配套</a>
+<a href="#s7">7 坑</a>
+<a href="#s8">8 与书架接口</a>
+</nav>
+<section id="s1">
+<h2><span class="num">1</span>一分钟</h2>
+<ul>
+<li><strong>这本书是什么</strong> <span class="tag t-rep">转述</span>一位概率统计院士写的理工科教材：前半概率（事件、随机变量、数字特征与大数定理、中心极限定理），后半统计（参数估计、假设检验、回归分析、相关分析与方差分析）。
+</li>
+<li><strong>它不做什么</strong> <span class="tag t-inf">推断</span>不是科普，不负责「读起来轻松」；证明从简，但关键处不跳。
+</li>
+<li><strong>为什么选它</strong> <span class="tag t-inf">推断</span>中文、薄、密度高。作者在序里明确反对把书写成「方法手册」：「要用好统计方法……对统计概念的直观理解，以及对方法的理论根据的认识，也很重要」。适合做<strong>常备字典</strong>：跟着 Blitzstein 走直觉，卡住时翻这本看中文严谨表述。
+</li>
+<li><strong>读它的位置</strong> 第 2 本（中文主干）。路线 C 里只做第 1–3 章，其余随用随翻。
+</li>
+</ul>
+</section>
+
+<section id="s2">
+<h2><span class="num">2</span>骨架：章节地图</h2>
+<div class="tw"><table>
+<thead><tr><th>部分</th><th>章</th><th>讲什么</th><th>读法</th></tr></thead>
+<tbody>
+<tr><td>概率</td><td>1</td><td>事件的概率</td><td>快过</td></tr>
+<tr><td>概率</td><td>2</td><td>随机变量及概率分布</td><td>快过</td></tr>
+<tr><td>概率</td><td>3</td><td>随机变量的数字特征（含大数定理与中心极限定理）</td><td>慢读；全书的锚点</td></tr>
+<tr><td>统计</td><td>4</td><td>参数估计</td><td>慢读（路线 C 重点）</td></tr>
+<tr><td>统计</td><td>5</td><td>假设检验</td><td>慢读（路线 C 重点）</td></tr>
+<tr><td>统计</td><td>6</td><td>回归分析</td><td>慢读（路线 C 重点）</td></tr>
+<tr><td>统计</td><td>其余</td><td>相关分析与方差分析等</td><td>按需</td></tr>
+<tr><td>书末</td><td>—</td><td>习题提示与解答</td><td>先做再看</td></tr>
+</tbody></table></div>
+<blockquote><p>第 3 章之后各章的准确章号与章名以书内目录为准（待核）<span class="tag t-rep">转述</span>。</p></blockquote>
+<p><strong>序里自列的「超纲」小节</strong> <span class="tag t-rep">转述</span>：最小方差无偏估计、Cramér–Rao 不等式、一致最优检验、非中心 t 分布、截尾寿命检验、多元线性回归、随机区组与正交表设计、贝叶斯方法。</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">3</span>核心概念</h2>
+<div class="tw"><table>
+<thead><tr><th>概念</th><th>一句话</th><th>在哪</th></tr></thead>
+<tbody>
+<tr><td>概率的公理化</td><td>概率是定义在事件域上的测度——先立规矩，再算数</td><td>第 1 章</td></tr>
+<tr><td>分布函数</td><td>把「X 落在某区间」的概率一次说完</td><td>第 2 章</td></tr>
+<tr><td>数字特征</td><td>期望、方差、协方差：把分布压成几个数</td><td>第 3 章</td></tr>
+<tr><td>大数定理</td><td>样本均值收敛到期望（依概率）</td><td>第 3 章</td></tr>
+<tr><td>中心极限定理</td><td>标准化后的样本均值近似正态</td><td>第 3 章</td></tr>
+<tr><td>参数估计</td><td>用样本构造统计量去估未知参数：无偏、有效、相合</td><td>第 4 章</td></tr>
+<tr><td>假设检验</td><td>先立原假设，再看样本有多「极端」</td><td>第 5 章</td></tr>
+<tr><td>回归分析</td><td>用函数关系描述一个变量对另一个变量的依赖</td><td>第 6 章</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s4">
+<h2><span class="num">4</span>怎么读：勾选清单</h2>
+<div class="checks">
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:1"><span>第 1–3 章 快走（有底子可一周内过；路线 C 只做这一段）</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:2"><span>第 4–6 章 慢读（估计、检验、回归）</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:3"><span>统计其余各章（相关分析、方差分析）按需</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:4"><span>超纲小节按需捡：做机器学习优先「贝叶斯方法」「最小方差无偏估计」</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:5"><span>每节练习至少 5 道，再看书末提示</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:6"><span>写一张术语对照表：陈希孺的叫法 ↔ Blitzstein／Murphy 的叫法</span></label>
+<label class="ck"><input type="checkbox" data-k="概率论与数理统计:7"><span>（备查读法）整本降级为「随用随翻」，只保留第 3 章通读</span></label>
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">5</span>过关自测</h2>
+<ul>
+<li><strong>Q1</strong> 大数定律与中心极限定理各说了一件什么事？各举一个会失效的场合。
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：大数定律说样本均值以概率收敛到总体期望——管「平均值会稳」，只需要有限均值。中心极限定理说标准化后的样本均值分布趋近标准正态——管「波动的形状」，需要有限方差且样本（大致）独立同分布。失效场合：重尾分布下中心极限定理收敛很慢甚至不成立；样本强相关（如时间序列）时「平均会稳」也会失灵。</div></details>
+</li>
+<li><strong>Q2</strong> 区间估计与假设检验是什么关系？
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：同一件事的两种说法。置信水平 1−α 的置信区间，与水平 α 的双侧检验互为反演：参数值落在置信区间内，当且仅当检验不拒绝该参数值。答不上来就回看第 5 章末与第 4 章末的对应。</div></details>
+</li>
+<li><strong>Q3</strong> 为什么说第 4 章起是「由果推因」，而第 1–3 章是「由因推果」？
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：第 1–3 章给定分布（因）算样本（果）会怎样——向前；第 4 章起给定样本（果）反推参数（因）——向后。一句好记的话来自陈希孺《数理统计学简史》：「概率是由因推果，统计是由果推因。」</div></details>
+</li>
+</ul>
+</section>
+
+<section id="s6">
+<h2><span class="num">6</span>版本与配套</h2>
+<div class="tw"><table>
+<thead><tr><th>版本</th><th>出版信息</th><th>页数</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>初版</td><td>科学出版社／中国科学技术大学出版社，2000-03</td><td>414</td><td>ISBN 978-7-03-008061-5；2002 重印</td></tr>
+<tr><td>新版</td><td>中国科学技术大学出版社，2006</td><td>—</td><td>与 2000 版有无修订待核</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>配套</strong> <span class="tag t-rep">转述</span>书末附习题提示与解答；检索未发现作者公开的配套视频或官方习题课——坊间「配套课」不可当官方。
+</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span class="num">7</span>坑</h2>
+<ul>
+<li><strong>教材不是科普</strong>：不要指望读起来轻松；先跑一遍 Blitzstein，或两本同时用。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>记号</strong>：某些记号与统计软件的输出不同；R 的 <code>summary</code>、Python 的 scipy 要另外学。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>版权</strong>：作者 2005 年去世，此书尚在版权期——读书库里只按 C 级（二手转述）处理，不做逐句核。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>不要只读不练</strong>：习题分三类（补正文的证明题、纯练习、占多数的中等题），至少每节 5 道。<span class="tag t-rep">转述</span>
+</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2><span class="num">8</span>与书架接口</h2>
+<div class="tw"><table>
+<thead><tr><th>读到</th><th>回去翻</th><th>接口</th></tr></thead>
+<tbody>
+<tr><td>第 1–3 章</td><td>《概率论导论》</td><td>同一件事的两种讲法：直觉版 ↔ 严谨版</td></tr>
+<tr><td>第 3 章</td><td>《几何原本》《数学原理》</td><td>公理化：把「偶然」请进集合论</td></tr>
+<tr><td>第 4–6 章</td><td>《统计推断》Casella</td><td>从「会用」到「知道为什么」</td></tr>
+<tr><td>第 4 章</td><td>《概率机器学习》第 4 章</td><td>贝叶斯 vs 频率：两种推断语言</td></tr>
+<tr><td>第 3 章</td><td>《一个数学家的叹息》</td><td>数学的「严谨」不是只有演绎一种</td></tr>
+</tbody></table></div>
+</section>
+<footer class="foot">
+  <p><strong>这张卡怎么来的</strong>：C 级伴读卡——无合法全文，<strong>不引原书一句、不给页码</strong>。<span class="tag t-rep">转述</span> 是出版社页／公开目录／书评里的概括，<span class="tag t-inf">推断</span> 是整理者的判断与读法建议。逐条依据见 <a href="概率论与数理统计-来源清单.md">来源清单</a>。</p>
+  <p>《概率论与数理统计》伴读卡 · 2026-12-25 ｜ <a href="../index.html">总入口</a> · <a href="../_书目索引/概率论与数理统计.html">索引碎片</a> · <a href="概率论与数理统计.md">内容正本（Markdown）</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var BOOK = "概率论与数理统计", KEY = 'ra-card:' + BOOK;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.ck input'));
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  function paint(){
+    var d = boxes.filter(function(b){ return b.checked; }).length;
+    var e = document.getElementById('ckdone'); if (e) e.textContent = d;
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-k');
+    if (st[id]) b.checked = true;
+    b.addEventListener('change', function(){
+      st[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+  /* 主题切换：与总入口共用 ra-theme 这个 key */
+  var root = document.documentElement, tb = document.getElementById('themebtn');
+  function cur(){ return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function label(){ if (tb) tb.textContent = cur() === 'dark' ? '☀ 浅色' : '◐ 深色'; }
+  label();
+  if (tb) tb.addEventListener('click', function(){
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('ra-theme', n); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 深色主题尽早设置，避免白闪 */try{var _t=localStorage.getItem("ra-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<title>《信号与噪声》伴读卡</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1e1d1a; --ink2:#55534d; --ink3:#8a877e;
+  --line:#e6e2d8; --line2:#d5d1c5; --accent:#2f5d8a; --accent-bg:#eaf1f8;
+  --src:#0f6e56; --src-bg:#e1f5ee;
+  --rep:#8a5209; --rep-bg:#faeeda;
+  --inf:#4b3f9e; --inf-bg:#eeedfe;
+  --talk:#7a2e6e; --talk-bg:#f7e9f4;
+  --warn:#a33;
+  --chipbg:#fff; --onaccent:#fff; --btnhover:#254c73;
+  --hover:#f4f2ec; --thbg:#f6f4ee; --keyink:#1a3a5c; --boxink:#234a6e;
+  --linkline:#cfe0f0; --linkhover:#dbe8f4;
+  --warnbg:#fdf4f4; --warnline:#f0dcdc; --warnink:#6b3232;
+}
+:root[data-theme="dark"]{
+  --bg:#15161a; --panel:#1c1e23; --ink:#e7e6e2; --ink2:#b7b5ae; --ink3:#8d8b84;
+  --line:#2c2f35; --line2:#3b3f46; --accent:#8fbde8; --accent-bg:#22303e;
+  --src:#5fd3ac; --src-bg:#16302a;
+  --talk:#e3a7d1; --talk-bg:#332230;
+  --rep:#e3b569; --rep-bg:#33280f;
+  --inf:#b6acf7; --inf-bg:#252344;
+  --warn:#ee8a8a;
+  --chipbg:#24272e; --onaccent:#15161a; --btnhover:#a8caea;
+  --hover:#24272e; --thbg:#212429; --keyink:#bcd7f0; --boxink:#cfe0f2;
+  --linkline:#33465a; --linkhover:#26313d;
+  --warnbg:#2b1f1f; --warnline:#5a3030; --warnink:#f0b4b4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.78; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 90px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 0}
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:8px;
+  background:var(--accent-bg);color:var(--accent);text-decoration:none;border:1px solid var(--linkline);line-height:1.5}
+.backlink:hover{background:var(--linkhover);border-color:var(--accent)}
+.topr{display:flex;gap:8px;flex-wrap:wrap}
+.topr a,.topr button{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chipbg);color:var(--ink2);text-decoration:none;line-height:1.5}
+.topr a:hover,.topr button:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:30px 0 22px;border-bottom:1px solid var(--line)}
+.kick{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);font-weight:600;margin-bottom:8px}
+.hero h1{font-size:30px;line-height:1.32;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.hero .orig{font-size:13.5px;color:var(--ink3);font-style:italic;margin-bottom:6px}
+.hero .byline{font-size:13px;color:var(--ink2);margin-bottom:16px}
+.onel{margin:0 0 18px;padding:14px 18px;background:var(--accent-bg);border-radius:10px;color:var(--boxink);font-size:15.5px;font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 22px;font-size:12.8px;margin-bottom:14px}
+.meta div{color:var(--ink2)}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chipbg);color:var(--ink2)}
+.chip.cat{background:var(--accent-bg);border-color:var(--linkline);color:var(--accent);font-weight:600}
+.ckstat{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.ckstat b{color:var(--accent);font-size:15px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--bg)}
+nav.toc a{font-size:12px;color:var(--ink2);text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+section{padding:26px 0 4px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:18.5px;font-weight:650;margin:0 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:9px}
+h2 .num{color:var(--ink3);font-weight:500;font-size:14px;flex:0 0 auto;min-width:18px}
+h3{font-size:15px;font-weight:600;margin:20px 0 6px;color:var(--ink)}
+p{margin:9px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.checks{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px}
+.ck{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer;font-size:14px;line-height:1.65}
+.ck:hover{border-color:var(--line2)}
+.ck input{margin:5px 0 0;flex:0 0 auto;width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.ck input:checked + span{color:var(--ink3);text-decoration:line-through}
+.subli{margin:4px 0 4px 4px;color:var(--ink2);font-size:13.8px}
+details.ans{margin:5px 0 2px;border:1px dashed var(--line2);border-radius:8px;padding:5px 10px;background:var(--hover)}
+details.ans summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2);outline:none}
+details.ans[open] summary{margin-bottom:4px}
+.ansbody{font-size:13.8px;color:var(--ink2);line-height:1.75}
+blockquote{margin:12px 0;padding:11px 16px;background:var(--panel);border-left:3px solid var(--line2);border-radius:0 8px 8px 0;color:var(--ink2);font-size:13.8px}
+blockquote p{margin:4px 0}
+blockquote.warn{background:var(--warnbg);border:1px solid var(--warnline);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;color:var(--warnink)}
+.tw{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.4px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:var(--thbg);border-bottom:1px solid var(--line2);white-space:nowrap}
+td{color:var(--ink2)}
+td strong{color:var(--ink)}
+td:first-child{color:var(--ink)}
+code{background:var(--hover);padding:1px 5px;border-radius:4px;font-size:.9em}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;font-weight:500;margin-right:2px}
+.t-src{background:var(--src-bg);color:var(--src)}
+.t-rep{background:var(--rep-bg);color:var(--rep)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-talk{background:var(--talk-bg);color:var(--talk)}
+.foot{padding:26px 0 0;color:var(--ink3);font-size:12.5px}
+.foot p{margin:5px 0}
+.foot a{color:var(--ink2)}
+@media (max-width:640px){
+  .hero h1{font-size:24px}
+  nav.toc{position:static}
+  body{font-size:14.5px}
+  table{font-size:12.8px}
+}
+@media print{
+  nav.toc,.topr,.backlink{display:none}
+  body{background:#fff}
+  details.ans{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <a class="backlink" href="../index.html">← 返回总入口</a>
+  <div class="topr">
+    <a href="信号与噪声.md">内容正本</a>
+    <a href="信号与噪声-来源清单.md">来源清单</a>
+    <a href="../_书目索引/信号与噪声.html">索引</a>
+    <button id="themebtn" type="button" aria-label="切换深色／浅色">◐ 深色</button>
+  </div>
+</div>
+<header class="hero">
+  <div class="kick">伴读卡 · 概率与统计 · 06 / 06</div>
+  <h1>信号与噪声</h1>
+  <div class="orig">The Signal and the Noise</div>
+  <div class="byline">内特·西尔弗 · 原书 2012 · 胡晓姣、张新、朱辰辰 译，中信出版社 2013</div>
+  <p class="onel">预测失败，多半不是信息太少，而是分不清信号与噪声——校准比「准」更重要。</p>
+  <div class="meta">
+<div><b>作者</b>Nate Silver</div>
+<div><b>原书</b>The Signal and the Noise: Why So Many Predictions Fail—But Some Don&#x27;t，Penguin，2012</div>
+<div><b>中译</b>《信号与噪声：大数据时代预测的科学与艺术》，胡晓姣、张新、朱辰辰 译，中信出版社 2013-08，432 页，ISBN 978-7-5086-4114-0</div>
+<div><b>定位</b>判断力／软书｜第 6 本</div>
+<div><b>难度</b>★★（睡前读物）</div>
+<div><b>粗估</b>12–15 h</div>
+  </div>
+  <div class="chips"><span class="chip cat">QA 数学</span><span class="chip">形态：伴读卡</span><span class="chip">核验：C 级 · 无原书引文</span><span class="chip">软书 · 别当教材</span><span class="chip">收录 2026-12-25</span></div>
+  <div class="ckstat">勾选进度 <b id="ckdone">0</b> / <span id="ckall">9</span> · 存在浏览器本地（localStorage）</div>
+</header>
+<nav class="toc" aria-label="卡片目录">
+<a href="#s1">1 一分钟</a>
+<a href="#s2">2 骨架：章节地图</a>
+<a href="#s3">3 核心概念</a>
+<a href="#s4">4 怎么读：勾选清单</a>
+<a href="#s5">5 过关自测</a>
+<a href="#s6">6 版本与配套</a>
+<a href="#s7">7 坑</a>
+<a href="#s8">8 与书架接口</a>
+</nav>
+<section id="s1">
+<h2><span class="num">1</span>一分钟</h2>
+<ul>
+<li><strong>这本书是什么</strong> <span class="tag t-rep">转述</span>用 9 类预测（金融危机、政治选举、天气、地震、流行病、棒球、国际象棋、扑克、全球经济增长）拆解「为什么大部分预测失败、少部分成功」。核心是贝叶斯思维、狐狸 vs 刺猬、概率化表述与自我修正。
+</li>
+<li><strong>它不做什么</strong> <span class="tag t-inf">推断</span>不是教材——它教判断，不教技能；个别案例被专业领域批评，读时能挑着信。
+</li>
+<li><strong>为什么读它</strong> <span class="tag t-inf">推断</span>你做 AI 的「预测／评估」：它给一套判断预测质量的词汇——校准、样本外、过度自信、信息量不等于信号；把《思考，快与慢》里的基准率、回归平均落到实处。
+</li>
+<li><strong>读它的位置</strong> 第 6 本（判断力／软书）：睡前读物，穿插在硬书之间。
+</li>
+</ul>
+</section>
+
+<section id="s2">
+<h2><span class="num">2</span>骨架：章节地图</h2>
+<div class="tw"><table>
+<thead><tr><th>章</th><th>主题</th><th>读法</th><th>一句话</th></tr></thead>
+<tbody>
+<tr><td>引言</td><td>什么时候该信一个预测</td><td>先读</td><td>全书的议题</td></tr>
+<tr><td>第 1 章</td><td>金融危机</td><td>重点</td><td>评级机构为什么一错全错</td></tr>
+<tr><td>第 2 章</td><td>狐狸与刺猬</td><td>重点</td><td>多模型的自省者 vs 一个理论的预言家</td></tr>
+<tr><td>第 4 章</td><td>天气</td><td>重点</td><td>数值预报为什么能越报越准</td></tr>
+<tr><td>第 6 章</td><td>地震</td><td>重点</td><td>最难的一类：不可重复、样本极少</td></tr>
+<tr><td>第 7 章</td><td>流行病</td><td>重点</td><td>传播模型与「快而糙」的预测</td></tr>
+<tr><td>其余各章</td><td>选举、棒球、国际象棋、扑克、经济增长等</td><td>按兴趣挑读</td><td>章号以目录为准</td></tr>
+</tbody></table></div>
+<blockquote><p>章号与主题对应据公开书评与目录（<span class="tag t-rep">转述</span>）；未逐章核对原书。</p></blockquote>
+</section>
+
+<section id="s3">
+<h2><span class="num">3</span>核心概念</h2>
+<div class="tw"><table>
+<thead><tr><th>概念</th><th>一句话</th><th>在哪</th></tr></thead>
+<tbody>
+<tr><td>信号与噪声</td><td>数据里能用来预测的部分 vs 只是本底波动的部分</td><td>全书</td></tr>
+<tr><td>贝叶斯思维</td><td>先验 → 新证据 → 后验；频率概率是长期重复，贝叶斯是「我相信多少」</td><td>第 1–2 章</td></tr>
+<tr><td>校准</td><td>你说「70% 会成」的那类事，长期看是否真有 70% 成</td><td>第 2 章</td></tr>
+<tr><td>狐狸 vs 刺猬</td><td>狐狸跨学科、多模型、常改主意；刺猬一套理论解释一切</td><td>第 2 章</td></tr>
+<tr><td>样本外</td><td>模型在没见过的数据上还准不准</td><td>全书</td></tr>
+<tr><td>回归平均</td><td>极端之后自然回落——不是「干预有效」</td><td>全书</td></tr>
+<tr><td>过度自信</td><td>声称 90% 置信的事，实际命中远低于 90%</td><td>第 2 章</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s4">
+<h2><span class="num">4</span>怎么读：勾选清单</h2>
+<div class="checks">
+<label class="ck"><input type="checkbox" data-k="信号与噪声:1"><span>每天 20 页，穿插在硬书之间（不设期限）</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:2"><span>引言</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:3"><span>第 1 章 金融危机</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:4"><span>第 2 章 狐狸与刺猬</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:5"><span>第 4 章 天气</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:6"><span>第 6 章 地震</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:7"><span>第 7 章 流行病</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:8"><span>其余各章按兴趣挑读</span></label>
+<label class="ck"><input type="checkbox" data-k="信号与噪声:9"><span>产出：一份「我的研究里哪些预测属于哪一类」清单（哪类是天气型、哪类是地震型）</span></label>
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">5</span>过关自测</h2>
+<ul>
+<li><strong>Q1</strong> 用「校准」给两个预测打分：甲说「有 70% 的概率明天下雨」，结果下雨了；乙说「90% 会成」，结果没成。谁「更准」？为什么这个问题问错了？
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：单次结果判不了校准。校准是对一类预测的长期统计：说 70% 的那一批，是否约 70% 成真；说 90% 的那批，是否约 90% 成真。一次对了不代表好预测，一次错了也不代表坏预测——所以 Silver 说预测只能被概率化地评价。</div></details>
+</li>
+<li><strong>Q2</strong> 狐狸比刺猬准在哪？这和「多模型集成」有什么相通？
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：刺猬用一套大理论解释一切，遇到反例容易改解释而不改模型；狐狸拿很多小模型、按证据加权、肯认错。相通处：多模型平均降低了「押错单一假设」的风险——但前提是模型之间有不同的偏，否则平均无益。</div></details>
+</li>
+<li><strong>Q3</strong> 为什么天气可以越报越准，地震很难？
+<details class="ans"><summary>看答案</summary><div class="ansbody">答：天气有连续、密集、可重复的观测，模式能每天用新数据校验；地震是大样本极少的极端事件，没有「重复」可供校准，只能从物理与少量历史外推。判断一类预测可不可行，先看这类事件有没有足够的反馈循环。</div></details>
+</li>
+</ul>
+</section>
+
+<section id="s6">
+<h2><span class="num">6</span>版本与配套</h2>
+<div class="tw"><table>
+<thead><tr><th>版本</th><th>出版信息</th><th>页数</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>原书</td><td>Penguin Press，2012</td><td>—</td><td><em>The Signal and the Noise: Why So Many Predictions Fail—But Some Don't</em></td></tr>
+<tr><td>中译</td><td>胡晓姣、张新、朱辰辰 译，中信出版社，2013-08</td><td>432</td><td>ISBN 978-7-5086-4114-0；出版月有 2013-09 一说；译者有「胡晓姣等」写法</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>配套</strong> <span class="tag t-inf">推断</span>无官方习题；可配《思考，快与慢》里启发式与偏差的部分（基准率、代表性、回归平均）一起读。
+</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span class="num">7</span>坑</h2>
+<ul>
+<li><strong>不是教材</strong>：教判断不教技能；不能替代统计教材。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>个别案例有专业争议</strong>：部分地震／气候段落被相关领域批评，挑着信。<span class="tag t-rep">转述</span>
+</li>
+<li><strong>美国语境</strong>：选举与棒球章节的例子很美国，可跳。<span class="tag t-inf">推断</span>
+</li>
+<li><strong>时效</strong>：2012 年的书，数据大约截至 2010 年前后；当方法论读，不当最新预测。<span class="tag t-inf">推断</span>
+</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2><span class="num">8</span>与书架接口</h2>
+<div class="tw"><table>
+<thead><tr><th>读到</th><th>回去翻</th><th>接口</th></tr></thead>
+<tbody>
+<tr><td>第 2 章</td><td>《思考，快与慢》</td><td>基准率、回归平均、过度自信</td></tr>
+<tr><td>全书</td><td>《驯服偶然》</td><td>一个讲统计怎样成为知识，一个讲预测为什么失败</td></tr>
+<tr><td>第 1 章</td><td>《信息论、推断与学习算法》</td><td>「信号／噪声」的名字来自信息论：信噪比</td></tr>
+<tr><td>第 2 章</td><td>《概率机器学习》第 5 章</td><td>决策论：预测不是目的，行动才是</td></tr>
+</tbody></table></div>
+</section>
+<footer class="foot">
+  <p><strong>这张卡怎么来的</strong>：C 级伴读卡——无合法全文，<strong>不引原书一句、不给页码</strong>。<span class="tag t-rep">转述</span> 是出版社页／公开目录／书评里的概括，<span class="tag t-inf">推断</span> 是整理者的判断与读法建议。逐条依据见 <a href="信号与噪声-来源清单.md">来源清单</a>。</p>
+  <p>《信号与噪声》伴读卡 · 2026-12-25 ｜ <a href="../index.html">总入口</a> · <a href="../_书目索引/信号与噪声.html">索引碎片</a> · <a href="信号与噪声.md">内容正本（Markdown）</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var BOOK = "信号与噪声", KEY = 'ra-card:' + BOOK;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.ck input'));
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  function paint(){
+    var d = boxes.filter(function(b){ return b.checked; }).length;
+    var e = document.getElementById('ckdone'); if (e) e.textContent = d;
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-k');
+    if (st[id]) b.checked = true;
+    b.addEventListener('change', function(){
+      st[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+  /* 主题切换：与总入口共用 ra-theme 这个 key */
+  var root = document.documentElement, tb = document.getElementById('themebtn');
+  function cur(){ return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function label(){ if (tb) tb.textContent = cur() === 'dark' ? '☀ 浅色' : '◐ 深色'; }
+  label();
+  if (tb) tb.addEventListener('click', function(){
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('ra-theme', n); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
